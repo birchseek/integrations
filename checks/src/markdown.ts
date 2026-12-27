@@ -3,7 +3,7 @@ import { fromMarkdown } from "mdast-util-from-markdown";
 import { gfmFromMarkdown } from "mdast-util-gfm";
 import { gfm } from "micromark-extension-gfm";
 
-import type { Block, Document, Span } from "./document.ts";
+import { UNKNOWN_SOURCE, type Block, type Document, type Span } from "./document.ts";
 import { readFrontmatter } from "./frontmatter.ts";
 import { EXPRESSION, maskMdx, SPREAD } from "./mdx.ts";
 import { tags } from "./tags.ts";
@@ -124,13 +124,15 @@ class Reader {
       case "paragraph":
         blocks.push(this.block(node));
         break;
+      // Markdown has no way to leave the alt text out, so an empty one is a forgotten one. A
+      // decorative image can be an `<img alt="">`.
       case "image":
-        images.push({ src: node.url, alt: node.alt ?? "", at });
+        images.push({ src: node.url, alt: node.alt || null, at });
         break;
       case "imageReference":
         images.push({
           src: this.definitions.get(node.identifier)?.url ?? "",
-          alt: node.alt ?? "",
+          alt: node.alt || null,
           at,
         });
         break;
@@ -167,7 +169,7 @@ class Reader {
         const spread = [...attributes.keys()].some((key) => key.startsWith(SPREAD.repeat(3)));
         const src = attributes.get("src") ?? "";
         images.push({
-          src: src.includes(EXPRESSION) ? "{...}" : src,
+          src: src.includes(EXPRESSION) ? UNKNOWN_SOURCE : src,
           alt: attributes.get("alt") ?? (spread ? "" : null),
           at,
         });

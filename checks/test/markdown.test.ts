@@ -76,8 +76,14 @@ test("a heading gives the title when the frontmatter has none", () => {
 
 test("images", () => {
   const source = `${GOOD}![](line.png)\n\n<img src="a.png">\n\n<img src="b.png" alt="">\n`;
-  // Markdown cannot leave the alt attribute out, so an empty one is a choice.
-  assert.deepEqual(run(source), [["image-alt", '<img src="a.png">']]);
+  assert.deepEqual(run(source), [
+    ["image-alt", "![](line.png)"],
+    ["image-alt", '<img src="a.png">'],
+  ]);
+  const files = "![a](./gone.png) ![b](https://other.com/b.png) ![c](here.png) ![d](data:image/png;base64,AA)";
+  assert.deepEqual(run(GOOD + files, {}, { exists: (src) => src === "here.png" }), [
+    ["link-broken", "![a](./gone.png)"],
+  ]);
 });
 
 test("links", () => {
@@ -179,6 +185,7 @@ import x from "y"; // {
     ["heading-order", "### Deep"],
     ["image-alt", "<Image src={photo} />"],
     ["image-alt", '<img src={"/a.png"} />'],
+    ["link-broken", '<img src={"/a.png"} />'],
     ["link-broken", '<a href={"/gone"}>'],
     ["figure-source", "It grew 40% in {year}, they say."],
   ]);

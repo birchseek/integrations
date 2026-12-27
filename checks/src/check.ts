@@ -1,4 +1,4 @@
-import type { Block, Document, Span } from "./document.ts";
+import { UNKNOWN_SOURCE, type Block, type Document, type Span } from "./document.ts";
 import { inSource, sentences, statesFigure } from "./figures.ts";
 import { fit, measureAt, SURFACES, type Surface } from "./width.ts";
 
@@ -40,8 +40,8 @@ export interface CheckOptions {
   /** The address of the site. A link to its host is an internal link. */
   site?: string;
   /**
-   * Tells if an internal address exists. It gets each internal link as it is written, without the
-   * `#fragment`. Return `undefined` when you cannot tell. Without it, only `#fragment` links in the
+   * Tells if an internal address exists. It gets the address of each internal link and image as it is
+   * written, without the `#fragment`. Return `undefined` when you cannot tell. Without it, only `#fragment` links in the
    * same document are checked.
    */
   exists?: (href: string) => boolean | undefined;
@@ -165,6 +165,13 @@ function isInternal(href: string, host: string | null): boolean {
 
 function checkLinks(document: Document, { site, exists }: CheckOptions, report: Report) {
   const host = siteHost(site);
+  document.images.forEach(({ src, at }, index) => {
+    if (!src || src === UNKNOWN_SOURCE || !isInternal(src, host) || exists?.(src) !== false) return;
+    report("link-broken", `The image ${short(src)} does not exist.`, {
+      at,
+      target: { kind: "image", index },
+    });
+  });
   const anchors = document.anchors && new Set(document.anchors);
   document.links.forEach(({ href, at }, index) => {
     if (!isInternal(href, host)) return;

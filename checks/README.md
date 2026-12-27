@@ -31,8 +31,8 @@ for (const { rule, severity, message, at } of check(parseMarkdown(source, { mdx:
 | `h1-multiple` | error | more than one main heading |
 | `heading-empty` | warning | a heading with no text |
 | `heading-order` | warning | a level that is left out, for example an h4 after an h2 |
-| `image-alt` | error | an image with no `alt` attribute. An empty one marks a decorative image and passes |
-| `link-broken` | error | an internal link or a `#fragment` with no target |
+| `image-alt` | error | an image with no alt text. `<img alt="">` marks a decorative image and passes. An empty text in `![](a.png)` does not |
+| `link-broken` | error | an internal link, an image or a `#fragment` with no target |
 | `figure-source` | warning | a sentence with a figure, in a paragraph with no link to another site and no footnote |
 
 Google publishes no pixel limits. 600 and 990 are working figures. `figure-source` finds

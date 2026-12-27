@@ -1,4 +1,4 @@
-[@birchseek/astro] Checked 4 pages: 3 errors, 3 warnings, 0 notices.
+[@birchseek/astro] Checked 4 pages: 4 errors, 3 warnings, 0 notices.
 
   On many pages
     error   The link to "/base/gone/" goes to a page that does not exist.  (link-broken)
@@ -7,6 +7,7 @@
   /about/
     error   The page has no meta description.  (description-missing)
     error   The image "x.png" has no alt text.  (image-alt)
+    error   The image "x.png" does not exist.  (link-broken)
     warning "Deep" is an h3 after an h1. Use an h2.  (heading-order)
 
   /blog/first/

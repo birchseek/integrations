@@ -10,6 +10,9 @@ export interface Heading {
   at?: Span;
 }
 
+/** The `src` of an image whose address is an expression in the source. */
+export const UNKNOWN_SOURCE = "{...}";
+
 export interface Image {
   src: string;
   /** `null` when there is no alt attribute. An empty text marks a decorative image. */
