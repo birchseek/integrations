@@ -1,0 +1,39 @@
+.birchseek-panel .birchseek-section > * + * {
+	margin-top: 16px;
+}
+
+.birchseek-panel p {
+	margin: 0;
+}
+
+.birchseek-panel .birchseek-result.is-ok strong {
+	color: #007017;
+}
+
+.birchseek-panel .birchseek-result.is-open strong {
+	color: #8a5a00;
+}
+
+.birchseek-panel .birchseek-result ul {
+	margin: 4px 0 0 16px;
+	list-style: disc;
+}
+
+.birchseek-panel .birchseek-result li {
+	margin: 0 0 4px;
+	overflow-wrap: anywhere;
+}
+
+#birchseek .inside {
+	margin: 0;
+	padding: 0;
+}
+
+/* The classic editor gives each h2 in a box its own margin and padding. */
+#birchseek .birchseek-panel .components-panel__body-title {
+	padding: 0;
+}
+
+#birchseek .birchseek-panel .is-opened > .components-panel__body-title {
+	margin: -16px -16px 5px;
+}

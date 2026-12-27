@@ -1,0 +1,748 @@
+# Copyright (C) 2026 BirchSeek
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-27T17:49:14+00:00\n"
+"Project-Id-Version: BirchSeek 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/birchseek/integrations/issues\n"
+"X-Domain: birchseek\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#. Author of the plugin
+#: birchseek.php:3
+#: birchseek.php:9
+msgid "BirchSeek"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: birchseek.php:4
+msgid "https://birchseek.com/docs/wordpress/"
+msgstr ""
+
+#. Description of the plugin
+#: birchseek.php:5
+msgid "Checks a post while you write it, serves llms.txt, AI crawler rules and an IndexNow key file, and connects the site to BirchSeek."
+msgstr ""
+
+#. Author URI of the plugin
+#: birchseek.php:10
+msgid "https://birchseek.com"
+msgstr ""
+
+#: includes/class-ai-crawlers.php:78
+msgid "Answers"
+msgstr ""
+
+#: includes/class-ai-crawlers.php:79
+msgid "These build the index that AI answers cite. A block takes the site out of those answers."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:82
+msgid "On request"
+msgstr ""
+
+#: includes/class-ai-crawlers.php:83
+msgid "These read a page because a person asked an assistant about it."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:86
+msgid "Training"
+msgstr ""
+
+#: includes/class-ai-crawlers.php:87
+msgid "These collect text to train models. A block does not remove the site from answers, except for Gemini."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:106
+msgid "ChatGPT search cannot cite you."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:113
+msgid "Google Search, AI Overviews and AI Mode cannot read you."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:120
+msgid "Bing and Copilot cannot read you."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:127
+msgid "Perplexity search cannot list or cite you."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:134
+msgid "Claude finds you less often when it searches."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:141
+msgid "Siri, Spotlight and Safari cannot show you. Applebot also obeys a block of Googlebot."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:148
+msgid "Meta AI cannot cite or link to you."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:155
+msgid "Alexa and Amazon search cannot use you."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:162
+msgid "DuckDuckGo leaves you out of its AI answers. Its search results stay the same."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:169
+msgid "Mistral search cannot use you in answers."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:176
+msgid "ChatGPT cannot open your page when a person asks about it."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:183
+msgid "Perplexity cannot open your page when a person asks about it."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:190
+msgid "Claude cannot open your page when a person asks about it."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:197
+msgid "Meta AI cannot open your page when a person asks about it."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:204
+msgid "Alexa cannot open your page when a person asks about it."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:211
+msgid "Mistral Vibe cannot open your page when a person asks about it."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:218
+msgid "New OpenAI models do not learn from your pages. ChatGPT search is separate."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:225
+msgid "New Gemini models do not learn from your pages, and Gemini does not ground its answers in them. Google Search is separate."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:232
+msgid "New Claude models do not learn from your pages. Claude search is separate."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:239
+msgid "Apple does not train its models on your pages. Siri and Spotlight stay."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:246
+msgid "Meta does not train its models on your pages."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:253
+msgid "Amazon does not use your pages for its products or to train its models."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:260
+msgid "Mistral does not train its models on your pages."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:267
+msgid "You leave future Common Crawl datasets, which many model makers use."
+msgstr ""
+
+#: includes/class-ai-crawlers.php:274
+msgid "ByteDance does not say what it uses your pages for."
+msgstr ""
+
+#: includes/class-connection-checks.php:32
+msgid "REST API"
+msgstr ""
+
+#: includes/class-connection-checks.php:34
+#: includes/class-connection-checks.php:41
+msgid "Checking..."
+msgstr ""
+
+#: includes/class-connection-checks.php:39
+msgid "Sign-in header"
+msgstr ""
+
+#: includes/class-connection-checks.php:49
+msgid "Addresses"
+msgstr ""
+
+#. translators: 1: site address, 2: path of the profile screen
+#: includes/class-connection-checks.php:53
+#, php-format
+msgid "WordPress is in another folder than the site, so the connect window of BirchSeek does not open. In BirchSeek, enter %1$s as the site URL and an application password that you make under %2$s."
+msgstr ""
+
+#: includes/class-connection-checks.php:55
+msgid "Users > Profile"
+msgstr ""
+
+#: includes/class-connection-checks.php:72
+msgid "HTTPS"
+msgstr ""
+
+#: includes/class-connection-checks.php:75
+msgid "The site uses HTTPS."
+msgstr ""
+
+#: includes/class-connection-checks.php:76
+msgid "The site address does not start with https://. BirchSeek does not send a password over HTTP. Install a certificate, then change both addresses under Settings > General."
+msgstr ""
+
+#: includes/class-connection-checks.php:86
+msgid "Permalinks"
+msgstr ""
+
+#: includes/class-connection-checks.php:89
+msgid "Pretty permalinks are on."
+msgstr ""
+
+#: includes/class-connection-checks.php:90
+msgid "Permalinks are set to Plain, so /wp-json/ does not open. Choose another structure under Settings > Permalinks."
+msgstr ""
+
+#: includes/class-connection-checks.php:100
+msgid "WordPress offers application passwords only on HTTPS."
+msgstr ""
+
+#: includes/class-connection-checks.php:102
+msgid "A plugin or the theme turned application passwords off. Look in the settings of your security plugin."
+msgstr ""
+
+#: includes/class-connection-checks.php:104
+msgid "Application passwords are off for your user. Look in the settings of your security plugin, or connect as another user."
+msgstr ""
+
+#: includes/class-connection-checks.php:107
+msgid "Application passwords are on."
+msgstr ""
+
+#: includes/class-connection-checks.php:110
+msgid "Application passwords"
+msgstr ""
+
+#. translators: %s: user name and role
+#: includes/class-connection-checks.php:129
+#, php-format
+msgid "You are signed in as %s, who cannot write posts. Connect as an Author, an Editor or an Administrator."
+msgstr ""
+
+#. translators: %s: user name and role
+#: includes/class-connection-checks.php:133
+#, php-format
+msgid "You are signed in as %s, who can write drafts and cannot publish."
+msgstr ""
+
+#. translators: %s: user name and role
+#: includes/class-connection-checks.php:137
+#, php-format
+msgid "You are signed in as %s, who can write and publish posts. BirchSeek writes as the user who approves the connection."
+msgstr ""
+
+#: includes/class-connection-checks.php:140
+msgid "User"
+msgstr ""
+
+#: includes/class-connection-checks.php:152
+msgid "The SEO Framework prints the title and description. BirchSeek does not write its fields. The meta description of an article goes in the excerpt."
+msgstr ""
+
+#. translators: %s: name of an SEO plugin
+#: includes/class-connection-checks.php:155
+#, php-format
+msgid "%s prints the title, description and social tags. BirchSeek writes its fields. This plugin adds the structured data of the article."
+msgstr ""
+
+#: includes/class-connection-checks.php:157
+msgid "No SEO plugin found. This plugin prints the title, description, social tags and structured data of an article."
+msgstr ""
+
+#: includes/class-connection-checks.php:160
+msgid "SEO plugin"
+msgstr ""
+
+#: includes/class-connection-checks.php:174
+msgid "You made an application password for BirchSeek. It was not used yet."
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-connection-checks.php:177
+#, php-format
+msgid "You made an application password for BirchSeek. Last used: %s."
+msgstr ""
+
+#: includes/class-connection-checks.php:180
+#: includes/class-settings-page.php:118
+msgid "Connection"
+msgstr ""
+
+#: includes/class-editor-panel.php:65
+#: assets/js/editor-block.js:70
+msgid "BirchSeek checks"
+msgstr ""
+
+#: includes/class-settings-page.php:70
+msgid "The key was not saved. A key has 8 to 128 letters, digits and hyphens."
+msgstr ""
+
+#: includes/class-settings-page.php:91
+msgid "Settings"
+msgstr ""
+
+#: includes/class-settings-page.php:119
+#: includes/screens/llms.php:20
+msgid "llms.txt"
+msgstr ""
+
+#: includes/class-settings-page.php:120
+#: includes/screens/crawlers.php:20
+msgid "AI crawlers"
+msgstr ""
+
+#: includes/class-settings-page.php:121
+msgid "IndexNow"
+msgstr ""
+
+#: includes/class-settings-page.php:129
+msgid "BirchSeek settings"
+msgstr ""
+
+#. translators: 1: file name, 2: path on the server
+#: includes/class-settings-page.php:160
+#, php-format
+msgid "There is a real %1$s file on the server (%2$s). The web server sends that file, and the settings on this page have no effect. Delete or rename it to use them."
+msgstr ""
+
+#: includes/screens/connection.php:24
+#: assets/js/panel.js:31
+#: assets/js/settings.js:12
+msgid "OK"
+msgstr ""
+
+#: includes/screens/connection.php:25
+#: assets/js/panel.js:31
+#: assets/js/settings.js:13
+msgid "Check"
+msgstr ""
+
+#: includes/screens/connection.php:26
+#: assets/js/settings.js:14
+msgid "Fix"
+msgstr ""
+
+#: includes/screens/connection.php:27
+msgid "Info"
+msgstr ""
+
+#: includes/screens/connection.php:28
+msgid "Wait"
+msgstr ""
+
+#: includes/screens/connection.php:31
+msgid "Connect to BirchSeek"
+msgstr ""
+
+#: includes/screens/connection.php:33
+msgid "BirchSeek is a paid service that writes SEO articles and checks each claim against its source. With a paid plan, it delivers articles to this site as drafts."
+msgstr ""
+
+#: includes/screens/connection.php:34
+msgid "The other tabs and the checks in the editor work without an account."
+msgstr ""
+
+#: includes/screens/connection.php:37
+msgid "Connect"
+msgstr ""
+
+#: includes/screens/connection.php:37
+msgid "(opens birchseek.com in a new tab)"
+msgstr ""
+
+#: includes/screens/connection.php:38
+msgid "Setup guide"
+msgstr ""
+
+#: includes/screens/connection.php:41
+msgid "The button opens birchseek.com with the address of this site in the link. Sign in there, then approve the connection in the WordPress window that opens."
+msgstr ""
+
+#: includes/screens/connection.php:44
+msgid "Can the connection work?"
+msgstr ""
+
+#: includes/screens/connection.php:61
+msgid "Two of the checks need JavaScript."
+msgstr ""
+
+#: includes/screens/crawlers.php:21
+msgid "Choose the crawlers that must stay out. The plugin adds the rule to the robots.txt that WordPress makes. With no choice, it adds nothing."
+msgstr ""
+
+#. translators: %s: address of the robots.txt at the root of the domain
+#: includes/screens/crawlers.php:28
+#, php-format
+msgid "This site is in a folder. Crawlers read only the robots.txt at the root of the domain (%s), so WordPress cannot give them these rules. Add them to that file."
+msgstr ""
+
+#: includes/screens/crawlers.php:33
+msgid "Permalinks are set to Plain, so WordPress does not make a robots.txt. Choose another structure under Settings > Permalinks."
+msgstr ""
+
+#: includes/screens/crawlers.php:46
+msgid "Block"
+msgstr ""
+
+#: includes/screens/crawlers.php:47
+msgid "What a block does"
+msgstr ""
+
+#: includes/screens/crawlers.php:68
+msgid "Its maker does not promise that it obeys robots.txt."
+msgstr ""
+
+#: includes/screens/crawlers.php:70
+msgid "Documentation"
+msgstr ""
+
+#: includes/screens/crawlers.php:77
+msgid "robots.txt is a request. It does not stop a crawler that ignores it."
+msgstr ""
+
+#: includes/screens/indexnow.php:18
+msgid "IndexNow key"
+msgstr ""
+
+#: includes/screens/indexnow.php:19
+msgid "IndexNow tells Bing, Yandex, Seznam, Naver and Yep that a page is new or changed. They ask for a file with your key, to know that the message came from the owner of the site. This plugin serves the file and sends nothing itself."
+msgstr ""
+
+#: includes/screens/indexnow.php:20
+msgid "In BirchSeek, copy the key from Settings > Project > IndexNow. Save it here, then turn IndexNow on there. A key from another IndexNow tool works too."
+msgstr ""
+
+#: includes/screens/indexnow.php:25
+msgid "This site is in a folder. BirchSeek looks for the key at the root of the domain, so put the file there yourself. The file here is valid only for addresses in this folder."
+msgstr ""
+
+#: includes/screens/indexnow.php:33
+msgid "Key"
+msgstr ""
+
+#: includes/screens/indexnow.php:36
+msgid "The key is not a secret. Empty the field to stop serving the file."
+msgstr ""
+
+#: includes/screens/llms.php:21
+msgid "A short text file that tells AI tools what the site is and where its main pages are. No AI company promises to read it."
+msgstr ""
+
+#: includes/screens/llms.php:33
+msgid "File"
+msgstr ""
+
+#: includes/screens/llms.php:37
+msgid "Serve llms.txt"
+msgstr ""
+
+#: includes/screens/llms.php:42
+msgid "Summary"
+msgstr ""
+
+#: includes/screens/llms.php:45
+msgid "One sentence that says what the site is. When it is empty, the file has the tagline of the site."
+msgstr ""
+
+#: includes/screens/llms.php:49
+msgid "Pages and posts"
+msgstr ""
+
+#: includes/screens/llms.php:56
+#: assets/js/panel.js:286
+#: assets/js/settings.js:137
+msgid "Remove"
+msgstr ""
+
+#: includes/screens/llms.php:60
+msgid "Nothing selected."
+msgstr ""
+
+#: includes/screens/llms.php:62
+msgid "Find a page or post"
+msgstr ""
+
+#: includes/screens/llms.php:66
+msgid "Published items only. The note next to a link is its meta description, or its excerpt."
+msgstr ""
+
+#. translators: %d: number of examples that are not shown
+#: assets/js/panel.js:45
+#, js-format
+msgid "and %d more"
+msgid_plural "and %d more"
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/panel.js:58
+msgid "Fits."
+msgstr ""
+
+#: assets/js/panel.js:60
+msgid "Cut on a computer and a phone."
+msgstr ""
+
+#: assets/js/panel.js:62
+msgid "Cut on a computer."
+msgstr ""
+
+#: assets/js/panel.js:64
+msgid "Cut on a phone."
+msgstr ""
+
+#. translators: %s: the part of a title or description that is cut
+#: assets/js/panel.js:71
+#, js-format
+msgid "Readers do not see: %s"
+msgstr ""
+
+#. translators: 1: Title or Description, 2: width in pixels, 3: limit in pixels
+#: assets/js/panel.js:74
+#, js-format
+msgid "%1$s: %2$d of %3$d px."
+msgstr ""
+
+#: assets/js/panel.js:85
+msgid "Title"
+msgstr ""
+
+#: assets/js/panel.js:87
+msgid "none. Google writes one from the headings."
+msgstr ""
+
+#: assets/js/panel.js:91
+msgid "Description"
+msgstr ""
+
+#: assets/js/panel.js:93
+msgid "none. Google picks sentences from the page."
+msgstr ""
+
+#: assets/js/panel.js:104
+msgid "the title"
+msgstr ""
+
+#: assets/js/panel.js:105
+msgid "the description"
+msgstr ""
+
+#: assets/js/panel.js:106
+msgid "the first 100 words"
+msgstr ""
+
+#: assets/js/panel.js:112
+msgid "The focus keyword is not in:"
+msgstr ""
+
+#: assets/js/panel.js:113
+msgid "The focus keyword is in the title, the description and the first 100 words."
+msgstr ""
+
+#: assets/js/panel.js:134
+#: assets/js/panel.js:191
+msgid "Search result"
+msgstr ""
+
+#: assets/js/panel.js:135
+msgid "SEO title"
+msgstr ""
+
+#: assets/js/panel.js:136
+msgid "Meta description"
+msgstr ""
+
+#: assets/js/panel.js:137
+msgid "Focus keyword"
+msgstr ""
+
+#: assets/js/panel.js:141
+msgid "Social image address"
+msgstr ""
+
+#: assets/js/panel.js:143
+msgid "For links to this post in social networks. When it is empty, they get the featured image."
+msgstr ""
+
+#: assets/js/panel.js:181
+msgid "Reading the saved page..."
+msgstr ""
+
+#: assets/js/panel.js:183
+msgid "Save the post to check its title and description."
+msgstr ""
+
+#: assets/js/panel.js:185
+msgid "The saved page did not open, so its title and description are not checked."
+msgstr ""
+
+#. translators: %s: name of an SEO plugin
+#: assets/js/panel.js:198
+#, js-format
+msgid "From the saved page. Change them in %s."
+msgstr ""
+
+#: assets/js/panel.js:199
+msgid "From the saved page."
+msgstr ""
+
+#. translators: %s: text of a heading
+#: assets/js/panel.js:207
+#, js-format
+msgid "H1 \"%s\": the title of the post is the H1. Use H2."
+msgstr ""
+
+#. translators: 1: heading level, 2: text of the heading, 3: heading level that fits
+#: assets/js/panel.js:210
+#, js-format
+msgid "H%1$d \"%2$s\": use H%3$d here, or add the level between."
+msgstr ""
+
+#: assets/js/panel.js:222
+msgid "Text"
+msgstr ""
+
+#. translators: %d: number of words
+#: assets/js/panel.js:227
+#, js-format
+msgid "%d word."
+msgid_plural "%d words."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/panel.js:233
+msgid "Heading levels are out of order."
+msgstr ""
+
+#. translators: %d: number of headings
+#: assets/js/panel.js:235
+#, js-format
+msgid "%d heading, in order."
+msgid_plural "%d headings, in order."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of images
+#: assets/js/panel.js:242
+#, js-format
+msgid "%d image has no alt text."
+msgid_plural "%d images have no alt text."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of images
+#: assets/js/panel.js:244
+#, js-format
+msgid "%d image, none without alt text."
+msgid_plural "%d images, none without alt text."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of links
+#: assets/js/panel.js:250
+#, js-format
+msgid "%d link to a page of this site."
+msgid_plural "%d links to pages of this site."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of links
+#: assets/js/panel.js:256
+#, js-format
+msgid "%d link to another site."
+msgid_plural "%d links to other sites."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of sentences
+#: assets/js/panel.js:263
+#, js-format
+msgid "%d sentence has a number and no link to a source."
+msgid_plural "%d sentences have a number and no link to a source."
+msgstr[0] ""
+msgstr[1] ""
+
+#: assets/js/panel.js:264
+msgid "No sentence has a number without a link."
+msgstr ""
+
+#: assets/js/panel.js:283
+msgid "Structured data"
+msgstr ""
+
+#. translators: %s: names of schema.org types
+#: assets/js/panel.js:285
+#, js-format
+msgid "BirchSeek delivered structured data with this article: %s."
+msgstr ""
+
+#: assets/js/settings.js:25
+msgid "The REST API gives no answer. Look in the settings of your security plugin or firewall."
+msgstr ""
+
+#: assets/js/settings.js:30
+msgid "The REST API answers."
+msgstr ""
+
+#: assets/js/settings.js:35
+msgid "The REST API is closed to visitors. BirchSeek signs in, so the connection can still work. Send a test from BirchSeek to know."
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: assets/js/settings.js:42
+#, js-format
+msgid "The REST API does not answer with JSON (status %d). A security plugin, a firewall or the server configuration stops it."
+msgstr ""
+
+#: assets/js/settings.js:62
+msgid "WordPress could not check this. Look at Tools > Site Health."
+msgstr ""
+
+#: assets/js/settings.js:66
+msgid "The server gives the sign-in header to WordPress."
+msgstr ""
+
+#: assets/js/settings.js:70
+msgid "The server removes the Authorization header, so each sign-in fails. Save Settings > Permalinks again. If this does not help, ask your host to pass the header to PHP."
+msgstr ""
+
+#: assets/js/settings.js:101
+msgid "The file is live."
+msgstr ""
+
+#: assets/js/settings.js:102
+msgid "This address does not give the file of this page. A cache can have an old copy, or the server does not pass .txt addresses to WordPress."
+msgstr ""
+
+#: assets/js/settings.js:170
+msgid "Add"
+msgstr ""
+
+#: assets/js/settings.js:181
+msgid "The search did not work. Reload the page and try again."
+msgstr ""
+
+#: assets/js/settings.js:184
+msgid "Each result is already in the file."
+msgstr ""
+
+#: assets/js/settings.js:185
+msgid "Nothing found."
+msgstr ""

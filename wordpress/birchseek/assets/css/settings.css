@@ -1,0 +1,68 @@
+.birchseek-settings > h2 {
+	margin-top: 1.5em;
+}
+
+.birchseek-settings .widefat {
+	max-width: 960px;
+}
+
+.birchseek-settings .widefat th,
+.birchseek-settings .widefat td {
+	vertical-align: top;
+}
+
+.birchseek-checks th {
+	width: 180px;
+	font-weight: 600;
+}
+
+.birchseek-checks .birchseek-state {
+	width: 60px;
+	font-weight: 600;
+}
+
+.birchseek-checks [data-state="good"] .birchseek-state {
+	color: #007017;
+}
+
+.birchseek-checks [data-state="warn"] .birchseek-state {
+	color: #8a5a00;
+}
+
+.birchseek-checks [data-state="bad"] .birchseek-state {
+	color: #b32d2e;
+}
+
+.birchseek-crawlers th:first-child,
+.birchseek-crawlers td:first-child {
+	width: 300px;
+}
+
+.birchseek-selected,
+.birchseek-results {
+	max-width: 640px;
+	margin: 0 0 1em;
+}
+
+.birchseek-selected li,
+.birchseek-results li {
+	display: flex;
+	justify-content: space-between;
+	gap: 16px;
+	margin: 0;
+	padding: 6px 0;
+}
+
+@media (max-width: 782px) {
+	.birchseek-checks th,
+	.birchseek-checks td,
+	.birchseek-crawlers td,
+	.birchseek-crawlers tbody tr {
+		display: block;
+		width: auto;
+	}
+
+	.birchseek-crawlers thead {
+		display: none;
+	}
+}
