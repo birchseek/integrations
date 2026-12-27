@@ -15,7 +15,7 @@ const FIGURE = new RegExp(
   "i",
 );
 const EVIDENCE =
-  /\b(?:according to|stud(?:y|ies)|surveys?|surveyed|reports?|reported|research(?:ers)?|benchmarks?)\b/i;
+  /\b(?:according to|stud(?:y|ies)|surveys?|surveyed|reported|reports? (?:by|from|found|says?|shows?|that)|research(?:ers)?|benchmarks?)\b/i;
 
 /** Verbs that open an instruction. A step of a how-to has no source to check it against. */
 const INSTRUCTION = new Set(

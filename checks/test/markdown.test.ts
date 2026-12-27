@@ -119,7 +119,7 @@ test("figures with no source", () => {
 > A quote says that 3 out of 4 teams
 > replaced it, or 1,200 of them.
 
-A survey found that 12 teams agree. Set the timeout to 30% of the total.
+A survey found that 12 teams agree. A report by Acme names 7 of them. Share a report with 5 people. Set the timeout to 30% of the total.
 
 - It grew 12% last year.[^1]
 - It grew 13% last year ([source](https://example.org)).
@@ -136,6 +136,7 @@ Node 20 came out in 2023 with 5 changes.
     ["figure-source", "It *costs `x` $9* a month."],
     ["figure-source", "A quote says that 3 out of 4 teams\n> replaced it, or 1,200 of them."],
     ["figure-source", "A survey found that 12 teams agree."],
+    ["figure-source", "A report by Acme names 7 of them."],
     ["figure-source", "It grew 14% last year ([more](/blog/more))."],
   ]);
 });
