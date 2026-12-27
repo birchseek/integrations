@@ -64,7 +64,7 @@ export async function launch(binary, geckodriver) {
       await driver.sleep(wait);
       await inWindow(
         `const done = arguments[arguments.length - 1];
-         const { CustomizableUI } = ChromeUtils.importESModule("moz-src:///browser/components/customizableui/CustomizableUI.sys.mjs");
+         const { CustomizableUI } = window;
          CustomizableUI.addWidgetToArea(arguments[0], CustomizableUI.AREA_NAVBAR);
          const button = document.getElementById(arguments[0]);
          (button.querySelector(".unified-extensions-item-action-button") ?? button).click();
