@@ -59,7 +59,7 @@
     "styled-components": "^6.0.0"
   },
   "devDependencies": {
-    "@birchseek/checks": "^0.1.1",
+    "@birchseek/checks": "^0.1.2",
     "@birchseek/receiver": "^0.1.0",
     "@strapi/design-system": "^2.7.0",
     "@strapi/icons": "^2.7.0",
