@@ -1,0 +1,87 @@
+{
+  "name": "@birchseek/strapi-plugin",
+  "version": "0.1.0",
+  "description": "Checks the SEO of an entry while you write it, and receives articles from BirchSeek as drafts.",
+  "keywords": [
+    "strapi",
+    "plugin",
+    "strapi-plugin",
+    "seo",
+    "content",
+    "webhook",
+    "birchseek"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/strapi#readme",
+  "bugs": {
+    "url": "https://github.com/birchseek/integrations/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "strapi"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./admin/src/index.ts",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./server/src/index.ts",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "strapi-plugin build",
+    "prepack": "npm run build && npm run verify",
+    "test": "tsc -p . && node --test test/*.test.ts",
+    "verify": "strapi-plugin verify"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0",
+    "@strapi/icons": "^2.0.0",
+    "@strapi/strapi": "^5.12.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@birchseek/checks": "^0.1.0",
+    "@birchseek/receiver": "^0.1.0",
+    "@strapi/design-system": "^2.7.0",
+    "@strapi/icons": "^2.7.0",
+    "@strapi/sdk-plugin": "^6.1.1",
+    "@strapi/strapi": "^5.68.0",
+    "@types/react": "^18.3.0",
+    "domhandler": "^6.0.1",
+    "htmlparser2": "^12.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-intl": "^6.6.2",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.1.0",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "birchseek",
+    "displayName": "BirchSeek",
+    "description": "Checks the SEO of an entry while you write it, and receives articles from BirchSeek as drafts."
+  }
+}
