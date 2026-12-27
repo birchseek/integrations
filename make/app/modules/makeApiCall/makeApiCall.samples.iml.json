@@ -1,0 +1,9 @@
+{
+    "body": {
+        "projects": []
+    },
+    "headers": {
+        "content-type": "application/json"
+    },
+    "statusCode": 200
+}

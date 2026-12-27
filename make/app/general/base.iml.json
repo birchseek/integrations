@@ -1,0 +1,16 @@
+{
+    "baseUrl": "https://api.birchseek.com/v1/api",
+    "headers": {
+        "authorization": "Bearer {{connection.apiToken}}"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{body.message}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

@@ -1,0 +1,326 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": null,
+        "readme": "README.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "api-token": {
+                "label": "BirchSeek",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/api-token/api-token.communication.iml.json",
+                    "params": "connections/api-token/api-token.params.iml.json"
+                }
+            }
+        },
+        "endpoint": {},
+        "function": {},
+        "module": {
+            "watchPublishedArticles": {
+                "label": "Watch published articles",
+                "description": "Triggers when an article is published.",
+                "moduleType": "instant_trigger",
+                "connection": null,
+                "altConnection": null,
+                "webhook": "publishedArticle",
+                "codeFiles": {
+                    "communication": "modules/watchPublishedArticles/watchPublishedArticles.communication.iml.json",
+                    "staticParams": "modules/watchPublishedArticles/watchPublishedArticles.static-params.iml.json",
+                    "mappableParams": "modules/watchPublishedArticles/watchPublishedArticles.mappable-params.iml.json",
+                    "interface": "modules/watchPublishedArticles/watchPublishedArticles.interface.iml.json",
+                    "samples": "modules/watchPublishedArticles/watchPublishedArticles.samples.iml.json"
+                }
+            },
+            "startArticle": {
+                "label": "Start an article",
+                "description": "Starts the research and writing of an article. This costs credits.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "create",
+                "codeFiles": {
+                    "communication": "modules/startArticle/startArticle.communication.iml.json",
+                    "staticParams": "modules/startArticle/startArticle.static-params.iml.json",
+                    "mappableParams": "modules/startArticle/startArticle.mappable-params.iml.json",
+                    "interface": "modules/startArticle/startArticle.interface.iml.json",
+                    "samples": "modules/startArticle/startArticle.samples.iml.json"
+                }
+            },
+            "getArticle": {
+                "label": "Get an article",
+                "description": "Returns the details and the text of an article by its ID.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "read",
+                "codeFiles": {
+                    "communication": "modules/getArticle/getArticle.communication.iml.json",
+                    "staticParams": "modules/getArticle/getArticle.static-params.iml.json",
+                    "mappableParams": "modules/getArticle/getArticle.mappable-params.iml.json",
+                    "interface": "modules/getArticle/getArticle.interface.iml.json",
+                    "samples": "modules/getArticle/getArticle.samples.iml.json"
+                }
+            },
+            "searchArticles": {
+                "label": "Search articles",
+                "description": "Returns a list of articles filtered by text, state or date.",
+                "moduleType": "search",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/searchArticles/searchArticles.communication.iml.json",
+                    "staticParams": "modules/searchArticles/searchArticles.static-params.iml.json",
+                    "mappableParams": "modules/searchArticles/searchArticles.mappable-params.iml.json",
+                    "interface": "modules/searchArticles/searchArticles.interface.iml.json",
+                    "samples": "modules/searchArticles/searchArticles.samples.iml.json"
+                }
+            },
+            "listArticleClaims": {
+                "label": "List article claims",
+                "description": "Returns a list of the factual claims of an article, with the source and the check of each claim.",
+                "moduleType": "search",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/listArticleClaims/listArticleClaims.communication.iml.json",
+                    "staticParams": "modules/listArticleClaims/listArticleClaims.static-params.iml.json",
+                    "mappableParams": "modules/listArticleClaims/listArticleClaims.mappable-params.iml.json",
+                    "interface": "modules/listArticleClaims/listArticleClaims.interface.iml.json",
+                    "samples": "modules/listArticleClaims/listArticleClaims.samples.iml.json"
+                }
+            },
+            "listArticleResults": {
+                "label": "List article results",
+                "description": "Returns a list of the Google Search Console results of an article for the 28 days after its text went live.",
+                "moduleType": "search",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/listArticleResults/listArticleResults.communication.iml.json",
+                    "staticParams": "modules/listArticleResults/listArticleResults.static-params.iml.json",
+                    "mappableParams": "modules/listArticleResults/listArticleResults.mappable-params.iml.json",
+                    "interface": "modules/listArticleResults/listArticleResults.interface.iml.json",
+                    "samples": "modules/listArticleResults/listArticleResults.samples.iml.json"
+                }
+            },
+            "addKeywords": {
+                "label": "Add keywords to a project",
+                "description": "Adds keywords to the list of a project. This costs 1 credit for each started 50 new keywords.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "create",
+                "codeFiles": {
+                    "communication": "modules/addKeywords/addKeywords.communication.iml.json",
+                    "staticParams": "modules/addKeywords/addKeywords.static-params.iml.json",
+                    "mappableParams": "modules/addKeywords/addKeywords.mappable-params.iml.json",
+                    "interface": "modules/addKeywords/addKeywords.interface.iml.json",
+                    "samples": "modules/addKeywords/addKeywords.samples.iml.json"
+                }
+            },
+            "searchKeywords": {
+                "label": "Search keywords",
+                "description": "Returns a list of keywords filtered by status or kind, best first.",
+                "moduleType": "search",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/searchKeywords/searchKeywords.communication.iml.json",
+                    "staticParams": "modules/searchKeywords/searchKeywords.static-params.iml.json",
+                    "mappableParams": "modules/searchKeywords/searchKeywords.mappable-params.iml.json",
+                    "interface": "modules/searchKeywords/searchKeywords.interface.iml.json",
+                    "samples": "modules/searchKeywords/searchKeywords.samples.iml.json"
+                }
+            },
+            "getRun": {
+                "label": "Get a run",
+                "description": "Returns the status of a run by its ID, and the one action that takes it further.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "read",
+                "codeFiles": {
+                    "communication": "modules/getRun/getRun.communication.iml.json",
+                    "staticParams": "modules/getRun/getRun.static-params.iml.json",
+                    "mappableParams": "modules/getRun/getRun.mappable-params.iml.json",
+                    "interface": "modules/getRun/getRun.interface.iml.json",
+                    "samples": "modules/getRun/getRun.samples.iml.json"
+                }
+            },
+            "searchRuns": {
+                "label": "Search runs",
+                "description": "Returns a list of runs filtered by status, newest first.",
+                "moduleType": "search",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/searchRuns/searchRuns.communication.iml.json",
+                    "staticParams": "modules/searchRuns/searchRuns.static-params.iml.json",
+                    "mappableParams": "modules/searchRuns/searchRuns.mappable-params.iml.json",
+                    "interface": "modules/searchRuns/searchRuns.interface.iml.json",
+                    "samples": "modules/searchRuns/searchRuns.samples.iml.json"
+                }
+            },
+            "approveGate": {
+                "label": "Approve a gate",
+                "description": "Approves the topic, brief, draft or publishing of an article that waits. BirchSeek refuses a draft that is below its quality bar.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "update",
+                "codeFiles": {
+                    "communication": "modules/approveGate/approveGate.communication.iml.json",
+                    "staticParams": "modules/approveGate/approveGate.static-params.iml.json",
+                    "mappableParams": "modules/approveGate/approveGate.mappable-params.iml.json",
+                    "interface": "modules/approveGate/approveGate.interface.iml.json",
+                    "samples": "modules/approveGate/approveGate.samples.iml.json"
+                }
+            },
+            "rejectGate": {
+                "label": "Reject a gate",
+                "description": "Sends the brief or the draft back with a note. A rejected topic or publishing cancels the run.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "update",
+                "codeFiles": {
+                    "communication": "modules/rejectGate/rejectGate.communication.iml.json",
+                    "staticParams": "modules/rejectGate/rejectGate.static-params.iml.json",
+                    "mappableParams": "modules/rejectGate/rejectGate.mappable-params.iml.json",
+                    "interface": "modules/rejectGate/rejectGate.interface.iml.json",
+                    "samples": "modules/rejectGate/rejectGate.samples.iml.json"
+                }
+            },
+            "retryRun": {
+                "label": "Retry a run",
+                "description": "Starts a failed run again at the step that failed.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "update",
+                "codeFiles": {
+                    "communication": "modules/retryRun/retryRun.communication.iml.json",
+                    "staticParams": "modules/retryRun/retryRun.static-params.iml.json",
+                    "mappableParams": "modules/retryRun/retryRun.mappable-params.iml.json",
+                    "interface": "modules/retryRun/retryRun.interface.iml.json",
+                    "samples": "modules/retryRun/retryRun.samples.iml.json"
+                }
+            },
+            "cancelRun": {
+                "label": "Cancel a run",
+                "description": "Stops a run. This action cannot be undone, and the credits of a run whose research started are not returned.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "update",
+                "codeFiles": {
+                    "communication": "modules/cancelRun/cancelRun.communication.iml.json",
+                    "staticParams": "modules/cancelRun/cancelRun.static-params.iml.json",
+                    "mappableParams": "modules/cancelRun/cancelRun.mappable-params.iml.json",
+                    "interface": "modules/cancelRun/cancelRun.interface.iml.json",
+                    "samples": "modules/cancelRun/cancelRun.samples.iml.json"
+                }
+            },
+            "listProjects": {
+                "label": "List projects",
+                "description": "Returns a list of the projects that the token can reach.",
+                "moduleType": "search",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/listProjects/listProjects.communication.iml.json",
+                    "staticParams": "modules/listProjects/listProjects.static-params.iml.json",
+                    "mappableParams": "modules/listProjects/listProjects.mappable-params.iml.json",
+                    "interface": "modules/listProjects/listProjects.interface.iml.json",
+                    "samples": "modules/listProjects/listProjects.samples.iml.json"
+                }
+            },
+            "getProject": {
+                "label": "Get a project",
+                "description": "Returns the settings, connectors, credits and run limit of a project by its ID.",
+                "moduleType": "action",
+                "connection": "api-token",
+                "altConnection": null,
+                "actionCrud": "read",
+                "codeFiles": {
+                    "communication": "modules/getProject/getProject.communication.iml.json",
+                    "staticParams": "modules/getProject/getProject.static-params.iml.json",
+                    "mappableParams": "modules/getProject/getProject.mappable-params.iml.json",
+                    "interface": "modules/getProject/getProject.interface.iml.json",
+                    "samples": "modules/getProject/getProject.samples.iml.json"
+                }
+            },
+            "makeApiCall": {
+                "label": "Make an API call",
+                "description": "Performs an arbitrary authorized API call.",
+                "moduleType": "universal",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/makeApiCall/makeApiCall.communication.iml.json",
+                    "staticParams": "modules/makeApiCall/makeApiCall.static-params.iml.json",
+                    "mappableParams": "modules/makeApiCall/makeApiCall.mappable-params.iml.json",
+                    "interface": "modules/makeApiCall/makeApiCall.interface.iml.json",
+                    "samples": "modules/makeApiCall/makeApiCall.samples.iml.json"
+                }
+            }
+        },
+        "rpc": {
+            "listProjectOptions": {
+                "label": "List project options",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/listProjectOptions/listProjectOptions.communication.iml.json",
+                    "params": "rpcs/listProjectOptions/listProjectOptions.params.iml.json"
+                }
+            },
+            "listConnectorOptions": {
+                "label": "List connector options",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/listConnectorOptions/listConnectorOptions.communication.iml.json",
+                    "params": "rpcs/listConnectorOptions/listConnectorOptions.params.iml.json"
+                }
+            },
+            "listKeywordOptions": {
+                "label": "List keyword options",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/listKeywordOptions/listKeywordOptions.communication.iml.json",
+                    "params": "rpcs/listKeywordOptions/listKeywordOptions.params.iml.json"
+                }
+            },
+            "listWaitingRunOptions": {
+                "label": "List waiting run options",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/listWaitingRunOptions/listWaitingRunOptions.communication.iml.json",
+                    "params": "rpcs/listWaitingRunOptions/listWaitingRunOptions.params.iml.json"
+                }
+            }
+        },
+        "webhook": {
+            "publishedArticle": {
+                "label": "Published article",
+                "webhookType": "web",
+                "connection": "api-token",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/publishedArticle/publishedArticle.communication.iml.json",
+                    "params": "webhooks/publishedArticle/publishedArticle.params.iml.json",
+                    "attach": null,
+                    "detach": null
+                }
+            }
+        }
+    },
+    "origins": []
+}

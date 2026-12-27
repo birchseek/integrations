@@ -1,0 +1,25 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/keywords",
+    "method": "GET",
+    "qs": {
+        "limit": 100,
+        "status": "suggested"
+    },
+    "response": {
+        "limit": 300,
+        "iterate": {
+            "container": "{{body.opportunities}}",
+            "condition": "{{item.agent_selectable}}"
+        },
+        "output": {
+            "label": "{{item.phrase}}",
+            "value": "{{item.id}}"
+        }
+    },
+    "pagination": {
+        "qs": {
+            "cursor": "{{body.next_cursor}}"
+        },
+        "condition": "{{body.next_cursor}}"
+    }
+}

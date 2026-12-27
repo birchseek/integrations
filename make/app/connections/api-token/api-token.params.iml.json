@@ -1,0 +1,9 @@
+[
+    {
+        "name": "apiToken",
+        "type": "password",
+        "label": "API token",
+        "required": true,
+        "help": "In BirchSeek, open **Settings > Account > API tokens** and make a token. Select the scopes of the modules you use. The [documentation](https://birchseek.com/docs/api/#make-a-token) lists them."
+    }
+]

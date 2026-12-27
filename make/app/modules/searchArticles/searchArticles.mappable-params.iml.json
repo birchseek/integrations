@@ -1,0 +1,91 @@
+[
+    {
+        "name": "project_id",
+        "type": "select",
+        "label": "Project",
+        "options": "rpc://listProjectOptions",
+        "required": true
+    },
+    {
+        "name": "search",
+        "type": "text",
+        "label": "Text",
+        "help": "Text in the title, keyword or slug."
+    },
+    {
+        "name": "status",
+        "type": "select",
+        "label": "State",
+        "options": [
+            {
+                "label": "Draft",
+                "value": "draft"
+            },
+            {
+                "label": "Scheduled",
+                "value": "scheduled"
+            },
+            {
+                "label": "Published",
+                "value": "published"
+            },
+            {
+                "label": "Handed off",
+                "value": "handed_off"
+            },
+            {
+                "label": "Failed",
+                "value": "failed"
+            },
+            {
+                "label": "Archived",
+                "value": "archived"
+            }
+        ]
+    },
+    {
+        "name": "date_field",
+        "type": "select",
+        "label": "Date",
+        "options": [
+            {
+                "label": "Created",
+                "value": "created"
+            },
+            {
+                "label": "Published",
+                "value": "published"
+            },
+            {
+                "label": "Scheduled",
+                "value": "scheduled"
+            }
+        ],
+        "help": "The date that **From** and **To** use."
+    },
+    {
+        "name": "from",
+        "type": "date",
+        "time": false,
+        "label": "From",
+        "help": "The first day, in UTC."
+    },
+    {
+        "name": "to",
+        "type": "date",
+        "time": false,
+        "label": "To",
+        "help": "The last day, in UTC."
+    },
+    {
+        "name": "limit",
+        "type": "uinteger",
+        "label": "Limit",
+        "default": 10,
+        "required": true,
+        "help": "The maximum number of results to return.",
+        "validate": {
+            "min": 1
+        }
+    }
+]

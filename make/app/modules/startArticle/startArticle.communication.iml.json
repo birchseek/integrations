@@ -1,0 +1,21 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/runs",
+    "method": "POST",
+    "headers": {
+        "Idempotency-Key": "{{parameters.idempotency_key}}"
+    },
+    "type": "json",
+    "body": "{{omit(parameters, 'project_id', 'subject', 'idempotency_key')}}",
+    "response": {
+        "output": {
+            "{{...}}": "{{body}}",
+            "run": {
+                "{{...}}": "{{body.run}}",
+                "created_at": "{{if(body.run.created_at, parseDate(body.run.created_at), null)}}",
+                "dismissed_at": "{{if(body.run.dismissed_at, parseDate(body.run.dismissed_at), null)}}",
+                "finished_at": "{{if(body.run.finished_at, parseDate(body.run.finished_at), null)}}",
+                "waiting_for_agent_until": "{{if(body.run.waiting_for_agent_until, parseDate(body.run.waiting_for_agent_until), null)}}"
+            }
+        }
+    }
+}

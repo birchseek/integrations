@@ -1,0 +1,29 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/articles",
+    "method": "GET",
+    "qs": {
+        "limit": 100,
+        "search": "{{parameters.search}}",
+        "status": "{{parameters.status}}",
+        "date_field": "{{parameters.date_field}}",
+        "from": "{{if(parameters.from, formatDate(parameters.from, 'YYYY-MM-DD', 'UTC'), undefined)}}",
+        "to": "{{if(parameters.to, formatDate(parameters.to, 'YYYY-MM-DD', 'UTC'), undefined)}}"
+    },
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": "{{body.articles}}",
+        "output": {
+            "{{...}}": "{{item}}",
+            "created_at": "{{if(item.created_at, parseDate(item.created_at), null)}}",
+            "published_at": "{{if(item.published_at, parseDate(item.published_at), null)}}",
+            "scheduled_publish_at": "{{if(item.scheduled_publish_at, parseDate(item.scheduled_publish_at), null)}}",
+            "updated_at": "{{if(item.updated_at, parseDate(item.updated_at), null)}}"
+        }
+    },
+    "pagination": {
+        "qs": {
+            "cursor": "{{body.next_cursor}}"
+        },
+        "condition": "{{body.next_cursor}}"
+    }
+}

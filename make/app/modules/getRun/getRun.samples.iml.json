@@ -1,0 +1,56 @@
+{
+    "generation": {},
+    "next_action": {
+        "ai_editor": {},
+        "article_id": "0199f0c8-1111-7000-8000-000000000009",
+        "blocking_reasons": [
+            "content score 64 is below 70"
+        ],
+        "failure_class": "hard",
+        "gate": "brief_approval",
+        "human_action_url": "https://birchseek.com/app/billing",
+        "kind": "approve_gate",
+        "next_attempt_at": "2026-12-01T09:00:00Z",
+        "payload_schema": {},
+        "pending_generation_tasks": 0,
+        "reason": "The brief is ready. Approve as-is, or supply an edited section_plan.",
+        "requests": [
+            {
+                "method": "POST",
+                "path": "/v1/api/runs/0199f0c8-1111-7000-8000-000000000003/gates/brief_approval/approve"
+            }
+        ],
+        "step": "research",
+        "step_id": "0199f0c8-1111-7000-8000-000000000009",
+        "waiting_for": "ai_editor"
+    },
+    "options": {},
+    "run": {
+        "article_id": "0199f0c8-1111-7000-8000-000000000009",
+        "cost_usd": 0.42,
+        "created_at": "2026-12-01T09:00:00Z",
+        "current_step": "brief_approval",
+        "dismissed_at": "2026-12-01T09:00:00Z",
+        "error": "credits_exhausted",
+        "failure": {},
+        "finished_at": "2026-12-01T09:00:00Z",
+        "generation_mode": "openrouter",
+        "id": "0199f0c8-1111-7000-8000-000000000009",
+        "project_id": "0199f0c8-1111-7000-8000-000000000009",
+        "recovery": {},
+        "started_via": "mcp",
+        "status": "awaiting_approval",
+        "waiting_for_agent_until": "2026-12-01T09:00:00Z"
+    },
+    "steps": [
+        {
+            "attempt": 1,
+            "error": "timeout",
+            "finished_at": "2026-12-01T09:00:00Z",
+            "id": "0199f0c8-1111-7000-8000-000000000009",
+            "started_at": "2026-12-01T09:00:00Z",
+            "status": "succeeded",
+            "step": "research"
+        }
+    ]
+}

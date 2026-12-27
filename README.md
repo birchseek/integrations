@@ -14,6 +14,7 @@ writes SEO articles and checks each claim against its source.
 | `receiver/` | JavaScript library that receives BirchSeek webhooks | MIT |
 | `n8n/` | n8n community nodes | MIT |
 | `zapier/` | Zapier app | MIT |
+| `make/` | Make custom app | MIT |
 | `browser-extension/` | SEO check for the page you are on | MIT |
 | `vscode/` | SEO check for Markdown and MDX | MIT |
 

@@ -1,0 +1,17 @@
+{
+    "url": "/articles/{{encodeURL(parameters.article_id)}}",
+    "method": "GET",
+    "qs": {
+        "include_body": true
+    },
+    "response": {
+        "output": {
+            "{{...}}": "{{body}}",
+            "article": {
+                "{{...}}": "{{body.article}}",
+                "published_at": "{{if(body.article.published_at, parseDate(body.article.published_at), null)}}",
+                "scheduled_publish_at": "{{if(body.article.scheduled_publish_at, parseDate(body.article.scheduled_publish_at), null)}}"
+            }
+        }
+    }
+}

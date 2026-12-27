@@ -1,0 +1,67 @@
+[
+    {
+        "name": "project_id",
+        "type": "select",
+        "label": "Project",
+        "options": "rpc://listProjectOptions",
+        "required": true
+    },
+    {
+        "name": "status",
+        "type": "select",
+        "label": "Status",
+        "options": [
+            {
+                "label": "Suggested",
+                "value": "suggested"
+            },
+            {
+                "label": "Approved",
+                "value": "approved"
+            },
+            {
+                "label": "Rejected",
+                "value": "rejected"
+            },
+            {
+                "label": "Used",
+                "value": "used"
+            }
+        ]
+    },
+    {
+        "name": "kind",
+        "type": "select",
+        "label": "Kind",
+        "help": "How the keyword was found.",
+        "options": [
+            {
+                "label": "Seed",
+                "value": "seed"
+            },
+            {
+                "label": "Gap",
+                "value": "gap"
+            },
+            {
+                "label": "Quick win",
+                "value": "quick_win"
+            },
+            {
+                "label": "Cluster sibling",
+                "value": "cluster_sibling"
+            }
+        ]
+    },
+    {
+        "name": "limit",
+        "type": "uinteger",
+        "label": "Limit",
+        "default": 10,
+        "required": true,
+        "help": "The maximum number of results to return.",
+        "validate": {
+            "min": 1
+        }
+    }
+]

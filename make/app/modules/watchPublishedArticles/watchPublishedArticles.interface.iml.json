@@ -1,0 +1,152 @@
+[
+    {
+        "name": "article",
+        "type": "collection",
+        "label": "Article",
+        "spec": [
+            {
+                "name": "connector_id",
+                "type": "text",
+                "label": "Connector ID"
+            },
+            {
+                "name": "id",
+                "type": "text",
+                "label": "ID"
+            },
+            {
+                "name": "meta_description",
+                "type": "text",
+                "label": "Meta description"
+            },
+            {
+                "name": "meta_title",
+                "type": "text",
+                "label": "Meta title"
+            },
+            {
+                "name": "primary_keyword",
+                "type": "text",
+                "label": "Primary keyword"
+            },
+            {
+                "name": "project_id",
+                "type": "text",
+                "label": "Project ID"
+            },
+            {
+                "name": "published_at",
+                "type": "date",
+                "label": "Published at"
+            },
+            {
+                "name": "published_url",
+                "type": "text",
+                "label": "Published URL"
+            },
+            {
+                "name": "scheduled_publish_at",
+                "type": "date",
+                "label": "Scheduled publish at"
+            },
+            {
+                "name": "secondary_keywords",
+                "type": "array",
+                "label": "Secondary keywords",
+                "spec": {
+                    "type": "text"
+                }
+            },
+            {
+                "name": "slug",
+                "type": "text",
+                "label": "Slug"
+            },
+            {
+                "name": "status",
+                "type": "text",
+                "label": "Status"
+            },
+            {
+                "name": "title",
+                "type": "text",
+                "label": "Title"
+            }
+        ]
+    },
+    {
+        "name": "body",
+        "type": "collection",
+        "label": "Body",
+        "spec": [
+            {
+                "name": "html",
+                "type": "text",
+                "label": "HTML"
+            },
+            {
+                "name": "markdown",
+                "type": "text",
+                "label": "Markdown"
+            }
+        ]
+    },
+    {
+        "name": "claims_summary",
+        "type": "collection",
+        "label": "Claims summary",
+        "spec": [
+            {
+                "name": "cut",
+                "type": "integer",
+                "label": "Cut"
+            },
+            {
+                "name": "total",
+                "type": "integer",
+                "label": "Total"
+            },
+            {
+                "name": "unresolved",
+                "type": "integer",
+                "label": "Unresolved"
+            },
+            {
+                "name": "verified",
+                "type": "integer",
+                "label": "Verified"
+            }
+        ]
+    },
+    {
+        "name": "exchange_links",
+        "type": "array",
+        "label": "Exchange links",
+        "spec": {
+            "type": "collection"
+        }
+    },
+    {
+        "name": "indexing",
+        "type": "collection",
+        "label": "Indexing"
+    },
+    {
+        "name": "publishes",
+        "type": "array",
+        "label": "Publishes",
+        "spec": {
+            "type": "collection"
+        }
+    },
+    {
+        "name": "scores",
+        "type": "collection",
+        "label": "Scores"
+    },
+    {
+        "name": "style_findings",
+        "type": "any",
+        "label": "Style findings"
+    }
+]

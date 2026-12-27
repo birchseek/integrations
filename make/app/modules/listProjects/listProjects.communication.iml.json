@@ -1,0 +1,12 @@
+{
+    "url": "/projects",
+    "method": "GET",
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": "{{body.projects}}",
+        "output": {
+            "{{...}}": "{{item}}",
+            "created_at": "{{if(item.created_at, parseDate(item.created_at), null)}}"
+        }
+    }
+}

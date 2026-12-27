@@ -1,0 +1,77 @@
+[
+    {
+        "name": "created_at",
+        "type": "date",
+        "label": "Created at"
+    },
+    {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+    },
+    {
+        "name": "pipeline_run_id",
+        "type": "text",
+        "label": "Pipeline run ID"
+    },
+    {
+        "name": "placement",
+        "type": "text",
+        "label": "Placement"
+    },
+    {
+        "name": "placement_url",
+        "type": "text",
+        "label": "Placement URL"
+    },
+    {
+        "name": "primary_keyword",
+        "type": "text",
+        "label": "Primary keyword"
+    },
+    {
+        "name": "published_at",
+        "type": "date",
+        "label": "Published at"
+    },
+    {
+        "name": "published_url",
+        "type": "text",
+        "label": "Published URL"
+    },
+    {
+        "name": "run_status",
+        "type": "text",
+        "label": "Run status"
+    },
+    {
+        "name": "scheduled_publish_at",
+        "type": "date",
+        "label": "Scheduled publish at"
+    },
+    {
+        "name": "slug",
+        "type": "text",
+        "label": "Slug"
+    },
+    {
+        "name": "state",
+        "type": "text",
+        "label": "State"
+    },
+    {
+        "name": "status",
+        "type": "text",
+        "label": "Status"
+    },
+    {
+        "name": "title",
+        "type": "text",
+        "label": "Title"
+    },
+    {
+        "name": "updated_at",
+        "type": "date",
+        "label": "Updated at"
+    }
+]

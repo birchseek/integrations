@@ -1,0 +1,34 @@
+[
+    {
+        "name": "added",
+        "type": "integer",
+        "label": "Added"
+    },
+    {
+        "name": "credits",
+        "type": "integer",
+        "label": "Credits"
+    },
+    {
+        "name": "research_run",
+        "type": "collection",
+        "label": "Research run"
+    },
+    {
+        "name": "skipped",
+        "type": "array",
+        "label": "Skipped",
+        "spec": [
+            {
+                "name": "phrase",
+                "type": "text",
+                "label": "Phrase"
+            },
+            {
+                "name": "reason",
+                "type": "text",
+                "label": "Reason"
+            }
+        ]
+    }
+]

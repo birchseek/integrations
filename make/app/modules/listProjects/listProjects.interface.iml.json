@@ -1,0 +1,42 @@
+[
+    {
+        "name": "created_at",
+        "type": "date",
+        "label": "Created at"
+    },
+    {
+        "name": "domain",
+        "type": "text",
+        "label": "Domain"
+    },
+    {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+    },
+    {
+        "name": "language",
+        "type": "text",
+        "label": "Language"
+    },
+    {
+        "name": "name",
+        "type": "text",
+        "label": "Name"
+    },
+    {
+        "name": "owner_email",
+        "type": "text",
+        "label": "Owner email"
+    },
+    {
+        "name": "role",
+        "type": "text",
+        "label": "Role"
+    },
+    {
+        "name": "site_base_url",
+        "type": "text",
+        "label": "Site base URL"
+    }
+]

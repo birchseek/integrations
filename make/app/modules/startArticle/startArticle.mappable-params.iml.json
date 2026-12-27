@@ -1,0 +1,90 @@
+[
+    {
+        "name": "project_id",
+        "type": "select",
+        "label": "Project",
+        "options": "rpc://listProjectOptions",
+        "required": true
+    },
+    {
+        "name": "subject",
+        "type": "select",
+        "label": "Write about",
+        "required": true,
+        "default": "topic",
+        "options": [
+            {
+                "label": "A topic",
+                "value": "topic",
+                "nested": [
+                    {
+                        "name": "topic",
+                        "type": "text",
+                        "label": "Topic",
+                        "required": true,
+                        "help": "What the article is about. For example, `crm for plumbers`."
+                    }
+                ]
+            },
+            {
+                "label": "A keyword from the list",
+                "value": "keyword",
+                "nested": [
+                    {
+                        "name": "opportunity_id",
+                        "type": "select",
+                        "label": "Keyword",
+                        "required": true,
+                        "options": "rpc://listKeywordOptions"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "idempotency_key",
+        "type": "text",
+        "label": "Unique key",
+        "required": true,
+        "validate": {
+            "max": 255
+        },
+        "help": "A value that is different for each article, for example the ID of a row. When the scenario runs again with the same value, you get the first run and pay once."
+    },
+    {
+        "name": "title_override",
+        "type": "text",
+        "label": "Title",
+        "help": "Leave empty and BirchSeek writes the title."
+    },
+    {
+        "name": "instructions",
+        "type": "text",
+        "multiline": true,
+        "label": "Instructions",
+        "validate": {
+            "max": 2000
+        },
+        "help": "Instructions for this article only."
+    },
+    {
+        "name": "reference_url",
+        "type": "url",
+        "label": "Reference URL",
+        "help": "A page whose structure and tone the brief follows."
+    },
+    {
+        "name": "template_id",
+        "type": "text",
+        "label": "Template ID",
+        "advanced": true,
+        "help": "A content template to write to."
+    },
+    {
+        "name": "ai_images",
+        "type": "boolean",
+        "label": "AI images",
+        "advanced": true,
+        "help": "Select **No** for an article with no AI images."
+    }
+]

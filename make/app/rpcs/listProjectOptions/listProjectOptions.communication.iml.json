@@ -1,0 +1,12 @@
+{
+    "url": "/projects",
+    "method": "GET",
+    "response": {
+        "limit": 300,
+        "iterate": "{{body.projects}}",
+        "output": {
+            "label": "{{item.name}} ({{item.domain}})",
+            "value": "{{item.id}}"
+        }
+    }
+}

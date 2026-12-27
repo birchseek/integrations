@@ -1,0 +1,141 @@
+[
+    {
+        "name": "active_runs",
+        "type": "integer",
+        "label": "Active runs"
+    },
+    {
+        "name": "ai_approvals",
+        "type": "boolean",
+        "label": "AI approvals"
+    },
+    {
+        "name": "connectors",
+        "type": "array",
+        "label": "Connectors",
+        "spec": [
+            {
+                "name": "has_secret",
+                "type": "boolean",
+                "label": "Has secret"
+            },
+            {
+                "name": "id",
+                "type": "text",
+                "label": "ID"
+            },
+            {
+                "name": "last_error",
+                "type": "text",
+                "label": "Last error"
+            },
+            {
+                "name": "last_test_at",
+                "type": "date",
+                "label": "Last test at"
+            },
+            {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+            },
+            {
+                "name": "status",
+                "type": "text",
+                "label": "Status"
+            },
+            {
+                "name": "type",
+                "type": "text",
+                "label": "Type"
+            }
+        ]
+    },
+    {
+        "name": "context_documents",
+        "type": "collection",
+        "label": "Context documents"
+    },
+    {
+        "name": "credit_costs",
+        "type": "collection",
+        "label": "Credit costs"
+    },
+    {
+        "name": "credits",
+        "type": "collection",
+        "label": "Credits"
+    },
+    {
+        "name": "gate_config",
+        "type": "collection",
+        "label": "Gate config"
+    },
+    {
+        "name": "generation_mode",
+        "type": "text",
+        "label": "Generation mode"
+    },
+    {
+        "name": "internal_links",
+        "type": "collection",
+        "label": "Internal links"
+    },
+    {
+        "name": "max_active_runs",
+        "type": "integer",
+        "label": "Max active runs"
+    },
+    {
+        "name": "mcp_run_gate_config",
+        "type": "collection",
+        "label": "Mcp run gate config"
+    },
+    {
+        "name": "plan",
+        "type": "text",
+        "label": "Plan"
+    },
+    {
+        "name": "project",
+        "type": "collection",
+        "label": "Project",
+        "spec": [
+            {
+                "name": "created_at",
+                "type": "date",
+                "label": "Created at"
+            },
+            {
+                "name": "domain",
+                "type": "text",
+                "label": "Domain"
+            },
+            {
+                "name": "id",
+                "type": "text",
+                "label": "ID"
+            },
+            {
+                "name": "language",
+                "type": "text",
+                "label": "Language"
+            },
+            {
+                "name": "name",
+                "type": "text",
+                "label": "Name"
+            },
+            {
+                "name": "site_base_url",
+                "type": "text",
+                "label": "Site base URL"
+            }
+        ]
+    },
+    {
+        "name": "settings",
+        "type": "collection",
+        "label": "Settings"
+    }
+]

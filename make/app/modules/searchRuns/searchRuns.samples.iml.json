@@ -1,0 +1,17 @@
+{
+    "article_id": "0199f0c8-1111-7000-8000-000000000009",
+    "cost_usd": 0.42,
+    "created_at": "2026-12-01T09:00:00Z",
+    "current_step": "brief_approval",
+    "dismissed_at": "2026-12-01T09:00:00Z",
+    "error": "credits_exhausted",
+    "failure": {},
+    "finished_at": "2026-12-01T09:00:00Z",
+    "generation_mode": "openrouter",
+    "id": "0199f0c8-1111-7000-8000-000000000009",
+    "project_id": "0199f0c8-1111-7000-8000-000000000009",
+    "recovery": {},
+    "started_via": "mcp",
+    "status": "awaiting_approval",
+    "waiting_for_agent_until": "2026-12-01T09:00:00Z"
+}

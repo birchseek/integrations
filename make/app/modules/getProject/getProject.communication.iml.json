@@ -1,0 +1,7 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}",
+    "method": "GET",
+    "response": {
+        "output": "{{body}}"
+    }
+}

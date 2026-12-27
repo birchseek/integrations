@@ -1,0 +1,57 @@
+[
+    {
+        "name": "agent_block_reason",
+        "type": "text",
+        "label": "Agent block reason"
+    },
+    {
+        "name": "agent_selectable",
+        "type": "boolean",
+        "label": "Agent selectable"
+    },
+    {
+        "name": "article_id",
+        "type": "text",
+        "label": "Article ID"
+    },
+    {
+        "name": "created_at",
+        "type": "date",
+        "label": "Created at"
+    },
+    {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+    },
+    {
+        "name": "kind",
+        "type": "text",
+        "label": "Kind"
+    },
+    {
+        "name": "metrics",
+        "type": "collection",
+        "label": "Metrics"
+    },
+    {
+        "name": "phrase",
+        "type": "text",
+        "label": "Phrase"
+    },
+    {
+        "name": "rationale",
+        "type": "text",
+        "label": "Rationale"
+    },
+    {
+        "name": "score",
+        "type": "number",
+        "label": "Score"
+    },
+    {
+        "name": "status",
+        "type": "text",
+        "label": "Status"
+    }
+]

@@ -1,0 +1,14 @@
+{
+    "claim_text": "The basic plan costs $49 a month.",
+    "claim_type": "price",
+    "id": "0199f0c8-1111-7000-8000-000000000009",
+    "section_id": "0199f0c8-1111-7000-8000-000000000009",
+    "source_quote": "Basic: $49/mo",
+    "source_title": "Pricing",
+    "source_url": "https://example.com/pricing",
+    "stale": false,
+    "verification_detail": null,
+    "verification_state": "verified",
+    "verification_status": "verified",
+    "verified_at": "2026-12-01T09:00:00Z"
+}

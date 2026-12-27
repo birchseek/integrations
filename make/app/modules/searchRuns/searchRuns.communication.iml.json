@@ -1,0 +1,25 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/runs",
+    "method": "GET",
+    "qs": {
+        "limit": 100,
+        "status": "{{parameters.status}}"
+    },
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": "{{body.runs}}",
+        "output": {
+            "{{...}}": "{{item}}",
+            "created_at": "{{if(item.created_at, parseDate(item.created_at), null)}}",
+            "dismissed_at": "{{if(item.dismissed_at, parseDate(item.dismissed_at), null)}}",
+            "finished_at": "{{if(item.finished_at, parseDate(item.finished_at), null)}}",
+            "waiting_for_agent_until": "{{if(item.waiting_for_agent_until, parseDate(item.waiting_for_agent_until), null)}}"
+        }
+    },
+    "pagination": {
+        "qs": {
+            "cursor": "{{body.next_cursor}}"
+        },
+        "condition": "{{body.next_cursor}}"
+    }
+}

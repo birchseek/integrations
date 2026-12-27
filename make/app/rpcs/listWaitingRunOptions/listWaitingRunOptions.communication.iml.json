@@ -1,0 +1,16 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/runs",
+    "method": "GET",
+    "qs": {
+        "limit": 100,
+        "status": "awaiting_approval"
+    },
+    "response": {
+        "limit": 300,
+        "iterate": "{{body.runs}}",
+        "output": {
+            "label": "{{item.current_step}}, {{formatDate(item.created_at, 'YYYY-MM-DD HH:mm')}}",
+            "value": "{{item.id}}"
+        }
+    }
+}

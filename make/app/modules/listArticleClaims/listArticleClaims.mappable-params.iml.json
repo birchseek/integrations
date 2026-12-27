@@ -1,0 +1,19 @@
+[
+    {
+        "name": "article_id",
+        "type": "text",
+        "label": "Article ID",
+        "required": true
+    },
+    {
+        "name": "limit",
+        "type": "uinteger",
+        "label": "Limit",
+        "default": 10,
+        "required": true,
+        "help": "The maximum number of results to return.",
+        "validate": {
+            "min": 1
+        }
+    }
+]

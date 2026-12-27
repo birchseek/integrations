@@ -1,0 +1,21 @@
+{
+    "url": "https://api.birchseek.com/v1/api/me",
+    "method": "GET",
+    "headers": {
+        "authorization": "Bearer {{parameters.apiToken}}"
+    },
+    "response": {
+        "metadata": {
+            "type": "email",
+            "value": "{{body.user.email}}"
+        },
+        "error": {
+            "message": "[{{statusCode}}] {{body.message}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization"
+        ]
+    }
+}

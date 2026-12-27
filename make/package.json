@@ -1,0 +1,11 @@
+{
+  "name": "birchseek-make",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BirchSeek app for Make",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

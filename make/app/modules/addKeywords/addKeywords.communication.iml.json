@@ -1,0 +1,11 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/keywords",
+    "method": "POST",
+    "type": "json",
+    "body": {
+        "phrases": "{{parameters.phrases}}"
+    },
+    "response": {
+        "output": "{{body}}"
+    }
+}

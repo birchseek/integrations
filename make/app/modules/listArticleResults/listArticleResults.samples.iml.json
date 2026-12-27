@@ -1,0 +1,38 @@
+{
+    "after": {
+        "clicks": 120,
+        "end": "2026-12-01",
+        "impressions": 4100,
+        "position": 8.4,
+        "queries": 57,
+        "start": "2026-12-01"
+    },
+    "article_id": "0199f0c8-1111-7000-8000-000000000009",
+    "before": {
+        "clicks": 120,
+        "end": "2026-12-01",
+        "impressions": 4100,
+        "position": 8.4,
+        "queries": 57,
+        "start": "2026-12-01"
+    },
+    "changed_on": [
+        "2026-12-01"
+    ],
+    "computed_at": "2026-12-01T09:00:00Z",
+    "days_missing": 0,
+    "days_needed": 56,
+    "due_on": "2026-12-01",
+    "id": "0199f0c8-1111-7000-8000-000000000009",
+    "kind": "refresh",
+    "live_on": "2026-12-01",
+    "next_step": {},
+    "queries": {},
+    "queries_gone": 3,
+    "queries_new": 12,
+    "title": "The best CRM for plumbers",
+    "url": "https://acme.com/blog/best-crm-for-plumbers",
+    "verdict": "gain",
+    "verdict_label": "Gain",
+    "waiting_for": "days"
+}

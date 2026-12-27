@@ -1,0 +1,13 @@
+{
+    "condition": "{{body.event == 'article.published' && body.test != true}}",
+    "respond": {
+        "status": 200,
+        "type": "json",
+        "body": {
+            "ok": true
+        }
+    },
+    "output": {
+        "id": "{{body.article.id}}"
+    }
+}

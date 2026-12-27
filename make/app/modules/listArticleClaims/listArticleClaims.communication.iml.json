@@ -1,0 +1,12 @@
+{
+    "url": "/articles/{{encodeURL(parameters.article_id)}}/claims",
+    "method": "GET",
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": "{{body.claims}}",
+        "output": {
+            "{{...}}": "{{item}}",
+            "verified_at": "{{if(item.verified_at, parseDate(item.verified_at), null)}}"
+        }
+    }
+}

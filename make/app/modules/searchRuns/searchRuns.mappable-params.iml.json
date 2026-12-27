@@ -1,0 +1,56 @@
+[
+    {
+        "name": "project_id",
+        "type": "select",
+        "label": "Project",
+        "options": "rpc://listProjectOptions",
+        "required": true
+    },
+    {
+        "name": "status",
+        "type": "select",
+        "label": "Status",
+        "help": "Select **Awaiting approval** to find the runs that wait for you.",
+        "options": [
+            {
+                "label": "Awaiting approval",
+                "value": "awaiting_approval"
+            },
+            {
+                "label": "Running",
+                "value": "running"
+            },
+            {
+                "label": "Review required",
+                "value": "review_required"
+            },
+            {
+                "label": "Paused",
+                "value": "paused"
+            },
+            {
+                "label": "Failed",
+                "value": "failed"
+            },
+            {
+                "label": "Cancelled",
+                "value": "cancelled"
+            },
+            {
+                "label": "Completed",
+                "value": "completed"
+            }
+        ]
+    },
+    {
+        "name": "limit",
+        "type": "uinteger",
+        "label": "Limit",
+        "default": 10,
+        "required": true,
+        "help": "The maximum number of results to return.",
+        "validate": {
+            "min": 1
+        }
+    }
+]

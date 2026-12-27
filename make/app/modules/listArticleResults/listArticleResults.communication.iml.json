@@ -1,0 +1,12 @@
+{
+    "url": "/articles/{{encodeURL(parameters.article_id)}}/results",
+    "method": "GET",
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": "{{body.results}}",
+        "output": {
+            "{{...}}": "{{item}}",
+            "computed_at": "{{if(item.computed_at, parseDate(item.computed_at), null)}}"
+        }
+    }
+}

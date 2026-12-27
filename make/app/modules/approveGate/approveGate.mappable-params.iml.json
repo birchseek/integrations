@@ -1,0 +1,77 @@
+[
+    {
+        "name": "project_id",
+        "type": "select",
+        "label": "Project",
+        "options": "rpc://listProjectOptions",
+        "help": "Fills the list of runs that wait. Leave empty when you map the run ID."
+    },
+    {
+        "name": "run_id",
+        "type": "select",
+        "label": "Run ID",
+        "required": true,
+        "mode": "edit",
+        "options": "rpc://listWaitingRunOptions",
+        "help": "Select a run that waits for approval, or map the ID of a run."
+    },
+    {
+        "name": "gate",
+        "type": "select",
+        "label": "Gate",
+        "required": true,
+        "help": "The step where the run waits. The output `next_action.gate` of **Get a run** has it.",
+        "options": [
+            {
+                "label": "Topic",
+                "value": "topic_approval",
+                "nested": [
+                    {
+                        "name": "opportunity_id",
+                        "type": "select",
+                        "mode": "edit",
+                        "label": "Keyword ID",
+                        "required": true,
+                        "options": "rpc://listKeywordOptions",
+                        "help": "The keyword to write about. To select one, choose a project first."
+                    }
+                ]
+            },
+            {
+                "label": "Brief",
+                "value": "brief_approval"
+            },
+            {
+                "label": "Draft",
+                "value": "draft_review"
+            },
+            {
+                "label": "Publish",
+                "value": "publish_approval",
+                "nested": [
+                    {
+                        "name": "connector_id",
+                        "type": "select",
+                        "mode": "edit",
+                        "label": "Connector ID",
+                        "required": true,
+                        "options": "rpc://listConnectorOptions",
+                        "help": "Where to publish. The token needs the `publish` scope. To select one, choose a project first."
+                    },
+                    {
+                        "name": "publish_date",
+                        "type": "date",
+                        "label": "Publish date",
+                        "help": "A time in the future schedules the article. Leave empty to publish now."
+                    },
+                    {
+                        "name": "slug_override",
+                        "type": "text",
+                        "label": "Slug",
+                        "help": "A slug in place of the slug of the article."
+                    }
+                ]
+            }
+        ]
+    }
+]

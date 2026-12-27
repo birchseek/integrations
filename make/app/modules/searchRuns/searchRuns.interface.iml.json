@@ -1,0 +1,77 @@
+[
+    {
+        "name": "article_id",
+        "type": "text",
+        "label": "Article ID"
+    },
+    {
+        "name": "cost_usd",
+        "type": "number",
+        "label": "Cost usd"
+    },
+    {
+        "name": "created_at",
+        "type": "date",
+        "label": "Created at"
+    },
+    {
+        "name": "current_step",
+        "type": "text",
+        "label": "Current step"
+    },
+    {
+        "name": "dismissed_at",
+        "type": "date",
+        "label": "Dismissed at"
+    },
+    {
+        "name": "error",
+        "type": "text",
+        "label": "Error"
+    },
+    {
+        "name": "failure",
+        "type": "collection",
+        "label": "Failure"
+    },
+    {
+        "name": "finished_at",
+        "type": "date",
+        "label": "Finished at"
+    },
+    {
+        "name": "generation_mode",
+        "type": "text",
+        "label": "Generation mode"
+    },
+    {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+    },
+    {
+        "name": "project_id",
+        "type": "text",
+        "label": "Project ID"
+    },
+    {
+        "name": "recovery",
+        "type": "collection",
+        "label": "Recovery"
+    },
+    {
+        "name": "started_via",
+        "type": "text",
+        "label": "Started via"
+    },
+    {
+        "name": "status",
+        "type": "text",
+        "label": "Status"
+    },
+    {
+        "name": "waiting_for_agent_until",
+        "type": "date",
+        "label": "Waiting for agent until"
+    }
+]

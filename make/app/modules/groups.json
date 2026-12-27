@@ -1,0 +1,44 @@
+[
+    {
+        "label": "Articles",
+        "modules": [
+            "watchPublishedArticles",
+            "startArticle",
+            "getArticle",
+            "searchArticles",
+            "listArticleClaims",
+            "listArticleResults"
+        ]
+    },
+    {
+        "label": "Approvals and runs",
+        "modules": [
+            "getRun",
+            "searchRuns",
+            "approveGate",
+            "rejectGate",
+            "retryRun",
+            "cancelRun"
+        ]
+    },
+    {
+        "label": "Keywords",
+        "modules": [
+            "addKeywords",
+            "searchKeywords"
+        ]
+    },
+    {
+        "label": "Projects",
+        "modules": [
+            "listProjects",
+            "getProject"
+        ]
+    },
+    {
+        "label": "Other",
+        "modules": [
+            "makeApiCall"
+        ]
+    }
+]

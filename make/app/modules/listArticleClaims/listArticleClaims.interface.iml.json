@@ -1,0 +1,62 @@
+[
+    {
+        "name": "claim_text",
+        "type": "text",
+        "label": "Claim text"
+    },
+    {
+        "name": "claim_type",
+        "type": "text",
+        "label": "Claim type"
+    },
+    {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+    },
+    {
+        "name": "section_id",
+        "type": "text",
+        "label": "Section ID"
+    },
+    {
+        "name": "source_quote",
+        "type": "text",
+        "label": "Source quote"
+    },
+    {
+        "name": "source_title",
+        "type": "text",
+        "label": "Source title"
+    },
+    {
+        "name": "source_url",
+        "type": "text",
+        "label": "Source URL"
+    },
+    {
+        "name": "stale",
+        "type": "boolean",
+        "label": "Stale"
+    },
+    {
+        "name": "verification_detail",
+        "type": "any",
+        "label": "Verification detail"
+    },
+    {
+        "name": "verification_state",
+        "type": "text",
+        "label": "Verification state"
+    },
+    {
+        "name": "verification_status",
+        "type": "text",
+        "label": "Verification status"
+    },
+    {
+        "name": "verified_at",
+        "type": "date",
+        "label": "Verified at"
+    }
+]

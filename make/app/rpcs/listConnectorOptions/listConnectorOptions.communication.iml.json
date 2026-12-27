@@ -1,0 +1,15 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/connectors",
+    "method": "GET",
+    "response": {
+        "limit": 300,
+        "iterate": {
+            "container": "{{body.connectors}}",
+            "condition": "{{item.status == 'ok'}}"
+        },
+        "output": {
+            "label": "{{item.name}}",
+            "value": "{{item.id}}"
+        }
+    }
+}

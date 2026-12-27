@@ -1,0 +1,8 @@
+[
+    {
+        "name": "run_id",
+        "type": "text",
+        "label": "Run ID",
+        "required": true
+    }
+]

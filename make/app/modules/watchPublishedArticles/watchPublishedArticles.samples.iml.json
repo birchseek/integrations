@@ -1,0 +1,38 @@
+{
+    "article": {
+        "connector_id": "0199f0c8-1111-7000-8000-000000000009",
+        "id": "0199f0c8-1111-7000-8000-000000000009",
+        "meta_description": "Six CRMs for plumbing firms, with prices.",
+        "meta_title": "Best CRM for Plumbers",
+        "primary_keyword": "crm for plumbers",
+        "project_id": "0199f0c8-1111-7000-8000-000000000009",
+        "published_at": "2026-12-01T09:00:00Z",
+        "published_url": "https://acme.com/blog/best-crm-for-plumbers",
+        "scheduled_publish_at": "2026-12-01T09:00:00Z",
+        "secondary_keywords": [
+            "plumbing crm"
+        ],
+        "slug": "best-crm-for-plumbers",
+        "status": "published",
+        "title": "The best CRM for plumbers"
+    },
+    "body": {
+        "html": "<h2>What a CRM does</h2>\n<p>Text.</p>\n",
+        "markdown": "## What a CRM does\n\nText."
+    },
+    "claims_summary": {
+        "cut": 1,
+        "total": 24,
+        "unresolved": 0,
+        "verified": 23
+    },
+    "exchange_links": [
+        {}
+    ],
+    "indexing": {},
+    "publishes": [
+        {}
+    ],
+    "scores": {},
+    "style_findings": null
+}

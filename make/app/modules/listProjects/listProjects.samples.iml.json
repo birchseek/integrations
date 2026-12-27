@@ -1,0 +1,10 @@
+{
+    "created_at": "2026-12-01T09:00:00Z",
+    "domain": "acme.com",
+    "id": "0199f0c8-1111-7000-8000-000000000009",
+    "language": "en",
+    "name": "Acme blog",
+    "owner_email": "sam@acme.com",
+    "role": "owner",
+    "site_base_url": "https://acme.com"
+}

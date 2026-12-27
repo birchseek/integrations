@@ -1,0 +1,23 @@
+{
+    "url": "/projects/{{encodeURL(parameters.project_id)}}/keywords",
+    "method": "GET",
+    "qs": {
+        "limit": 100,
+        "status": "{{parameters.status}}",
+        "kind": "{{parameters.kind}}"
+    },
+    "response": {
+        "limit": "{{parameters.limit}}",
+        "iterate": "{{body.opportunities}}",
+        "output": {
+            "{{...}}": "{{item}}",
+            "created_at": "{{if(item.created_at, parseDate(item.created_at), null)}}"
+        }
+    },
+    "pagination": {
+        "qs": {
+            "cursor": "{{body.next_cursor}}"
+        },
+        "condition": "{{body.next_cursor}}"
+    }
+}

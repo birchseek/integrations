@@ -1,0 +1,169 @@
+[
+    {
+        "name": "after",
+        "type": "collection",
+        "label": "After",
+        "spec": [
+            {
+                "name": "clicks",
+                "type": "integer",
+                "label": "Clicks"
+            },
+            {
+                "name": "end",
+                "type": "text",
+                "label": "End"
+            },
+            {
+                "name": "impressions",
+                "type": "integer",
+                "label": "Impressions"
+            },
+            {
+                "name": "position",
+                "type": "number",
+                "label": "Position"
+            },
+            {
+                "name": "queries",
+                "type": "integer",
+                "label": "Queries"
+            },
+            {
+                "name": "start",
+                "type": "text",
+                "label": "Start"
+            }
+        ]
+    },
+    {
+        "name": "article_id",
+        "type": "text",
+        "label": "Article ID"
+    },
+    {
+        "name": "before",
+        "type": "collection",
+        "label": "Before",
+        "spec": [
+            {
+                "name": "clicks",
+                "type": "integer",
+                "label": "Clicks"
+            },
+            {
+                "name": "end",
+                "type": "text",
+                "label": "End"
+            },
+            {
+                "name": "impressions",
+                "type": "integer",
+                "label": "Impressions"
+            },
+            {
+                "name": "position",
+                "type": "number",
+                "label": "Position"
+            },
+            {
+                "name": "queries",
+                "type": "integer",
+                "label": "Queries"
+            },
+            {
+                "name": "start",
+                "type": "text",
+                "label": "Start"
+            }
+        ]
+    },
+    {
+        "name": "changed_on",
+        "type": "array",
+        "label": "Changed on",
+        "spec": {
+            "type": "text"
+        }
+    },
+    {
+        "name": "computed_at",
+        "type": "date",
+        "label": "Computed at"
+    },
+    {
+        "name": "days_missing",
+        "type": "integer",
+        "label": "Days missing"
+    },
+    {
+        "name": "days_needed",
+        "type": "integer",
+        "label": "Days needed"
+    },
+    {
+        "name": "due_on",
+        "type": "text",
+        "label": "Due on"
+    },
+    {
+        "name": "id",
+        "type": "text",
+        "label": "ID"
+    },
+    {
+        "name": "kind",
+        "type": "text",
+        "label": "Kind"
+    },
+    {
+        "name": "live_on",
+        "type": "text",
+        "label": "Live on"
+    },
+    {
+        "name": "next_step",
+        "type": "collection",
+        "label": "Next step"
+    },
+    {
+        "name": "queries",
+        "type": "collection",
+        "label": "Queries"
+    },
+    {
+        "name": "queries_gone",
+        "type": "integer",
+        "label": "Queries gone"
+    },
+    {
+        "name": "queries_new",
+        "type": "integer",
+        "label": "Queries new"
+    },
+    {
+        "name": "title",
+        "type": "text",
+        "label": "Title"
+    },
+    {
+        "name": "url",
+        "type": "text",
+        "label": "URL"
+    },
+    {
+        "name": "verdict",
+        "type": "text",
+        "label": "Verdict"
+    },
+    {
+        "name": "verdict_label",
+        "type": "text",
+        "label": "Verdict label"
+    },
+    {
+        "name": "waiting_for",
+        "type": "text",
+        "label": "Waiting for"
+    }
+]

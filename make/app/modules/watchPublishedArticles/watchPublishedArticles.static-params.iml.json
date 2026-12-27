@@ -1,0 +1,8 @@
+[
+    {
+        "type": "banner",
+        "title": "How to connect this webhook",
+        "theme": "info",
+        "text": "1. Create a webhook here and copy its address.\n2. In BirchSeek, open **Connectors**, add a **Webhook** connector and paste the address.\n3. Turn the scenario on. It runs for each article that BirchSeek publishes."
+    }
+]
