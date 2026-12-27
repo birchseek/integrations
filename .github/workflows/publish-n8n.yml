@@ -24,8 +24,6 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm ci
       - run: npm test
-      # Runs the linter and the build, then `npm publish` with provenance.
+      # Runs the linter and the build, then `npm publish` with provenance. npm trusts this workflow
+      # (trusted publishing), so there is no token.
       - run: npm run release
-        env:
-          # Only for the first version. After it, npm trusts this workflow and needs no token.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

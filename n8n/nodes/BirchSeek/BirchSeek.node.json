@@ -1,0 +1,12 @@
+{
+	"node": "n8n-nodes-birchseek.birchSeek",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content"],
+	"resources": {
+		"credentialDocumentation": [{ "url": "https://birchseek.com/docs/api/#make-a-token" }],
+		"primaryDocumentation": [
+			{ "url": "https://github.com/birchseek/integrations/tree/main/n8n#readme" }
+		]
+	}
+}

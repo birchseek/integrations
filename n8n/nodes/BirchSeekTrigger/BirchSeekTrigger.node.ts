@@ -31,9 +31,7 @@ export class BirchSeekTrigger implements INodeType {
 		defaults: { name: 'BirchSeek Trigger' },
 		inputs: [],
 		outputs: [NodeConnectionTypes.Main],
-		credentials: [
-			{ name: 'birchSeekWebhookApi', required: true, testedBy: 'birchSeekSecretTest' },
-		],
+		credentials: [{ name: 'birchSeekWebhookApi', required: true, testedBy: 'birchSeekSecretTest' }],
 		webhooks: [
 			{
 				name: 'default',

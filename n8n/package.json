@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-birchseek",
-  "version": "0.1.0",
-  "description": "n8n trigger node that starts a workflow when BirchSeek publishes an article",
+  "version": "0.2.0",
+  "description": "n8n nodes for BirchSeek: start SEO articles, approve them, and start a workflow when one is published",
   "license": "MIT",
   "homepage": "https://github.com/birchseek/integrations/tree/main/n8n#readme",
   "keywords": [
@@ -38,9 +38,11 @@
     "n8nNodesApiVersion": 1,
     "strict": true,
     "credentials": [
+      "dist/credentials/BirchSeekApi.credentials.js",
       "dist/credentials/BirchSeekWebhookApi.credentials.js"
     ],
     "nodes": [
+      "dist/nodes/BirchSeek/BirchSeek.node.js",
       "dist/nodes/BirchSeekTrigger/BirchSeekTrigger.node.js"
     ]
   },
