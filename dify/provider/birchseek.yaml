@@ -1,0 +1,36 @@
+identity:
+  author: birchseek
+  name: birchseek
+  label:
+    en_US: BirchSeek
+  description:
+    en_US: Start SEO articles in BirchSeek, approve them and read the results.
+  icon: icon.svg
+  tags:
+    - business
+    - productivity
+credentials_for_provider:
+  api_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: API token
+    placeholder:
+      en_US: bsk_mcp_...
+    help:
+      en_US: In BirchSeek, open Settings, Account, API tokens. BirchSeek needs a paid plan.
+    url: https://birchseek.com/docs/api/
+tools:
+  - tools/list_projects.yaml
+  - tools/list_keywords.yaml
+  - tools/add_keywords.yaml
+  - tools/start_article.yaml
+  - tools/get_run.yaml
+  - tools/approve_gate.yaml
+  - tools/reject_gate.yaml
+  - tools/list_connectors.yaml
+  - tools/list_articles.yaml
+  - tools/get_article.yaml
+extra:
+  python:
+    source: provider/birchseek.py

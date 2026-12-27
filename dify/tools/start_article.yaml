@@ -1,0 +1,82 @@
+identity:
+  name: start_article
+  author: birchseek
+  label:
+    en_US: Start an article
+description:
+  human:
+    en_US: Starts the research and writing of one article. Costs 28 credits.
+  llm: >-
+    Starts a run that researches and writes one SEO article. It costs 28 credits, so call it only when
+    the user asked for an article. Send topic or opportunity_id, not both. Then call get_run and do
+    what next_action says.
+parameters:
+  - name: project_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Project ID
+    human_description:
+      en_US: The ID of the project, from List projects.
+    llm_description: The UUID of the project, from list_projects.
+  - name: topic
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Topic
+    human_description:
+      en_US: The search query that the article answers. Leave it empty when you give a keyword ID.
+    llm_description: The search query that the article answers. Leave it out when you send opportunity_id.
+  - name: opportunity_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Keyword ID
+    human_description:
+      en_US: The ID of a keyword, from List keywords, in place of a topic.
+    llm_description: The UUID of a keyword from list_keywords, in place of topic.
+  - name: instructions
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Instructions
+    human_description:
+      en_US: Instructions for this article only.
+    llm_description: Instructions for this article only, 2000 characters at most.
+  - name: idempotency_key
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Idempotency key
+    human_description:
+      en_US: A text that names this start, such as the ID of the workflow run. A second start with the same key costs nothing and gives the first run.
+    llm_description: A text that names this start. Use the same one when you repeat a call that failed, so that it is paid once.
+output_schema:
+  type: object
+  properties:
+    run_id:
+      type: string
+      description: The ID of the run.
+    status:
+      type: string
+      description: The status of the run.
+    next_action:
+      type: string
+      description: What takes the run further, such as wait, approve_gate, reject_gate, retry_run, blocked or done.
+    gate:
+      type: string
+      description: The gate that waits, or an empty text.
+    reason:
+      type: string
+      description: Why this is the next action.
+    article_id:
+      type: string
+      description: The ID of the article, or an empty text when there is none yet.
+extra:
+  python:
+    source: tools/start_article.py

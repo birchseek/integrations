@@ -1,0 +1,67 @@
+identity:
+  name: list_keywords
+  author: birchseek
+  label:
+    en_US: List keywords
+description:
+  human:
+    en_US: Lists the keywords of a project, best first.
+  llm: >-
+    Lists the keyword opportunities of a project, best first. The id of a keyword is the
+    opportunity_id of start_article.
+parameters:
+  - name: project_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Project ID
+    human_description:
+      en_US: The ID of the project, from List projects.
+    llm_description: The UUID of the project, from list_projects.
+  - name: status
+    type: select
+    required: false
+    form: llm
+    label:
+      en_US: Status
+    human_description:
+      en_US: Only keywords with this status.
+    llm_description: Only keywords with this status. used means that an article has it.
+    options:
+      - value: suggested
+        label:
+          en_US: Suggested
+      - value: approved
+        label:
+          en_US: Approved
+      - value: rejected
+        label:
+          en_US: Rejected
+      - value: used
+        label:
+          en_US: Used
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Limit
+    human_description:
+      en_US: Keywords on one page.
+    llm_description: Keywords on one page, 1 to 200.
+    default: 50
+    min: 1
+    max: 200
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Cursor
+    human_description:
+      en_US: next_cursor of the page before. Leave it empty for the first page.
+    llm_description: next_cursor of the page before. Leave it out for the first page.
+extra:
+  python:
+    source: tools/list_keywords.py

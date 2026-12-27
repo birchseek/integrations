@@ -1,0 +1,46 @@
+identity:
+  name: get_run
+  author: birchseek
+  label:
+    en_US: Get a run
+description:
+  human:
+    en_US: Gets the state of a run and what takes it further.
+  llm: >-
+    Gets a run and its next_action, which names the one move that takes it further. wait means ask
+    again in a few minutes. approve_gate and reject_gate name the gate. blocked means that a person
+    must act in BirchSeek. done means that the run is complete.
+parameters:
+  - name: run_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Run ID
+    human_description:
+      en_US: The ID of the run, from Start an article.
+    llm_description: The UUID of the run, from start_article.
+output_schema:
+  type: object
+  properties:
+    run_id:
+      type: string
+      description: The ID of the run.
+    status:
+      type: string
+      description: The status of the run.
+    next_action:
+      type: string
+      description: What takes the run further, such as wait, approve_gate, reject_gate, retry_run, blocked or done.
+    gate:
+      type: string
+      description: The gate that waits, or an empty text.
+    reason:
+      type: string
+      description: Why this is the next action.
+    article_id:
+      type: string
+      description: The ID of the article, or an empty text when there is none yet.
+extra:
+  python:
+    source: tools/get_run.py

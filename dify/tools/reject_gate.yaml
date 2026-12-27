@@ -1,0 +1,76 @@
+identity:
+  name: reject_gate
+  author: birchseek
+  label:
+    en_US: Reject a gate
+description:
+  human:
+    en_US: Rejects the brief or the draft with a note to change it. Rejecting the topic or the publish cancels the run.
+  llm: >-
+    Rejects the gate that a run waits at. For brief_approval and draft_review, note says what to
+    change and the work is done again. For topic_approval and publish_approval, it cancels the run.
+parameters:
+  - name: run_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Run ID
+    human_description:
+      en_US: The ID of the run, from Start an article.
+    llm_description: The UUID of the run, from start_article.
+  - name: gate
+    type: select
+    required: true
+    form: llm
+    label:
+      en_US: Gate
+    human_description:
+      en_US: The gate that waits, from the output gate of Get a run.
+    llm_description: The gate that waits. Use next_action.gate of get_run.
+    options:
+      - value: topic_approval
+        label:
+          en_US: Topic
+      - value: brief_approval
+        label:
+          en_US: Brief
+      - value: draft_review
+        label:
+          en_US: Draft
+      - value: publish_approval
+        label:
+          en_US: Publish
+  - name: note
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Note
+    human_description:
+      en_US: What to change. Necessary for the brief and the draft.
+    llm_description: What to change. Necessary for brief_approval and draft_review.
+output_schema:
+  type: object
+  properties:
+    run_id:
+      type: string
+      description: The ID of the run.
+    status:
+      type: string
+      description: The status of the run.
+    next_action:
+      type: string
+      description: What takes the run further, such as wait, approve_gate, reject_gate, retry_run, blocked or done.
+    gate:
+      type: string
+      description: The gate that waits, or an empty text.
+    reason:
+      type: string
+      description: Why this is the next action.
+    article_id:
+      type: string
+      description: The ID of the article, or an empty text when there is none yet.
+extra:
+  python:
+    source: tools/reject_gate.py

@@ -1,0 +1,104 @@
+identity:
+  name: approve_gate
+  author: birchseek
+  label:
+    en_US: Approve a gate
+description:
+  human:
+    en_US: Approves the topic, the brief, the draft or the publish of a run. Approving the publish puts the article on your site.
+  llm: >-
+    Approves the gate that a run waits at. Call it only when next_action of get_run is approve_gate
+    and the user agrees. publish_approval puts the article on the public site: it needs connector_id
+    and a token with the publish scope. topic_approval needs opportunity_id.
+parameters:
+  - name: run_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Run ID
+    human_description:
+      en_US: The ID of the run, from Start an article.
+    llm_description: The UUID of the run, from start_article.
+  - name: gate
+    type: select
+    required: true
+    form: llm
+    label:
+      en_US: Gate
+    human_description:
+      en_US: The gate that waits, from the output gate of Get a run.
+    llm_description: The gate that waits. Use next_action.gate of get_run.
+    options:
+      - value: topic_approval
+        label:
+          en_US: Topic
+      - value: brief_approval
+        label:
+          en_US: Brief
+      - value: draft_review
+        label:
+          en_US: Draft
+      - value: publish_approval
+        label:
+          en_US: Publish
+  - name: opportunity_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Keyword ID
+    human_description:
+      en_US: Only for the topic gate. The ID of the keyword to write about.
+    llm_description: Only for topic_approval. The UUID of the keyword.
+  - name: connector_id
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Connector ID
+    human_description:
+      en_US: Only for the publish gate. The place to publish to, from List connectors.
+    llm_description: Only for publish_approval. The UUID of a connector with the status ok, from list_connectors.
+  - name: publish_date
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Publish date
+    human_description:
+      en_US: Only for the publish gate. A time in the future schedules the article, such as 2027-01-15T09:00:00Z.
+    llm_description: Only for publish_approval. An RFC 3339 time in the future schedules the article. Leave it out to publish now.
+  - name: note
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Note
+    human_description:
+      en_US: A note for the approval history.
+    llm_description: A note for the approval history.
+output_schema:
+  type: object
+  properties:
+    run_id:
+      type: string
+      description: The ID of the run.
+    status:
+      type: string
+      description: The status of the run.
+    next_action:
+      type: string
+      description: What takes the run further, such as wait, approve_gate, reject_gate, retry_run, blocked or done.
+    gate:
+      type: string
+      description: The gate that waits, or an empty text.
+    reason:
+      type: string
+      description: Why this is the next action.
+    article_id:
+      type: string
+      description: The ID of the article, or an empty text when there is none yet.
+extra:
+  python:
+    source: tools/approve_gate.py

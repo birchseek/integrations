@@ -1,0 +1,14 @@
+identity:
+  name: list_projects
+  author: birchseek
+  label:
+    en_US: List projects
+description:
+  human:
+    en_US: Lists your BirchSeek projects and their IDs.
+  llm: >-
+    Lists the BirchSeek projects of the account. Call it first to get the project_id that the other
+    tools need.
+extra:
+  python:
+    source: tools/list_projects.py

@@ -1,0 +1,46 @@
+identity:
+  name: get_article
+  author: birchseek
+  label:
+    en_US: Get an article
+description:
+  human:
+    en_US: Gets one article with its scores, claims and text.
+  llm: >-
+    Gets one article with its scores, claim counts and address. With include_body it also has the text
+    as Markdown and HTML.
+parameters:
+  - name: article_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Article ID
+    human_description:
+      en_US: The ID of the article, from List articles or Get a run.
+    llm_description: The UUID of the article, from list_articles or get_run.
+  - name: include_body
+    type: boolean
+    required: false
+    form: llm
+    label:
+      en_US: Include the text
+    human_description:
+      en_US: Adds the text of the article.
+    llm_description: Set to true to get the text of the article.
+    default: true
+output_schema:
+  type: object
+  properties:
+    title:
+      type: string
+      description: The title of the article.
+    url:
+      type: string
+      description: The public address, or an empty text when it is not published.
+    markdown:
+      type: string
+      description: The text as Markdown, or an empty text.
+extra:
+  python:
+    source: tools/get_article.py

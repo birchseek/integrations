@@ -1,0 +1,81 @@
+identity:
+  name: list_articles
+  author: birchseek
+  label:
+    en_US: List articles
+description:
+  human:
+    en_US: Lists the articles of a project, newest first.
+  llm: >-
+    Lists the articles of a project, newest first, with their state and address.
+parameters:
+  - name: project_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Project ID
+    human_description:
+      en_US: The ID of the project, from List projects.
+    llm_description: The UUID of the project, from list_projects.
+  - name: search
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Search
+    human_description:
+      en_US: Text in the title, the keyword or the slug.
+    llm_description: Text in the title, the keyword or the slug.
+  - name: status
+    type: select
+    required: false
+    form: llm
+    label:
+      en_US: Status
+    human_description:
+      en_US: Only articles in this state.
+    llm_description: Only articles in this state. handed_off is a placement that a person carries to its host.
+    options:
+      - value: draft
+        label:
+          en_US: Draft
+      - value: scheduled
+        label:
+          en_US: Scheduled
+      - value: published
+        label:
+          en_US: Published
+      - value: handed_off
+        label:
+          en_US: Handed off
+      - value: failed
+        label:
+          en_US: Failed
+      - value: archived
+        label:
+          en_US: Archived
+  - name: limit
+    type: number
+    required: false
+    form: llm
+    label:
+      en_US: Limit
+    human_description:
+      en_US: Articles on one page.
+    llm_description: Articles on one page, 1 to 100.
+    default: 25
+    min: 1
+    max: 100
+  - name: cursor
+    type: string
+    required: false
+    form: llm
+    label:
+      en_US: Cursor
+    human_description:
+      en_US: next_cursor of the page before. Leave it empty for the first page.
+    llm_description: next_cursor of the page before. Leave it out for the first page.
+extra:
+  python:
+    source: tools/list_articles.py

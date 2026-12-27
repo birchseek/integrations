@@ -1,0 +1,24 @@
+identity:
+  name: list_connectors
+  author: birchseek
+  label:
+    en_US: List connectors
+description:
+  human:
+    en_US: Lists the places a project publishes to. The publish gate needs the ID of one.
+  llm: >-
+    Lists the places a project publishes to. approve_gate needs the id of a connector with the status
+    ok for the gate publish_approval.
+parameters:
+  - name: project_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Project ID
+    human_description:
+      en_US: The ID of the project, from List projects.
+    llm_description: The UUID of the project, from list_projects.
+extra:
+  python:
+    source: tools/list_connectors.py

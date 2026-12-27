@@ -1,0 +1,33 @@
+identity:
+  name: add_keywords
+  author: birchseek
+  label:
+    en_US: Add keywords
+description:
+  human:
+    en_US: Adds keywords to a project. Costs 1 credit for each started 50 new keywords.
+  llm: >-
+    Adds keywords to a project. It costs 1 credit for each started 50 new keywords. Keywords that are
+    in the list are skipped and cost nothing.
+parameters:
+  - name: project_id
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Project ID
+    human_description:
+      en_US: The ID of the project, from List projects.
+    llm_description: The UUID of the project, from list_projects.
+  - name: keywords
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Keywords
+    human_description:
+      en_US: One keyword on each line, or with commas between them. 500 at most.
+    llm_description: The keywords, one on each line, 500 at most.
+extra:
+  python:
+    source: tools/add_keywords.py
