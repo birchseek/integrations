@@ -57,4 +57,12 @@ Notes for the reviewer:
 - `npx zapier-platform validate`: the schema is correct, and 28 of 28 integration checks pass.
 - `node test/live.js`: each part except the approval with success ran against a real BirchSeek API on a
   test server.
-- Not tested: the Zap editor, because it needs a Zapier account.
+- On 2026-12-27, three Zaps ran live on zapier.com and used each trigger, action and search. The article
+  went to a test webhook.
+
+## State
+
+The integration is app 254325, version 1.0.0. The form is filled in, and 46 of 47 checks pass. Zapier
+does not open **Submit for review** until 3 users each have a live Zap with a successful run
+([S001](https://docs.zapier.com/integrations/publish/integration-checks-reference#s001-3-users-with-a-live-zap)).
+They must be real users: Zapier removes integrations with false ones.
