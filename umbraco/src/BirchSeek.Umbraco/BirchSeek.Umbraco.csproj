@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <RootNamespace>BirchSeek.Receiver</RootNamespace>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+    <!-- Public types of a web package need no XML docs. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <PackageId>BirchSeek.Umbraco</PackageId>
+    <Version>1.0.0</Version>
+    <Title>BirchSeek</Title>
+    <Description>Receives articles from BirchSeek and saves them as Umbraco documents, with images, tags, SEO fields and structured data. Article delivery needs a paid BirchSeek plan.</Description>
+    <Authors>BirchSeek</Authors>
+    <Copyright>Copyright (c) 2026 BirchSeek</Copyright>
+    <PackageTags>umbraco;umbraco-marketplace;seo;blog;webhook;structured-data</PackageTags>
+    <PackageProjectUrl>https://github.com/birchseek/integrations/tree/main/umbraco</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/birchseek/integrations</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)../../dist</PackageOutputPath>
+  </PropertyGroup>
+  <!-- Umbraco 18 uses .NET 10 too, but an assembly for 17 does not run on it. -->
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+    <PackageReference Include="Umbraco.Cms.Api.Management" Version="[17.9.0, 18.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Web.Website" Version="[17.9.0, 18.0.0)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+    <PackageReference Include="Umbraco.Cms.Api.Management" Version="[19.0.0, 20.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Web.Website" Version="[19.0.0, 20.0.0)" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../store/icon.png" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="BirchSeek.Umbraco.Tests" />
+  </ItemGroup>
+</Project>

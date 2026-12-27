@@ -1,0 +1,25 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Title": "BirchSeek",
+  "Description": "Receives articles from BirchSeek and saves them as Umbraco documents, with images, tags, SEO fields and structured data. Article delivery needs a paid BirchSeek plan.",
+  "Category": "Editor Tools",
+  "AlternateCategory": "Campaign & Marketing",
+  "PackageType": "Integration",
+  "LicenseTypes": ["Free"],
+  "Tags": ["seo", "blog", "content", "webhook", "structured data"],
+  "AuthorDetails": {
+    "Name": "BirchSeek",
+    "Description": "BirchSeek writes SEO articles and checks each factual claim against the page it cites.",
+    "Url": "https://birchseek.com",
+    "ImageUrl": "https://raw.githubusercontent.com/birchseek/integrations/main/umbraco/store/icon.png",
+    "SyncContributorsFromRepository": false
+  },
+  "DocumentationUrl": "https://github.com/birchseek/integrations/tree/main/umbraco#readme",
+  "IssueTrackerUrl": "https://github.com/birchseek/integrations/issues",
+  "Screenshots": [
+    { "ImageUrl": "https://raw.githubusercontent.com/birchseek/integrations/main/umbraco/store/screenshot-1-dashboard.png", "Caption": "The endpoint URL, the signing secret and the last delivery" },
+    { "ImageUrl": "https://raw.githubusercontent.com/birchseek/integrations/main/umbraco/store/screenshot-2-properties.png", "Caption": "The document type and its properties" },
+    { "ImageUrl": "https://raw.githubusercontent.com/birchseek/integrations/main/umbraco/store/screenshot-3-document.png", "Caption": "An article as a document" }
+  ],
+  "VersionDependencyMode": "SemVer"
+}

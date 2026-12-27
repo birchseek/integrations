@@ -1,0 +1,19 @@
+{
+  "$schema": "../../umbraco-package-schema.json",
+  "id": "BirchSeek.Umbraco",
+  "name": "BirchSeek",
+  "version": "1.0.0",
+  "allowTelemetry": false,
+  "extensions": [
+    {
+      "type": "dashboard",
+      "alias": "BirchSeek.Dashboard.Settings",
+      "name": "BirchSeek Settings Dashboard",
+      "element": "/App_Plugins/BirchSeek/dashboard.js",
+      "elementName": "birchseek-dashboard",
+      "weight": -10,
+      "meta": { "label": "BirchSeek", "pathname": "birchseek" },
+      "conditions": [{ "alias": "Umb.Condition.SectionAlias", "match": "Umb.Section.Settings" }]
+    }
+  ]
+}

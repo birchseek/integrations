@@ -9,6 +9,7 @@ writes SEO articles and checks each claim against its source.
 | `joomla/` | Joomla extension | GPL-2.0-or-later |
 | `drupal/` | Drupal module | GPL-2.0-or-later |
 | `strapi/` | Strapi plugin | MIT |
+| `umbraco/` | Umbraco package | MIT |
 | `checks/` | SEO checks for Markdown, MDX and HTML, used by the packages below | MIT |
 | `astro/` | Astro integration | MIT |
 | `receiver/` | JavaScript library that receives BirchSeek webhooks | MIT |
