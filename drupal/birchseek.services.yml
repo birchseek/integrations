@@ -1,0 +1,28 @@
+services:
+  _defaults:
+    autowire: true
+
+  logger.channel.birchseek:
+    parent: logger.channel_base
+    arguments: ['birchseek']
+    autowire: false
+
+  Drupal\birchseek\Webhook\DeliveryLog: ~
+  Drupal\birchseek\Article\PageData: ~
+  Drupal\birchseek\Article\FieldOptions: ~
+  Drupal\birchseek\Article\TermFinder: ~
+
+  Drupal\birchseek\Media\ImageLibrary:
+    arguments:
+      $logger: '@logger.channel.birchseek'
+
+  Drupal\birchseek\Article\NodeWriter:
+    arguments:
+      $moderation: '@?content_moderation.moderation_information'
+
+  Drupal\birchseek\Webhook\Receiver:
+    arguments:
+      $lock: '@lock'
+      $logger: '@logger.channel.birchseek'
+
+  Drupal\birchseek\Hook\BirchseekHooks: ~

@@ -1,0 +1,38 @@
+birchseek.settings:
+  type: config_object
+  label: 'BirchSeek settings'
+  mapping:
+    content_type:
+      type: string
+      label: 'Content type'
+    published:
+      type: boolean
+      label: 'Publish new content'
+    author:
+      type: integer
+      label: 'User ID of the author'
+    alias:
+      type: string
+      label: 'URL alias pattern'
+    text_format:
+      type: string
+      label: 'Text format'
+    fields:
+      type: mapping
+      label: 'Field names'
+      mapping:
+        body:
+          type: string
+          label: 'Text'
+        summary:
+          type: string
+          label: 'Summary'
+        image:
+          type: string
+          label: 'Image'
+        tags:
+          type: string
+          label: 'Tags'
+        metatag:
+          type: string
+          label: 'Meta tags'

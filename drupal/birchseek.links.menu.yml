@@ -1,0 +1,5 @@
+birchseek.settings:
+  title: 'BirchSeek'
+  description: 'Connect the site to BirchSeek and select where articles go.'
+  parent: system.admin_config_services
+  route_name: birchseek.settings

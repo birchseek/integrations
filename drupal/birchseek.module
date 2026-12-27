@@ -1,0 +1,43 @@
+<?php
+
+/**
+ * @file
+ * Hooks for Drupal 10. Later versions call BirchseekHooks directly.
+ */
+
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\Core\Routing\RouteMatchInterface;
+use Drupal\birchseek\Hook\BirchseekHooks;
+use Drupal\node\NodeInterface;
+
+/**
+ * Implements hook_help().
+ */
+#[LegacyHook]
+function birchseek_help(string $route_name, RouteMatchInterface $route_match): string {
+  return \Drupal::service(BirchseekHooks::class)->help($route_name);
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+#[LegacyHook]
+function birchseek_page_attachments(array &$attachments): void {
+  \Drupal::service(BirchseekHooks::class)->pageAttachments($attachments);
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+#[LegacyHook]
+function birchseek_preprocess_html(array &$variables): void {
+  \Drupal::service(BirchseekHooks::class)->preprocessHtml($variables);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete() for node entities.
+ */
+#[LegacyHook]
+function birchseek_node_delete(NodeInterface $node): void {
+  \Drupal::service(BirchseekHooks::class)->nodeDelete($node);
+}

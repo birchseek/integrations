@@ -1,0 +1,4 @@
+administer birchseek:
+  title: 'Administer BirchSeek'
+  description: 'Change the signing secret, and the author, content type and fields of received articles.'
+  restrict access: true

@@ -1,0 +1,19 @@
+birchseek.deliver:
+  path: '/birchseek/deliver'
+  defaults:
+    _controller: '\Drupal\birchseek\Controller\DeliveryController::deliver'
+  methods: [POST]
+  requirements:
+    # The controller checks the signature of each request.
+    _access: 'TRUE'
+  options:
+    no_cache: TRUE
+    _maintenance_access: TRUE
+
+birchseek.settings:
+  path: '/admin/config/services/birchseek'
+  defaults:
+    _form: '\Drupal\birchseek\Form\SettingsForm'
+    _title: 'BirchSeek'
+  requirements:
+    _permission: 'administer birchseek'

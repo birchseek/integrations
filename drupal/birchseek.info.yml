@@ -1,0 +1,10 @@
+name: BirchSeek
+type: module
+description: 'Receives articles from BirchSeek and saves them as content, with images, tags, SEO fields and structured data.'
+package: Web services
+core_version_requirement: ^10.5 || ^11.2 || ^12
+configure: birchseek.settings
+dependencies:
+  - drupal:file
+  - drupal:filter
+  - drupal:node

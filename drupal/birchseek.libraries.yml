@@ -1,0 +1,6 @@
+copy:
+  js:
+    js/copy.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

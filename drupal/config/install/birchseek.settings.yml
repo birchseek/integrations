@@ -1,0 +1,11 @@
+content_type: ''
+published: false
+author: 1
+alias: '/blog/{slug}'
+text_format: ''
+fields:
+  body: ''
+  summary: ''
+  image: ''
+  tags: ''
+  metatag: ''

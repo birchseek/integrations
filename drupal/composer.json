@@ -1,0 +1,24 @@
+{
+    "name": "drupal/birchseek",
+    "description": "Receives articles from BirchSeek and saves them as Drupal content.",
+    "type": "drupal-module",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://www.drupal.org/project/birchseek",
+    "authors": [
+        {
+            "name": "BirchSeek",
+            "email": "contact@birchseek.com",
+            "homepage": "https://birchseek.com"
+        }
+    ],
+    "support": {
+        "issues": "https://www.drupal.org/project/issues/birchseek",
+        "source": "https://git.drupalcode.org/project/birchseek"
+    },
+    "require-dev": {
+        "drupal/metatag": "^2"
+    },
+    "suggest": {
+        "drupal/metatag": "Saves the SEO title, description and social image in the Metatag field."
+    }
+}
