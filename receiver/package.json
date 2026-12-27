@@ -38,7 +38,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p .",
     "prepack": "npm run build",
-    "test": "tsc -p . --noEmit && node --test"
+    "test": "tsc -p . --noEmit && node --test test/*.test.ts"
   },
   "devDependencies": {
     "express": "^5.3.0",

@@ -1,0 +1,16 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import Page from "../../layouts/Page.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<Page title={post.data.title} description={post.data.description} article>
+  {post.data.heroImage && <Image src={post.data.heroImage} alt="" />}
+  <Content />
+</Page>

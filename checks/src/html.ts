@@ -118,5 +118,7 @@ export function parseHtml(html: string): Document & { isArticle: boolean } {
     { decodeEntities: true, lowerCaseTags: true },
   );
   parser.end(html);
+  // The title of a page is in its head, so the page needs an h1 of its own.
+  if (document.title !== null) document.titleIsHeading = false;
   return document;
 }

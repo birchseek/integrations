@@ -36,7 +36,7 @@
   "scripts": {
     "build": "rm -rf dist && tsc -p .",
     "prepack": "npm run build",
-    "test": "tsc -p . --noEmit && node --test"
+    "test": "tsc -p . --noEmit && node --test test/*.test.ts"
   },
   "dependencies": {
     "htmlparser2": "^12.0.0",

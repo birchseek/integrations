@@ -1,0 +1,14 @@
+---
+const { title, description, article = false } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {article && <meta property="og:type" content="article" />}
+  </head>
+  <body>
+    <nav><a href="/base/">Home</a> <a href="/base/gone/">Gone</a> <a href="/base/old/x">Old</a> <a href="/other-site">Other</a></nav>
+    <main><h1>{title}</h1><slot /></main>
+  </body>
+</html>

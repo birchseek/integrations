@@ -1,0 +1,58 @@
+{
+  "name": "@birchseek/astro",
+  "version": "0.1.0",
+  "description": "Checks the SEO of each page at build time, writes llms.txt, and receives articles from BirchSeek into a content collection.",
+  "keywords": [
+    "astro-integration",
+    "withastro",
+    "seo",
+    "performance",
+    "astro",
+    "llms-txt",
+    "meta-tags",
+    "broken-links",
+    "birchseek"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/astro#readme",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "astro"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./endpoint": "./dist/receive/endpoint.js",
+    "./folder": "./dist/receive/folder.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit && node --test test/*.test.ts",
+    "test:astro": "sh test/run.sh 5 9 4395 && sh test/run.sh 6 10 4396 && sh test/run.sh 7 11 4397"
+  },
+  "devDependencies": {
+    "astro": "^7.5.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@birchseek/checks": "^0.1.0",
+    "@birchseek/receiver": "^0.1.0",
+    "yaml": "^2.8.0"
+  },
+  "peerDependencies": {
+    "astro": ">=5.0.0"
+  }
+}

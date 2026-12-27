@@ -42,3 +42,8 @@ test("a piece of HTML", () => {
   assert.deepEqual(check(document).map((f) => f.rule), ["figure-source"]);
   assert.equal(document.isArticle, false);
 });
+
+test("the title of a page is not its heading", () => {
+  const document = parseHtml("<title>Desks</title><p>Text</p>");
+  assert.deepEqual(check(document).map((f) => f.rule), ["description-missing", "h1-missing"]);
+});
