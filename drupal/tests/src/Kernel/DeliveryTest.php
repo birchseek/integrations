@@ -43,6 +43,7 @@ final class DeliveryTest extends KernelTestBase {
   /**
    * A GIF of one pixel.
    */
+  // cspell:disable-next-line
   private const GIF = 'R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
 
   /**
