@@ -1,0 +1,1 @@
+-- The first version. sql/install.mysql.sql makes the tables.

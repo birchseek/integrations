@@ -1,0 +1,1 @@
+-- The first version. sql/install.postgresql.sql makes the tables.

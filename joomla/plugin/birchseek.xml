@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>PLG_SYSTEM_BIRCHSEEK</name>
+	<author>BirchSeek</author>
+	<creationDate>2026-12</creationDate>
+	<copyright>(C) 2026 BirchSeek</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+	<authorEmail>contact@birchseek.com</authorEmail>
+	<authorUrl>https://birchseek.com</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_BIRCHSEEK_XML_DESCRIPTION</description>
+	<namespace path="src">BirchSeek\Plugin\System\Birchseek</namespace>
+	<scriptfile>script.php</scriptfile>
+	<files>
+		<folder plugin="birchseek">services</folder>
+		<folder>language</folder>
+		<folder>sql</folder>
+		<folder>src</folder>
+		<filename>LICENSE.txt</filename>
+	</files>
+	<media destination="plg_system_birchseek" folder="media">
+		<folder>js</folder>
+	</media>
+	<install>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/install.mysql.sql</file>
+			<file driver="postgresql" charset="utf8">sql/install.postgresql.sql</file>
+		</sql>
+	</install>
+	<uninstall>
+		<sql>
+			<file driver="mysql" charset="utf8">sql/uninstall.mysql.sql</file>
+			<file driver="postgresql" charset="utf8">sql/uninstall.postgresql.sql</file>
+		</sql>
+	</uninstall>
+	<update>
+		<schemas>
+			<schemapath type="mysql">sql/updates/mysql</schemapath>
+			<schemapath type="postgresql">sql/updates/postgresql</schemapath>
+		</schemas>
+	</update>
+	<changelogurl>https://raw.githubusercontent.com/birchseek/integrations/main/joomla/changelog.xml</changelogurl>
+	<updateservers>
+		<server type="extension" name="BirchSeek">https://raw.githubusercontent.com/birchseek/integrations/main/joomla/update.xml</server>
+	</updateservers>
+	<config>
+		<fields name="params">
+			<fieldset name="basic" addfieldprefix="BirchSeek\Plugin\System\Birchseek\Field">
+				<field
+					name="steps"
+					type="note"
+					label="PLG_SYSTEM_BIRCHSEEK_STEPS_LABEL"
+					description="PLG_SYSTEM_BIRCHSEEK_STEPS_DESC"
+					class="alert alert-info w-100"
+				/>
+				<field
+					name="endpoint"
+					type="endpoint"
+					label="PLG_SYSTEM_BIRCHSEEK_ENDPOINT_LABEL"
+				/>
+				<field
+					name="secret"
+					type="secret"
+					label="PLG_SYSTEM_BIRCHSEEK_SECRET_LABEL"
+					description="PLG_SYSTEM_BIRCHSEEK_SECRET_DESC"
+				/>
+				<field
+					name="last_delivery"
+					type="delivery"
+					label="PLG_SYSTEM_BIRCHSEEK_DELIVERY_LABEL"
+				/>
+			</fieldset>
+			<fieldset name="article" label="PLG_SYSTEM_BIRCHSEEK_FIELDSET_ARTICLE">
+				<field
+					name="state"
+					type="list"
+					label="PLG_SYSTEM_BIRCHSEEK_STATE_LABEL"
+					description="PLG_SYSTEM_BIRCHSEEK_STATE_DESC"
+					default="0"
+					filter="integer"
+					validate="options"
+					>
+					<option value="0">JUNPUBLISHED</option>
+					<option value="1">JPUBLISHED</option>
+				</field>
+				<field
+					name="author"
+					type="user"
+					label="PLG_SYSTEM_BIRCHSEEK_AUTHOR_LABEL"
+					filter="integer"
+					required="true"
+				/>
+				<field
+					name="catid"
+					type="category"
+					extension="com_content"
+					label="JCATEGORY"
+					filter="integer"
+					required="true"
+				/>
+				<field
+					name="social_tags"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_BIRCHSEEK_SOCIAL_LABEL"
+					description="PLG_SYSTEM_BIRCHSEEK_SOCIAL_DESC"
+					default="1"
+					filter="integer"
+					>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

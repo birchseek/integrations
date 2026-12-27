@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<updates>
+	<update>
+		<name>System - BirchSeek</name>
+		<description>Receives articles from BirchSeek and saves them as Joomla articles.</description>
+		<element>birchseek</element>
+		<type>plugin</type>
+		<folder>system</folder>
+		<client>site</client>
+		<version>1.0.0</version>
+		<infourl title="BirchSeek for Joomla">https://github.com/birchseek/integrations/tree/main/joomla</infourl>
+		<changelogurl>https://raw.githubusercontent.com/birchseek/integrations/main/joomla/changelog.xml</changelogurl>
+		<downloads>
+			<downloadurl type="full" format="zip">https://github.com/birchseek/integrations/releases/download/joomla-1.0.0/plg_system_birchseek-1.0.0.zip</downloadurl>
+		</downloads>
+		<sha256>10b8c105dd05d625ce9e4d477f5d81c4fd21d8229650cd5d830619e42bd68124</sha256>
+		<tags>
+			<tag>stable</tag>
+		</tags>
+		<maintainer>BirchSeek</maintainer>
+		<maintainerurl>https://birchseek.com</maintainerurl>
+		<targetplatform name="joomla" version="(5\.4|6\.[0-9]+)"/>
+		<php_minimum>8.1</php_minimum>
+	</update>
+</updates>
