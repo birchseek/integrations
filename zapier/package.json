@@ -5,7 +5,7 @@
   "description": "BirchSeek integration for Zapier",
   "license": "MIT",
   "type": "module",
-  "main": "index.js",
+  "exports": "./index.js",
   "scripts": {
     "test": "node --test test/*.test.js",
     "validate": "zapier-platform validate"

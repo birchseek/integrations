@@ -11,7 +11,7 @@ beta for 90 days.
 | Field | Text |
 | --- | --- |
 | Name | BirchSeek |
-| Description (160 characters at most) | BirchSeek is a content tool that writes SEO articles, checks each claim against its source, and publishes them to your site after your approval. |
+| Description (140 characters at most) | BirchSeek is a content tool that writes SEO articles, checks each claim against its source, and publishes them after your approval. |
 | Homepage URL | https://birchseek.com |
 | Category | Artificial Intelligence > AI Content Generation |
 | Logo | `store/logo-512.png` (512 x 512, transparent) |

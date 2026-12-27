@@ -5,12 +5,12 @@ A [Zapier Platform](https://docs.zapier.com/platform) app for the
 
 | Part | Name | Token scope |
 | --- | --- | --- |
-| Trigger | New Published Article | `projects:read` |
+| Trigger | New Published Article | `projects:read`, `pipeline:read` |
 | Trigger | New Approval Request | `pipeline:read`, `projects:read` |
-| Action | Start Article | `pipeline:write` |
-| Action | Approve Article Step | `approve`, and `publish` to publish |
-| Action | Add Keywords | `projects:write` |
-| Search | Find Article | `projects:read` |
+| Action | Start Article | `projects:read`, `pipeline:write` |
+| Action | Approve Article Step | `projects:read`, `pipeline:read`, `approve`, and `publish` to publish |
+| Action | Add Keywords | `projects:read`, `pipeline:write` |
+| Search | Find Article | `projects:read`, `pipeline:read` |
 | Search | Find Project | `projects:read` |
 
 The triggers poll. Zapier accepts no webhook in a public integration that a person must set up by
