@@ -16,7 +16,7 @@ const PACKAGES = {
     browser_specific_settings: {
       gecko: {
         id: "seo-check@birchseek.com",
-        strict_min_version: "142.0",
+        strict_min_version: "153.0",
         data_collection_permissions: { required: ["none"] },
       },
     },

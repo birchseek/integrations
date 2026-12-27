@@ -44,4 +44,4 @@ npm test        # needs `npx playwright install chromium`
 `FIREFOX=/path/to/firefox GECKODRIVER=/path/to/geckodriver node --test test/popup.test.js` runs the
 popup test in Firefox. `node scripts/images.mjs` makes the store images again.
 
-The lowest versions are Chrome and Edge 125 and Firefox 142.
+The lowest versions are Chrome and Edge 125 and Firefox 153 (the current ESR).
