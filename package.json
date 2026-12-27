@@ -1,0 +1,19 @@
+{
+  "name": "birchseek-integrations",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "checks",
+    "receiver",
+    "astro"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "name": "@birchseek/checks",
+  "version": "0.1.0",
+  "description": "SEO checks for articles in Markdown, MDX and HTML: title width in pixels, description, headings, alt texts, links and figures with no source.",
+  "keywords": [
+    "seo",
+    "markdown",
+    "mdx",
+    "lint",
+    "meta-title",
+    "meta-description",
+    "content"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/checks#readme",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "checks"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./markdown": "./dist/markdown.js",
+    "./html": "./dist/html.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit && node --test"
+  },
+  "dependencies": {
+    "htmlparser2": "^12.0.0",
+    "mdast-util-from-markdown": "^2.0.2",
+    "mdast-util-gfm": "^3.1.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@types/mdast": "^4.0.4"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
