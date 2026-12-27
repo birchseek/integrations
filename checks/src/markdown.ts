@@ -44,6 +44,12 @@ export const DESCRIPTION_FIELDS: readonly string[] = [
   "summary",
 ];
 
+/**
+ * Without the transforms, which look a second time for bare addresses with a lookbehind. Safari has
+ * no lookbehind before 16.4, and the first look misses only an address after an open `[`.
+ */
+const GFM = gfmFromMarkdown().map(({ transforms: _transforms, ...extension }) => extension);
+
 const IMAGE_TAG = /^(?:img|Image|Picture)$/;
 
 /** Reads a Markdown or MDX file. */
@@ -55,7 +61,7 @@ export function parseMarkdown(source: string, options: MarkdownOptions = {}): Do
   const text = source.slice(0, start).replace(/[^\n]/g, " ") + (options.mdx ? maskMdx(body) : body);
   const tree = fromMarkdown(text, {
     extensions: [gfm(), ...(options.mdx ? [{ disable: { null: ["codeIndented"] } }] : [])],
-    mdastExtensions: [gfmFromMarkdown()],
+    mdastExtensions: GFM,
   });
 
   const title = frontmatter?.first(options.titleFields ?? TITLE_FIELDS);
@@ -221,7 +227,7 @@ class Reader {
   /** The source has marks at the start of a line (`> `) that the text does not have. */
   private append(block: Block, value: string, start: number) {
     let cursor = start;
-    for (const line of value.split(/(?<=\n)/)) {
+    for (const line of value.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
       const found = this.text.indexOf(line.trimEnd().slice(0, 12), cursor);
       if (found >= 0 && found - cursor < 40) cursor = found;
       block.runs!.push([block.text.length, cursor]);

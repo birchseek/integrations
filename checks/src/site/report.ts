@@ -1,11 +1,8 @@
-import { check, type Finding, type RuleId, type Severity } from "@birchseek/checks";
-import type { AstroIntegrationLogger } from "astro";
-
+import { check, RULES, type Finding, type RuleId, type Severity } from "../check.ts";
 import { matches } from "./glob.ts";
-import type { LinkResolver } from "./links.ts";
-import type { Page } from "./pages.ts";
+import type { Site } from "./index.ts";
 
-export interface CheckPagesOptions {
+export interface CheckSiteOptions {
   /** A severity for a rule, or `off`. */
   rules?: Partial<Record<RuleId, Severity | "off">>;
   /** Fails the build when a finding has this severity or a higher one. */
@@ -26,44 +23,60 @@ export interface PageFindings {
   findings: Finding[];
 }
 
+const ORDER: Severity[] = ["error", "warning", "notice"];
+/** A finding on this many pages comes from the layout, so it is shown once. */
+const SHARED = 3;
+const PATHS_SHOWN = 3;
+
+/** Checks each page of a site and logs what to fix. Throws when `failOn` says so. */
+export function checkSite(
+  site: Pick<Site, "pages" | "url" | "exists">,
+  options: CheckSiteOptions,
+  log: (text: string) => void,
+): void {
+  validate(options);
+  const results = checkPages(site, options);
+  const { lines, counts } = summarize(results);
+  const total = ORDER.map((severity) => plural(counts[severity], severity)).join(", ");
+  if (lines.length === 0) log(`Checked ${plural(results.length, "page")}. Nothing to fix.`);
+  else log(`Checked ${plural(results.length, "page")}: ${total}.\n${lines.join("\n")}\n`);
+
+  const { failOn } = options;
+  if (failOn && ORDER.slice(0, ORDER.indexOf(failOn) + 1).some((severity) => counts[severity])) {
+    throw new Error(`The SEO checks found ${total}. \`failOn\` is "${failOn}".`);
+  }
+}
+
+/** Most configuration files are JavaScript, and a wrong word there would turn a check off. */
+function validate({ failOn, rules = {} }: CheckSiteOptions): void {
+  if (failOn !== undefined && !ORDER.includes(failOn)) {
+    throw new Error(`\`failOn\` is "${failOn}". Use ${ORDER.join(", ")}.`);
+  }
+  for (const [rule, severity] of Object.entries(rules)) {
+    if (!(rule in RULES)) {
+      throw new Error(`There is no rule "${rule}". The rules are ${Object.keys(RULES).join(", ")}.`);
+    }
+    if (severity !== "off" && !ORDER.includes(severity)) {
+      throw new Error(`The rule "${rule}" is "${severity}". Use ${ORDER.join(", ")} or off.`);
+    }
+  }
+}
+
 export function checkPages(
-  pages: Page[],
-  site: string | undefined,
-  exists: LinkResolver,
-  options: CheckPagesOptions,
+  { pages, url, exists }: Pick<Site, "pages" | "url" | "exists">,
+  { rules, exclude, articles, ignoreLinks }: CheckSiteOptions,
 ): PageFindings[] {
-  const { rules, exclude, articles, ignoreLinks } = options;
   return pages
     .filter((page) => !page.hidden && !matches(page.path, exclude))
     .map(({ path, document }) => {
       const isArticle = articles ? matches(path, articles) : document.isArticle;
       const findings = check(document, {
         rules: isArticle ? rules : { ...rules, "figure-source": "off" },
-        site,
+        site: url,
         exists: (href) => matches(href, ignoreLinks) || exists(href, path),
       });
       return { path, findings };
     });
-}
-
-const ORDER: Severity[] = ["error", "warning", "notice"];
-/** A finding on this many pages comes from the layout, so it is shown once. */
-const SHARED = 3;
-const PATHS_SHOWN = 3;
-
-export function report(
-  results: PageFindings[],
-  { failOn }: CheckPagesOptions,
-  logger: Pick<AstroIntegrationLogger, "info">,
-): void {
-  const { lines, counts } = summarize(results);
-  const total = ORDER.map((severity) => plural(counts[severity], severity)).join(", ");
-  if (lines.length === 0) logger.info(`Checked ${plural(results.length, "page")}. Nothing to fix.`);
-  else logger.info(`Checked ${plural(results.length, "page")}: ${total}.\n${lines.join("\n")}\n`);
-
-  if (failOn && ORDER.slice(0, ORDER.indexOf(failOn) + 1).some((severity) => counts[severity])) {
-    throw new Error(`The SEO checks found ${total}. \`failOn\` is "${failOn}".`);
-  }
 }
 
 export function summarize(results: PageFindings[]) {

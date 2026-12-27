@@ -62,6 +62,22 @@ figure is correct.
 A finding has `rule`, `severity`, `message`, `at` (offsets in the source) and `target` (the kind and
 the index of the part of the document).
 
+## A built site
+
+`@birchseek/checks/site` checks the HTML that a site generator wrote. It needs Node.
+
+```js
+import { checkSite, readSite, writeLlmsTxt } from "@birchseek/checks/site";
+
+const site = await readSite({ folder: "dist", paths: ["/", "/blog/first/"], url: "https://example.com" });
+await writeLlmsTxt(site, {}, console.log);
+checkSite(site, { failOn: "error" }, console.log);
+```
+
+`checkSite` prints what to fix on each page and also finds internal links with no target. `rules` is as
+above. `exclude`, `articles` and `ignoreLinks` are lists of paths such as `/tags/**`. `figure-source`
+runs only on pages in `articles`, or by default on pages that say they are an article.
+
 ## Widths
 
 `measureAt(20)(text)` gives the width of a text in 20 px Arial, with kerning, as a browser measures

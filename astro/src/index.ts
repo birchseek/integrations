@@ -1,23 +1,26 @@
 import { fileURLToPath } from "node:url";
 
+import {
+  checkSite,
+  readSite,
+  writeLlmsTxt,
+  type CheckSiteOptions,
+  type LlmsTxtOptions,
+} from "@birchseek/checks/site";
 import type { AstroConfig, AstroIntegration, IntegrationResolvedRoute } from "astro";
 
-import { linkResolver } from "./build/links.ts";
-import { writeLlmsTxt, type LlmsTxtOptions } from "./build/llms-txt.ts";
-import { readPages } from "./build/pages.ts";
-import { checkPages, report, type CheckPagesOptions } from "./build/report.ts";
 import { virtualConfig, type ReceiveOptions } from "./receive/config.ts";
 
 export interface Options {
   /** The checks of the built pages. `false` turns them off. */
-  checks?: CheckPagesOptions | false;
+  checks?: CheckSiteOptions | false;
   /** The llms.txt file. `false` turns it off. */
   llmsTxt?: LlmsTxtOptions | false;
   /** The endpoint that receives articles from BirchSeek. Off by default. */
   receive?: ReceiveOptions;
 }
 
-export type { CheckPagesOptions, LlmsTxtOptions, ReceiveOptions };
+export type { CheckSiteOptions, LlmsTxtOptions, ReceiveOptions };
 export type { ArticleHandler, Post, PostImage } from "./receive/post.ts";
 
 export default function birchseek(options: Options = {}): AstroIntegration {
@@ -54,16 +57,21 @@ export default function birchseek(options: Options = {}): AstroIntegration {
         routes = resolved.routes;
       },
       "astro:build:done": async ({ dir, pages: built, logger }) => {
-        const folder = fileURLToPath(dir);
-        const pages = await readPages(folder, built);
-        if (options.llmsTxt !== false) {
-          await writeLlmsTxt(folder, pages, config, options.llmsTxt ?? {}, logger);
-        }
-        if (options.checks !== false) {
-          const checks = options.checks ?? {};
-          const exists = await linkResolver(folder, config, routes);
-          report(checkPages(pages, config.site, exists, checks), checks, logger);
-        }
+        const { site: url, base, build } = config;
+        const answering = routes.filter((r) => !r.isPrerendered || r.type === "redirect");
+        const site = await readSite({
+          folder: fileURLToPath(dir),
+          paths: built.map(({ pathname }) => {
+            const path = `/${pathname.replace(/^\//, "")}`;
+            return build.format === "file" ? path.replace(/(.)\/$/, "$1") : path;
+          }),
+          base,
+          url,
+          answers: (path) => answering.some((r) => r.patternRegex.test(path)),
+        });
+        const log = (text: string) => logger.info(text);
+        if (options.llmsTxt !== false) await writeLlmsTxt(site, options.llmsTxt ?? {}, log);
+        if (options.checks !== false) checkSite(site, options.checks ?? {}, log);
       },
     },
   };

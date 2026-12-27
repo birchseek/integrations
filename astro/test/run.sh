@@ -9,7 +9,7 @@ repo=$(cd "$(dirname "$0")/../.." && pwd)
 work=$(mktemp -d)
 server=
 # Astro 7 moves its dev server to the background when an AI agent runs it.
-stop() { kill $server 2>/dev/null || true; $astro dev stop >/dev/null 2>&1 || true; }
+stop() { kill $server 2>/dev/null || true; [ "$version" -lt 7 ] || $astro dev stop >/dev/null 2>&1 || true; }
 trap 'stop; rm -rf "$work"' EXIT
 export ASTRO_TELEMETRY_DISABLED=1 BIRCHSEEK_SECRET=whsec_test
 cp -r "$repo/astro/test/site" "$work/site"

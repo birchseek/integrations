@@ -2,9 +2,8 @@ import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import type { AstroConfig, AstroIntegrationLogger } from "astro";
-
 import { matches } from "./glob.ts";
+import type { Site } from "./index.ts";
 import type { Page } from "./pages.ts";
 
 export interface LlmsTxtOptions {
@@ -18,20 +17,17 @@ export interface LlmsTxtOptions {
 
 /** Writes `llms.txt`, a list of the pages for language models (https://llmstxt.org). */
 export async function writeLlmsTxt(
-  folder: string,
-  pages: Page[],
-  { site, base }: Pick<AstroConfig, "site" | "base">,
+  { folder, pages, url, base }: Pick<Site, "folder" | "pages" | "url" | "base">,
   options: LlmsTxtOptions,
-  logger: Pick<AstroIntegrationLogger, "info" | "warn">,
+  log: (text: string) => void,
 ): Promise<void> {
   const file = join(folder, "llms.txt");
-  if (existsSync(file)) return logger.info("The site has its own llms.txt, so none is written.");
-  if (!site) return logger.warn("Set `site` in the Astro config to get an llms.txt file.");
-  const root = new URL(base.endsWith("/") ? base : `${base}/`, site);
-  const text = renderLlmsTxt(pages, root, options);
+  if (existsSync(file)) return log("The site has its own llms.txt, so none is written.");
+  if (!url) return log("Set the address of the site (`site`) to get an llms.txt file.");
+  const text = renderLlmsTxt(pages, new URL(base.endsWith("/") ? base : `${base}/`, url), options);
   if (!text) return;
   await writeFile(file, text);
-  logger.info("Wrote llms.txt.");
+  log("Wrote llms.txt.");
 }
 
 export function renderLlmsTxt(pages: Page[], root: URL, options: LlmsTxtOptions): string | null {

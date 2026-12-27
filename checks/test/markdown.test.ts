@@ -197,3 +197,11 @@ test("Windows line ends", () => {
   assert.equal(finding?.rule, "heading-order");
   assert.deepEqual(position(source, finding!.at!.start), { line: 8, column: 1 });
 });
+
+test("a bare address is a link", () => {
+  const { links } = parseMarkdown("Desks (https://example.org/a), www.example.org and\n*https://example.org/b*.\n");
+  assert.deepEqual(
+    links.map(({ href }) => href),
+    ["https://example.org/a", "http://www.example.org", "https://example.org/b"],
+  );
+});
