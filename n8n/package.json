@@ -31,7 +31,8 @@
     "test": "node --test test/*.test.mts"
   },
   "files": [
-    "dist"
+    "dist",
+    "!dist/store"
   ],
   "n8n": {
     "n8nNodesApiVersion": 1,

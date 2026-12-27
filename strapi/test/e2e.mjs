@@ -115,6 +115,20 @@ const stored = await entry("page", kept.id);
 assert.ok(stored.body.includes("## How to compare the options") && stored.body.includes("/uploads/"));
 assert.match((await call("GET", "/birchseek/settings")).lastDelivery.result, /did not publish/);
 
+// The language of the article is en-US, and the project has en and de.
+await call("POST", "/i18n/locales", { name: "German (de)", code: "de", isDefault: false });
+assert.equal(stored.locale, "en");
+const german = await deliver({ id: randomUUID(), locale: "de-DE" });
+assert.equal((await call("GET", `/content-manager/collection-types/api::page.page/${german.id}?status=draft&locale=de`)).data.locale, "de");
+
+// HTML in a custom field of a type with no drafts.
+const guide = { contentType: "api::guide.guide", fields: { title: "name", body: "text" }, publish: false, urlTemplate: "" };
+await call("PUT", "/birchseek/settings", { settings: guide });
+assert.equal((await call("GET", "/birchseek/fields")).format, "html");
+const html = await deliver({ id });
+assert.equal(html.status, "published");
+assert.match((await entry("guide", html.id)).text, /<h2>How to compare the options<\/h2>[\s\S]*youtube-nocookie/);
+
 // A failure tells BirchSeek to try again.
 await call("PUT", "/birchseek/settings", { settings: { ...page, contentType: null, fields: {} } });
 assert.equal((await deliver({ id })).status, 500);
