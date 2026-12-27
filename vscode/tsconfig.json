@@ -1,0 +1,17 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node", "vscode"],
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": false,
+    "declaration": false,
+    "noEmit": true,
+    "paths": {
+      "@birchseek/checks": ["../checks/src/index.ts"],
+      "@birchseek/checks/markdown": ["../checks/src/markdown.ts"]
+    }
+  },
+  "include": ["src", "test/unit"]
+}

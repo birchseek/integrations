@@ -1,0 +1,321 @@
+{
+  "name": "seo-check",
+  "displayName": "BirchSeek SEO Check",
+  "version": "1.0.0",
+  "description": "Check Markdown and MDX posts for SEO problems while you write: title and description width, headings, alt texts, broken links and figures with no source.",
+  "publisher": "birchseek",
+  "license": "MIT",
+  "author": {
+    "name": "BirchSeek",
+    "email": "contact@birchseek.com",
+    "url": "https://birchseek.com"
+  },
+  "homepage": "https://github.com/birchseek/integrations/tree/main/vscode#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/birchseek/integrations.git",
+    "directory": "vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/birchseek/integrations/issues",
+    "email": "contact@birchseek.com"
+  },
+  "qna": "https://github.com/birchseek/integrations/issues",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#2c6e49",
+    "theme": "dark"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "seo",
+    "markdown",
+    "mdx",
+    "frontmatter",
+    "blog",
+    "meta description",
+    "title tag",
+    "broken links",
+    "alt text",
+    "linter"
+  ],
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onLanguage:mdx"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Links to other files are not checked."
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "mdx",
+        "aliases": [
+          "MDX"
+        ],
+        "extensions": [
+          ".mdx"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "birchseekSeo.checkFile",
+        "title": "Check This File",
+        "category": "BirchSeek SEO Check"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "birchseekSeo.checkFile",
+          "when": "editorLangId == markdown || editorLangId == mdx"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "BirchSeek SEO Check",
+      "properties": {
+        "birchseekSeo.include": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/{content,blog,posts,_posts,_drafts,articles,news}/**"
+          ],
+          "markdownDescription": "Files to check, as glob patterns. Only `.md`, `.markdown` and `.mdx` files count.",
+          "order": 1
+        },
+        "birchseekSeo.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "**/node_modules/**",
+            "**/{README,CHANGELOG,CONTRIBUTING,CODE_OF_CONDUCT,SECURITY,LICENSE,AGENTS,CLAUDE}*"
+          ],
+          "markdownDescription": "Files to leave out, also when `#birchseekSeo.include#` names them.",
+          "order": 2
+        },
+        "birchseekSeo.titleFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "seo.title",
+            "seo.metaTitle",
+            "metaTitle",
+            "meta_title",
+            "seoTitle",
+            "seo_title",
+            "pageTitle",
+            "title"
+          ],
+          "markdownDescription": "Front matter fields that can have the title for search results, best first. A dot goes into an object: `seo.title`.",
+          "order": 3
+        },
+        "birchseekSeo.descriptionFields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "seo.description",
+            "seo.metaDescription",
+            "metaDescription",
+            "meta_description",
+            "seoDescription",
+            "seo_description",
+            "description",
+            "excerpt",
+            "summary"
+          ],
+          "markdownDescription": "Front matter fields that can have the meta description, best first.",
+          "order": 4
+        },
+        "birchseekSeo.titleSuffix": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Text that your site adds to each title, for example ` | Acme`. It counts toward the width.",
+          "order": 5
+        },
+        "birchseekSeo.titleIsHeading": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "enum": [
+            null,
+            true,
+            false
+          ],
+          "enumDescriptions": [
+            "Not known. A post with a front matter title may have one h1 or none.",
+            "The site shows the front matter title as the h1, so the text needs none.",
+            "The site does not show it, so the text needs an h1."
+          ],
+          "default": null,
+          "markdownDescription": "Whether your site shows the front matter title as the main heading (h1).",
+          "order": 6
+        },
+        "birchseekSeo.site": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The address of your site, for example `https://example.com`. A link to it does not count as a source.",
+          "order": 7
+        },
+        "birchseekSeo.rules": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": false,
+          "properties": {
+            "title-missing": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "title-width": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "description-missing": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "description-width": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "description-short": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "h1-missing": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "h1-multiple": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "heading-empty": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "heading-order": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "image-alt": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "link-broken": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            },
+            "figure-source": {
+              "type": "string",
+              "enum": [
+                "error",
+                "warning",
+                "notice",
+                "off"
+              ]
+            }
+          },
+          "markdownDescription": "A severity for a rule, or `off`, for example `{ \"figure-source\": \"off\" }`.",
+          "order": 8
+        }
+      }
+    }
+  },
+  "scripts": {
+    "checks": "npm install --prefix .. && npm run build --prefix ../checks",
+    "types": "tsc -p .",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/unit/*.test.mts",
+    "test:editor": "node test/editor/run.mjs",
+    "vscode:prepublish": "npm run types && npm run build",
+    "package": "mkdir -p build && vsce package --no-dependencies --out build/"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.100.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "ovsx": "^1.5.0",
+    "typescript": "^7.1.2"
+  }
+}
