@@ -1,0 +1,166 @@
+[
+  {
+    "name": "the longest rule wins and allow breaks a tie",
+    "robots": "User-agent: *\nDisallow: /private\nAllow: /private/public\nAllow: /page\nDisallow: /*.ph\n",
+    "checks": [
+      {
+        "agent": "OtherBot",
+        "path": "/private/report",
+        "allowed": false,
+        "line": 2,
+        "group": "wildcard"
+      },
+      {
+        "agent": "OtherBot",
+        "path": "/private/public/help",
+        "allowed": true,
+        "line": 3,
+        "group": "wildcard"
+      },
+      {
+        "agent": "OtherBot",
+        "path": "/page.php5",
+        "allowed": true,
+        "line": 4,
+        "group": "wildcard"
+      },
+      { "agent": "OtherBot", "path": "/blog", "allowed": true, "line": null, "group": "wildcard" }
+    ]
+  },
+  {
+    "name": "a named group does not inherit the star rules",
+    "robots": "User-agent: *\nDisallow: /account\n\nUser-agent: GPTBot\nUser-agent: CCBot\nAllow: /\n",
+    "checks": [
+      { "agent": "GPTBot", "path": "/account", "allowed": true, "line": 6, "group": "named" },
+      { "agent": "CCBot", "path": "/account", "allowed": true, "line": 6, "group": "named" },
+      { "agent": "ClaudeBot", "path": "/account", "allowed": false, "line": 2, "group": "wildcard" }
+    ]
+  },
+  {
+    "name": "wildcards and the end anchor",
+    "robots": "User-agent: *\nDisallow: /*.php$\nDisallow: /fish*\nDisallow: /*?preview=\nAllow: /$\nDisallow: /exact$\n",
+    "checks": [
+      {
+        "agent": "OtherBot",
+        "path": "/folder/a.php",
+        "allowed": false,
+        "line": 2,
+        "group": "wildcard"
+      },
+      {
+        "agent": "OtherBot",
+        "path": "/a.php?x=1",
+        "allowed": true,
+        "line": null,
+        "group": "wildcard"
+      },
+      {
+        "agent": "OtherBot",
+        "path": "/fishheads/yummy.html",
+        "allowed": false,
+        "line": 3,
+        "group": "wildcard"
+      },
+      { "agent": "OtherBot", "path": "/Fish", "allowed": true, "line": null, "group": "wildcard" },
+      {
+        "agent": "OtherBot",
+        "path": "/post?preview=true",
+        "allowed": false,
+        "line": 4,
+        "group": "wildcard"
+      },
+      { "agent": "OtherBot", "path": "/", "allowed": true, "line": 5, "group": "wildcard" },
+      { "agent": "OtherBot", "path": "/exact", "allowed": false, "line": 6, "group": "wildcard" },
+      {
+        "agent": "OtherBot",
+        "path": "/exact/more",
+        "allowed": true,
+        "line": null,
+        "group": "wildcard"
+      }
+    ]
+  },
+  {
+    "name": "groups for the same crawler are merged, and versions and case are ignored",
+    "robots": "user-agent: googlebot/2.1\ndisallow: /a\n\nUSER-AGENT: *\nDisallow: /\n\nUser-agent: Googlebot\nDisallow: /b\n",
+    "checks": [
+      { "agent": "Googlebot", "path": "/a", "allowed": false, "line": 2, "group": "named" },
+      { "agent": "Googlebot", "path": "/b", "allowed": false, "line": 8, "group": "named" },
+      { "agent": "Googlebot", "path": "/c", "allowed": true, "line": null, "group": "named" }
+    ]
+  },
+  {
+    "name": "Applebot follows a Googlebot group before the star group",
+    "robots": "User-agent: *\nDisallow: /\n\nUser-agent: Googlebot\nDisallow: /search\n",
+    "checks": [
+      { "agent": "Applebot", "path": "/", "allowed": true, "line": null, "group": "named" },
+      { "agent": "Applebot", "path": "/search", "allowed": false, "line": 5, "group": "named" },
+      {
+        "agent": "Applebot-Extended",
+        "path": "/",
+        "allowed": false,
+        "line": 2,
+        "group": "wildcard"
+      }
+    ]
+  },
+  {
+    "name": "its own group beats the borrowed one",
+    "robots": "User-agent: Googlebot\nDisallow: /\n\nUser-agent: Applebot\nAllow: /\n",
+    "checks": [{ "agent": "Applebot", "path": "/", "allowed": true, "line": 5, "group": "named" }]
+  },
+  {
+    "name": "an empty disallow allows everything, comments and a byte order mark are skipped",
+    "robots": "\ufeffUser-agent: * # everyone\nDisallow: # nothing\nSitemap: https://example.com/sitemap.xml\n",
+    "checks": [
+      { "agent": "OtherBot", "path": "/x", "allowed": true, "line": null, "group": "wildcard" }
+    ]
+  },
+  {
+    "name": "an empty file has no group",
+    "robots": "",
+    "checks": [{ "agent": "GPTBot", "path": "/", "allowed": true, "line": null, "group": "none" }]
+  },
+  {
+    "name": "rules before the first user-agent line are ignored",
+    "robots": "Disallow: /\nUser-agent: GPTBot\nDisallow: /x\n",
+    "checks": [
+      { "agent": "GPTBot", "path": "/", "allowed": true, "line": null, "group": "named" },
+      { "agent": "OtherBot", "path": "/", "allowed": true, "line": null, "group": "none" }
+    ]
+  },
+  {
+    "name": "a crawl-delay ends the list of user agents and a sitemap line does not",
+    "robots": "User-agent: a\nSitemap: https://example.com/s.xml\nUser-agent: b\nCrawl-delay: 5\nUser-agent: c\nDisallow: /\n",
+    "checks": [
+      { "agent": "a", "path": "/", "allowed": true, "line": null, "group": "named" },
+      { "agent": "b", "path": "/", "allowed": true, "line": null, "group": "named" },
+      { "agent": "c", "path": "/", "allowed": false, "line": 6, "group": "named" }
+    ]
+  },
+  {
+    "name": "encoded and plain characters are the same path",
+    "robots": "User-agent: *\r\nDisallow: /über\r\nDisallow: /a%2fb\r\nDisallow: /%7Ejoe\r\nDisallow: /100%\r\n",
+    "checks": [
+      {
+        "agent": "OtherBot",
+        "path": "/%C3%BCber-uns",
+        "allowed": false,
+        "line": 2,
+        "group": "wildcard"
+      },
+      { "agent": "OtherBot", "path": "/a%2Fb", "allowed": false, "line": 3, "group": "wildcard" },
+      { "agent": "OtherBot", "path": "/a/b", "allowed": true, "line": null, "group": "wildcard" },
+      { "agent": "OtherBot", "path": "/~joe", "allowed": false, "line": 4, "group": "wildcard" },
+      { "agent": "OtherBot", "path": "/100%", "allowed": false, "line": 5, "group": "wildcard" }
+    ]
+  },
+  {
+    "name": "a dot in a rule is a dot",
+    "robots": "User-agent: *\nDisallow: /a.b*c\n",
+    "checks": [
+      { "agent": "OtherBot", "path": "/a.bxc", "allowed": false, "line": 2, "group": "wildcard" },
+      { "agent": "OtherBot", "path": "/axbxc", "allowed": true, "line": null, "group": "wildcard" }
+    ]
+  }
+]

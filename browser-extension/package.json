@@ -1,0 +1,22 @@
+{
+  "name": "birchseek-seo-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Check the page you are on for SEO problems, in your browser.",
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "types": "tsc -p .",
+    "test": "npm run build && node --test test/*.test.js",
+    "lint": "npm run build && addons-linter dist/firefox"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.3.10",
+    "addons-linter": "^10.18.0",
+    "playwright": "^1.66.1",
+    "selenium-webdriver": "^4.55.0",
+    "typescript": "^7.1.2"
+  }
+}
