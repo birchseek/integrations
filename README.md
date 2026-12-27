@@ -1,0 +1,23 @@
+# BirchSeek integrations
+
+Plugins and packages that connect a site or a tool to [BirchSeek](https://birchseek.com), which
+writes SEO articles and checks each claim against its source.
+
+| Folder | What it is | License |
+| --- | --- | --- |
+| `wordpress/` | WordPress plugin | GPL-2.0-or-later |
+| `joomla/` | Joomla extension | GPL-2.0-or-later |
+| `drupal/` | Drupal module | GPL-2.0-or-later |
+| `strapi/` | Strapi plugin | MIT |
+| `astro/` | Astro integration | MIT |
+| `receiver/` | JavaScript library that receives BirchSeek webhooks | MIT |
+| `n8n/` | n8n community node | MIT |
+| `browser-extension/` | SEO check for the page you are on | MIT |
+| `vscode/` | SEO check for Markdown and MDX | MIT |
+
+`CONTRACT.md` is the contract that each receiver follows. `tools/deliver.mjs` sends a signed test
+event to one.
+
+## Security
+
+Mail security reports to contact@birchseek.com. Do not open a public issue.
