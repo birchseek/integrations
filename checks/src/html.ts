@@ -107,7 +107,8 @@ export function parseHtml(html: string): Document & { isArticle: boolean } {
           jsonLd = null;
         } else if (name === "a") link = null;
         else if (HEADING.test(name)) {
-          if (heading) heading.text = heading.text.replace(/\s+/g, " ").trim();
+          // Some generators put a link with only a zero-width space in each heading.
+          if (heading) heading.text = heading.text.replace(/\u200B/g, "").replace(/\s+/g, " ").trim();
           heading = null;
         } else if (open.at(-1)?.tag === name) {
           const { block } = open.pop()!;

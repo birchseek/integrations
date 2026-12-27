@@ -1,0 +1,32 @@
+[@birchseek/docusaurus-plugin] Checked 3 pages: 4 errors, 3 warnings, 1 notice.
+
+  On many pages
+    error   The link to "/base/gone" goes to a page that does not exist.  (link-broken)
+            /, /docs/intro, /docs/sizes
+
+  /docs/intro
+    warning "Deep" is an h4 after an h1. Use an h2.  (heading-order)
+    warning No source link for "The market grew 40% in 2025."  (figure-source)
+
+  /docs/sizes
+    error   The image "/base/file.png" has no alt text.  (image-alt)
+    error   The image "/base/file.png" does not exist.  (link-broken)
+    error   The link to "/base/docs/none" goes to a page that does not exist.  (link-broken)
+    warning The title is 813 px wide and Google shows about 600. It cuts "shared flat | Northfield Desk".  (title-width)
+    notice  The description has 6 characters. Google shows about 155.  (description-short)
+
+[@birchseek/docusaurus-plugin] Checked 3 pages: 3 errors, 3 warnings, 1 notice.
+
+  On many pages
+    error   The link to "/base/fr/gone" goes to a page that does not exist.  (link-broken)
+            /, /docs/intro, /docs/sizes
+
+  /docs/intro
+    warning "Deep" is an h4 after an h1. Use an h2.  (heading-order)
+    warning No source link for "The market grew 40% in 2025."  (figure-source)
+
+  /docs/sizes
+    error   The image "/base/file.png" has no alt text.  (image-alt)
+    error   The link to "/base/fr/docs/none" goes to a page that does not exist.  (link-broken)
+    warning The title is 813 px wide and Google shows about 600. It cuts "shared flat | Northfield Desk".  (title-width)
+    notice  The description has 6 characters. Google shows about 155.  (description-short)

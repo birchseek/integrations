@@ -1,0 +1,15 @@
+[@birchseek/eleventy-plugin] Wrote llms.txt.
+[@birchseek/eleventy-plugin] Checked 4 pages: 4 errors, 2 warnings, 0 notices.
+
+  On many pages
+    error   The link to "/base/gone/" goes to a page that does not exist.  (link-broken)
+            /, /about.html, /blog/first/ and 1 more
+
+  /about.html
+    error   The page has no meta description.  (description-missing)
+    error   The image "x.png" has no alt text.  (image-alt)
+    error   The image "x.png" does not exist.  (link-broken)
+    warning "Deep" is an h4 after an h1. Use an h2.  (heading-order)
+
+  /blog/first/
+    warning No source link for "The market grew 40% in 2025."  (figure-source)

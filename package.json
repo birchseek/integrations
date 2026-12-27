@@ -6,7 +6,10 @@
   "workspaces": [
     "checks",
     "receiver",
-    "astro"
+    "astro",
+    "docusaurus",
+    "eleventy",
+    "nuxt"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",

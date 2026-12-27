@@ -1,0 +1,50 @@
+{
+  "name": "@birchseek/nuxt",
+  "version": "0.1.0",
+  "description": "Checks the SEO of each generated page: titles, descriptions, headings, alt texts, links and figures with no source.",
+  "keywords": [
+    "nuxt",
+    "nuxt-module",
+    "seo",
+    "meta-tags",
+    "meta-description",
+    "broken-links",
+    "alt-text"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/nuxt#readme",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "nuxt"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit",
+    "test:nuxt": "sh test/run.sh 3 && sh test/run.sh 4"
+  },
+  "dependencies": {
+    "@birchseek/checks": "^0.1.5",
+    "@nuxt/kit": "^3.21.0 || ^4.0.0"
+  },
+  "devDependencies": {
+    "@nuxt/schema": "^4.7.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

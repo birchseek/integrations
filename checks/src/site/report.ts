@@ -36,6 +36,7 @@ export function checkSite(
 ): void {
   validate(options);
   const results = checkPages(site, options);
+  if (results.length === 0) return log("There are no pages to check.");
   const { lines, counts } = summarize(results);
   const total = ORDER.map((severity) => plural(counts[severity], severity)).join(", ");
   if (lines.length === 0) log(`Checked ${plural(results.length, "page")}. Nothing to fix.`);

@@ -1,0 +1,56 @@
+{
+  "name": "@birchseek/eleventy-plugin",
+  "version": "0.1.0",
+  "description": "Checks the SEO of each page at build time and writes llms.txt.",
+  "keywords": [
+    "eleventy",
+    "eleventy-plugin",
+    "11ty",
+    "llms-txt",
+    "seo",
+    "meta-tags",
+    "meta-description",
+    "broken-links",
+    "alt-text"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/eleventy#readme",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "eleventy"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit",
+    "test:eleventy": "sh test/run.sh 3.0.0 && sh test/run.sh 3"
+  },
+  "dependencies": {
+    "@birchseek/checks": "^0.1.5"
+  },
+  "peerDependencies": {
+    "@11ty/eleventy": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@11ty/eleventy": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

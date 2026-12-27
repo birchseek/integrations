@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en">
+<head><title>{{ title }}</title>{% if description %}<meta name="description" content="{{ description }}">{% endif %}</head>
+<body><nav><a href="/">Home</a> <a href="/gone/">Gone</a></nav><main><h1>{{ title }}</h1>{{ content | safe }}</main></body>
+</html>

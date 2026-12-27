@@ -47,3 +47,8 @@ test("the title of a page is not its heading", () => {
   const document = parseHtml("<title>Desks</title><p>Text</p>");
   assert.deepEqual(check(document).map((f) => f.rule), ["description-missing", "h1-missing"]);
 });
+
+test("a heading with a hidden link", () => {
+  const html = '<h2>Size<a href="#size">\u200b</a></h2><h2><a href="#x">\u200b</a></h2>';
+  assert.deepEqual(parseHtml(html).headings.map(({ text }) => text), ["Size", ""]);
+});

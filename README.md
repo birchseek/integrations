@@ -13,6 +13,9 @@ writes SEO articles and checks each claim against its source.
 | `directus/` | SEO check in the Directus item form | MIT |
 | `checks/` | SEO checks for Markdown, MDX and HTML, used by the packages below | MIT |
 | `astro/` | Astro integration | MIT |
+| `docusaurus/` | Docusaurus plugin | MIT |
+| `eleventy/` | Eleventy plugin | MIT |
+| `nuxt/` | Nuxt module | MIT |
 | `receiver/` | JavaScript library that receives BirchSeek webhooks | MIT |
 | `n8n/` | n8n community nodes | MIT |
 | `zapier/` | Zapier app | MIT |

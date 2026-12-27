@@ -1,0 +1,9 @@
+Checked 3 pages: 2 errors, 2 warnings, 0 notices.
+
+  /about
+    error   The page has no meta description.  (description-missing)
+    error   The image "/lost.png" has no alt text.  (image-alt)
+    warning "Deep" is an h4 after an h1. Use an h2.  (heading-order)
+
+  /blog/first
+    warning No source link for "The market grew 40% in 2025."  (figure-source)
