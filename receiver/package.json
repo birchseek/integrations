@@ -1,0 +1,52 @@
+{
+  "name": "@birchseek/receiver",
+  "version": "0.1.0",
+  "description": "Receives BirchSeek article webhooks on Node, Cloudflare Workers, Deno, Bun and Vercel: signature check, types, idempotency and image copies.",
+  "keywords": [
+    "birchseek",
+    "webhook",
+    "hmac",
+    "signature",
+    "nextjs",
+    "hono",
+    "express",
+    "fastify"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/receiver#readme",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "receiver"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js",
+    "./images": "./dist/images.js",
+    "./node": "./dist/node.js",
+    "./fastify": "./dist/fastify.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit && node --test"
+  },
+  "devDependencies": {
+    "express": "^5.3.0",
+    "fastify": "^5.12.0",
+    "hono": "^5.0.6",
+    "@types/express": "^5.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -5,8 +5,7 @@
   "type": "module",
   "workspaces": [
     "checks",
-    "receiver",
-    "astro"
+    "receiver"
   ],
   "scripts": {
     "build": "npm run build --workspaces --if-present",
