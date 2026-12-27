@@ -62,6 +62,11 @@ figure is correct.
 A finding has `rule`, `severity`, `message`, `at` (offsets in the source) and `target` (the kind and
 the index of the part of the document).
 
+## The keyword
+
+`findKeyword(document, "standing desk", "standing-desk-guide")` tells if the title, the description, the
+address, the first paragraph and a heading have the keyword.
+
 ## A built site
 
 `@birchseek/checks/site` checks the HTML that a site generator wrote. It needs Node.

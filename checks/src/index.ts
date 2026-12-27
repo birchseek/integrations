@@ -15,4 +15,5 @@ export {
   type Link,
   type Span,
 } from "./document.ts";
+export { findKeyword, type KeywordPlace } from "./keyword.ts";
 export { fit, measureAt, SURFACES, type Fit, type Measure, type Surface } from "./width.ts";
