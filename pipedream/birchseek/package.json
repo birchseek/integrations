@@ -1,0 +1,18 @@
+{
+  "name": "@pipedream/birchseek",
+  "version": "0.0.1",
+  "description": "Pipedream BirchSeek Components",
+  "main": "birchseek.app.mjs",
+  "keywords": [
+    "pipedream",
+    "birchseek"
+  ],
+  "homepage": "https://pipedream.com/apps/birchseek",
+  "author": "Pipedream <support@pipedream.com> (https://pipedream.com/)",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@pipedream/platform": "^3.1.1"
+  }
+}
