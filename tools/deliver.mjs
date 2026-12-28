@@ -59,6 +59,29 @@ const article = () => {
 };
 const ping = { event: "ping", message: "BirchSeek connector test — respond with any 2xx status." };
 
+const text = (html) =>
+  html
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+/** Rule 12: the page of the entry shows the title as an h1 one time only. */
+async function checkHeading(title, { status, url } = {}, check) {
+  const name = "the page has the title as an h1 one time";
+  const skip = (why) => console.log(`skip ${name}: ${why}`);
+  if (status !== "published") return skip("the entry is a draft. Publish at once to run this check");
+  if (!url) return skip("the answer has no url");
+  let page;
+  try {
+    page = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+  } catch (error) {
+    return skip(`${url} does not answer (${error.cause?.code ?? error.message})`);
+  }
+  if (!page.ok) return skip(`${url} answers ${page.status}`);
+  const headings = [...(await page.text()).matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) => text(match[1]));
+  check(name, headings.filter((heading) => heading === title).length === 1, headings);
+}
+
 async function suite() {
   const results = [];
   const check = (name, ok, got) => {
@@ -89,11 +112,15 @@ async function suite() {
   check("an article answers 200 with an id and a status", first.status === 200 && first.json?.ok === true && Boolean(first.json.id) && ["draft", "published"].includes(first.json.status), first);
   const again = await send(payload, { id });
   check("the same delivery again gives the same id", again.status === 200 && again.json?.id === first.json?.id, again);
-  payload.article.title = `${payload.article.title} (updated)`;
+  const { title, markdown, html } = payload.article;
+  payload.article.title = `${title} (updated)`;
+  payload.article.markdown = markdown.replace(`# ${title}`, `# ${payload.article.title}`);
+  payload.article.html = html.replace(`<h1>${title}</h1>`, `<h1>${payload.article.title}</h1>`);
   payload.article.updated_date = new Date().toISOString().slice(0, 10);
   const update = await send(payload);
   check("an update keeps the id and the status", update.status === 200 && update.json?.id === first.json?.id && update.json?.status === first.json?.status, update);
   check("an update keeps the address", update.json?.url === first.json?.url, update);
+  await checkHeading(payload.article.title, update.json, check);
   console.log(`\nentry ${first.json?.id} (${first.json?.status}) ${first.json?.url ?? ""}`);
   if (results.includes(false)) process.exitCode = 1;
 }

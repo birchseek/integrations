@@ -115,10 +115,20 @@ test("the structured data cannot close its script element", () => {
 
 test("the body without its heading", () => {
   const { article } = event;
-  assert.equal(withoutHeading(article).markdown, article.markdown);
-  const headed = { ...article, markdown: "\n# T #\n\n## A\n", html: "<h1>T</h1>\n<h2>A</h2>" };
+  assert.ok(withoutHeading(article).markdown.startsWith("A team that"));
+  assert.ok(withoutHeading(article).html.startsWith("<p>A team that"));
+  const headed = {
+    ...article,
+    title: "Tom's <b> & C#",
+    markdown: "\n# tom's &lt;b> & C# #\n\n## A\n",
+    html: "<h1>Tom's &lt;b&gt; &amp; c#</h1>\n<h2>A</h2>",
+  };
   assert.equal(withoutHeading(headed).markdown, "## A\n");
   assert.equal(withoutHeading(headed).html, "<h2>A</h2>");
+  const other = { ...headed, title: "Other" };
+  assert.deepEqual(withoutHeading(other), other);
+  const later = { ...headed, title: "A", markdown: "## A\n", html: "<h2>A</h2>" };
+  assert.deepEqual(withoutHeading(later), later);
 });
 
 test("images are copied", async () => {

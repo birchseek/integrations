@@ -1,3 +1,4 @@
+import { decodeEntities } from "./entities.ts";
 import type { Article } from "./payload.ts";
 
 /** The only host that images are fetched from. */
@@ -75,12 +76,8 @@ export async function copyImages(
 
 function attribute(tag: string, name: string): string | undefined {
   const match = new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, "i").exec(tag);
-  return (match?.[1] ?? match?.[2])
-    ?.replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&amp;/g, "&");
+  const value = match?.[1] ?? match?.[2];
+  return value === undefined ? undefined : decodeEntities(value);
 }
 
 async function sha256(text: string): Promise<string> {

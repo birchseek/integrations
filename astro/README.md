@@ -122,6 +122,8 @@ The fields are `title`, `description`, `date` (`pubDate`), `updated` (`updatedDa
 default names in brackets. `birchseekId` keeps the id of the article, so that an update finds the
 post. An update keeps `draft`, the author, the tags, the date and all other fields.
 
+The text has no opening h1 when that h1 repeats the title. Print `title` as the heading of the page.
+
 Your pages must leave out drafts:
 
 ```js

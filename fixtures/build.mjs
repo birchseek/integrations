@@ -20,8 +20,22 @@ const description = "Compare reporting tools with the tasks you do each week, no
 const excerpt = "A team that picks a tool by its feature list often changes it within a year.";
 const faq = [{ question: "How long does a trial need?", answer: "Two weeks shows most of the weekly tasks." }];
 const video = "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ";
+const player = `<iframe src="${video}" title="A walkthrough" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Article", "@id": "https://example.com/#article", headline: title, description, datePublished: "2026-12-27", author: { "@type": "Person", name: "Jane Editor" } },
+    {
+      "@type": "FAQPage",
+      "@id": "https://example.com/#faq",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
+    },
+  ],
+};
 
-const markdown = `${excerpt} This sample article has each part that a real one can have.
+const markdown = `# ${title}
+
+${excerpt} This sample article has each part that a real one can have.
 
 ## How to compare the options
 
@@ -41,14 +55,15 @@ Write down the three tasks you do each week. Then try each one in every tool, an
 
 ## Watch a walkthrough
 
-<iframe src="${video}" title="A walkthrough" loading="lazy" allowfullscreen></iframe>
+${player}
 
 ## Sources
 
 1. The example domain is reserved for documentation - [IANA](https://www.iana.org/help/example-domains)
 `;
 
-const html = `<p>${excerpt} This sample article has each part that a real one can have.</p>
+const html = `<h1>${title}</h1>
+<p>${excerpt} This sample article has each part that a real one can have.</p>
 <h2>How to compare the options</h2>
 <p>Write down the three tasks you do each week. Then try each one in every tool, and note the time.</p>
 <p><img src="${inline.url}" alt="${inline.alt}" /></p>
@@ -64,7 +79,7 @@ const html = `<p>${excerpt} This sample article has each part that a real one ca
 <li>Ask how you export it.</li>
 </ul>
 <h2>Watch a walkthrough</h2>
-<iframe src="${video}" title="A walkthrough" loading="lazy" allowfullscreen></iframe>
+${player}
 <h2>Sources</h2>
 <ol>
 <li>The example domain is reserved for documentation - <a href="https://www.iana.org/help/example-domains">IANA</a></li>
@@ -85,7 +100,7 @@ const article = {
   markdown,
   html,
   meta: { title: `${title}: a test you can do in a day`, description },
-  frontmatter: { title, description, publish_date: "2026-12-27", tags: ["reporting", "buying guides"], faq, author: "Jane Editor" },
+  frontmatter: { title, description, publish_date: "2026-12-27", tags: ["reporting", "buying guides"], faq, author: "Jane Editor", image: featured.url, image_alt: featured.alt, schema, schema_json: JSON.stringify(schema) },
   citations: [
     {
       claim_text: "The example domain is reserved for documentation",
@@ -107,17 +122,7 @@ const article = {
     embed_url: video,
     anchor_heading: "Watch a walkthrough",
   },
-  schema: {
-    "@context": "https://schema.org",
-    "@graph": [
-      { "@type": "Article", "@id": "https://example.com/#article", headline: title, description, datePublished: "2026-12-27", author: { "@type": "Person", name: "Jane Editor" } },
-      {
-        "@type": "FAQPage",
-        "@id": "https://example.com/#faq",
-        mainEntity: faq.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })),
-      },
-    ],
-  },
+  schema,
 };
 
 const event = { event: "article.published", article, site: { id: "0197f9c8-0000-7000-8000-000000000001", url: "https://example.com" } };

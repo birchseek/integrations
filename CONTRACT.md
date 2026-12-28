@@ -39,6 +39,10 @@ follows, so that all of them behave the same way.
     page head, with `<` written as `\u003c`. Print it only on the public page of that entry.
 11. SEO title, description, canonical and social image go into the CMS's own SEO fields when it has
     them. When it has none, the receiver prints the tags itself, unless another extension does.
+12. `article.markdown` starts with `# <title>`, and `article.html` with `<h1><title></h1>`. The CMS
+    prints the title too, so remove this opening h1 before any other step when it repeats
+    `article.title`. Compare the text trimmed, with no regard to case, and with HTML entities
+    decoded. A different h1 stays.
 
 ## Response
 

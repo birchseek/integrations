@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/astro",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Checks the SEO of each page at build time, writes llms.txt, and receives articles from BirchSeek into a content collection.",
   "keywords": [
     "astro-integration",
@@ -49,7 +49,7 @@
   },
   "dependencies": {
     "@birchseek/checks": "^0.1.3",
-    "@birchseek/receiver": "^0.1.0",
+    "@birchseek/receiver": "^0.1.2",
     "yaml": "^2.8.0"
   },
   "peerDependencies": {

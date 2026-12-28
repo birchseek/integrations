@@ -14,8 +14,8 @@
     "keyword": "how to choose a reporting tool",
     "locale": "en-US",
     "author": "Jane Editor",
-    "markdown": "A team that picks a tool by its feature list often changes it within a year. This sample article has each part that a real one can have.\n\n## How to compare the options\n\nWrite down the three tasks you do each week. Then try each one in every tool, and note the time.\n\n![A draft on its way to a website](https://api.birchseek.com/m/0O99SoWLnHsLxoVHg3udv0SzhDc4wsIP.webp)\n\n| Task | Tool A | Tool B |\n| --- | --- | --- |\n| Import a file | 2 minutes | 5 minutes |\n| Share a report | 1 minute | 1 minute |\n\n> Test with your own data. A demo data set hides the slow parts.\n\n- Ask who owns the data.\n- Ask how you export it.\n\n## Watch a walkthrough\n\n<iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"A walkthrough\" loading=\"lazy\" allowfullscreen></iframe>\n\n## Sources\n\n1. The example domain is reserved for documentation - [IANA](https://www.iana.org/help/example-domains)\n",
-    "html": "<p>A team that picks a tool by its feature list often changes it within a year. This sample article has each part that a real one can have.</p>\n<h2>How to compare the options</h2>\n<p>Write down the three tasks you do each week. Then try each one in every tool, and note the time.</p>\n<p><img src=\"https://api.birchseek.com/m/0O99SoWLnHsLxoVHg3udv0SzhDc4wsIP.webp\" alt=\"A draft on its way to a website\" /></p>\n<table><thead><tr><th>Task</th><th>Tool A</th><th>Tool B</th></tr></thead><tbody>\n<tr><td>Import a file</td><td>2 minutes</td><td>5 minutes</td></tr>\n<tr><td>Share a report</td><td>1 minute</td><td>1 minute</td></tr>\n</tbody></table>\n<blockquote>\n<p>Test with your own data. A demo data set hides the slow parts.</p>\n</blockquote>\n<ul>\n<li>Ask who owns the data.</li>\n<li>Ask how you export it.</li>\n</ul>\n<h2>Watch a walkthrough</h2>\n<iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"A walkthrough\" loading=\"lazy\" allowfullscreen></iframe>\n<h2>Sources</h2>\n<ol>\n<li>The example domain is reserved for documentation - <a href=\"https://www.iana.org/help/example-domains\">IANA</a></li>\n</ol>\n",
+    "markdown": "# How to choose a reporting tool\n\nA team that picks a tool by its feature list often changes it within a year. This sample article has each part that a real one can have.\n\n## How to compare the options\n\nWrite down the three tasks you do each week. Then try each one in every tool, and note the time.\n\n![A draft on its way to a website](https://api.birchseek.com/m/0O99SoWLnHsLxoVHg3udv0SzhDc4wsIP.webp)\n\n| Task | Tool A | Tool B |\n| --- | --- | --- |\n| Import a file | 2 minutes | 5 minutes |\n| Share a report | 1 minute | 1 minute |\n\n> Test with your own data. A demo data set hides the slow parts.\n\n- Ask who owns the data.\n- Ask how you export it.\n\n## Watch a walkthrough\n\n<iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"A walkthrough\" loading=\"lazy\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n\n## Sources\n\n1. The example domain is reserved for documentation - [IANA](https://www.iana.org/help/example-domains)\n",
+    "html": "<h1>How to choose a reporting tool</h1>\n<p>A team that picks a tool by its feature list often changes it within a year. This sample article has each part that a real one can have.</p>\n<h2>How to compare the options</h2>\n<p>Write down the three tasks you do each week. Then try each one in every tool, and note the time.</p>\n<p><img src=\"https://api.birchseek.com/m/0O99SoWLnHsLxoVHg3udv0SzhDc4wsIP.webp\" alt=\"A draft on its way to a website\" /></p>\n<table><thead><tr><th>Task</th><th>Tool A</th><th>Tool B</th></tr></thead><tbody>\n<tr><td>Import a file</td><td>2 minutes</td><td>5 minutes</td></tr>\n<tr><td>Share a report</td><td>1 minute</td><td>1 minute</td></tr>\n</tbody></table>\n<blockquote>\n<p>Test with your own data. A demo data set hides the slow parts.</p>\n</blockquote>\n<ul>\n<li>Ask who owns the data.</li>\n<li>Ask how you export it.</li>\n</ul>\n<h2>Watch a walkthrough</h2>\n<iframe src=\"https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ\" title=\"A walkthrough\" loading=\"lazy\" allow=\"accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\n<h2>Sources</h2>\n<ol>\n<li>The example domain is reserved for documentation - <a href=\"https://www.iana.org/help/example-domains\">IANA</a></li>\n</ol>\n",
     "meta": {
       "title": "How to choose a reporting tool: a test you can do in a day",
       "description": "Compare reporting tools with the tasks you do each week, not with a feature list."
@@ -34,7 +34,40 @@
           "answer": "Two weeks shows most of the weekly tasks."
         }
       ],
-      "author": "Jane Editor"
+      "author": "Jane Editor",
+      "image": "https://api.birchseek.com/m/0On0lq_bUrblDmLSrFFKllrDqKKrPHBg.webp",
+      "image_alt": "A person checks a claim against its source page",
+      "schema": {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Article",
+            "@id": "https://example.com/#article",
+            "headline": "How to choose a reporting tool",
+            "description": "Compare reporting tools with the tasks you do each week, not with a feature list.",
+            "datePublished": "2026-12-27",
+            "author": {
+              "@type": "Person",
+              "name": "Jane Editor"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://example.com/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How long does a trial need?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Two weeks shows most of the weekly tasks."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "schema_json": "{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"Article\",\"@id\":\"https://example.com/#article\",\"headline\":\"How to choose a reporting tool\",\"description\":\"Compare reporting tools with the tasks you do each week, not with a feature list.\",\"datePublished\":\"2026-12-27\",\"author\":{\"@type\":\"Person\",\"name\":\"Jane Editor\"}},{\"@type\":\"FAQPage\",\"@id\":\"https://example.com/#faq\",\"mainEntity\":[{\"@type\":\"Question\",\"name\":\"How long does a trial need?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Two weeks shows most of the weekly tasks.\"}}]}]}"
     },
     "citations": [
       {

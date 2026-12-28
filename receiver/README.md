@@ -87,8 +87,8 @@ const store = {
 The type `Article` has all fields. The [webhook reference](https://birchseek.com/docs/webhook/)
 explains them.
 
-- `withoutHeading(article)` removes the h1 that opens the body. Use it when your page prints
-  `article.title` as the heading.
+- The body starts with the title as an h1. `withoutHeading(article)` removes it, in Markdown and in
+  HTML. Use it when your page prints `article.title` as the heading. A different h1 stays.
 - `jsonLd(article)` gives the structured data as safe text for a
   `<script type="application/ld+json">` element, or `null`.
 - `verifySignature(rawBody, header, secret)` is the check alone.
