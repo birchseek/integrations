@@ -8,8 +8,7 @@ publish a piece as an npm package of their own, and a platform admin installs it
 
 ## npm
 
-`npm publish --access public` in this folder. It builds the package first. The name is
-`@birchseek/piece-birchseek`.
+`@birchseek/piece-birchseek`. Raise the version and push: `.github/workflows/publish.yml` publishes it.
 
 ## Pull request, when Activepieces takes them again
 

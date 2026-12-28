@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [checks, receiver, astro, docusaurus, eleventy, nuxt, strapi, directus, n8n]
+        package: [checks, receiver, astro, docusaurus, eleventy, nuxt, strapi, directus, activepieces, n8n]
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6

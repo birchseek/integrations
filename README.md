@@ -18,6 +18,7 @@ writes SEO articles and checks each claim against its source.
 | `nuxt/` | Nuxt module | MIT |
 | `receiver/` | JavaScript library that receives BirchSeek webhooks | MIT |
 | `n8n/` | n8n community nodes | MIT |
+| `activepieces/` | Activepieces piece | MIT |
 | `zapier/` | Zapier app | MIT |
 | `make/` | Make custom app | MIT |
 | `pipedream/` | Pipedream components | MIT |
