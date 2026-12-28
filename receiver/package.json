@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/receiver",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Receives BirchSeek article webhooks on Node, Cloudflare Workers, Deno, Bun and Vercel: signature check, types, idempotency and image copies.",
   "keywords": [
     "birchseek",

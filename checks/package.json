@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/checks",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "SEO checks for articles in Markdown, MDX and HTML: title width in pixels, description, headings, alt texts, links and figures with no source.",
   "keywords": [
     "seo",

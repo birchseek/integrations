@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/astro",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Checks the SEO of each page at build time, writes llms.txt, and receives articles from BirchSeek into a content collection.",
   "keywords": [
     "astro-integration",

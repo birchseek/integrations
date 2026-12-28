@@ -39,7 +39,7 @@ export interface ReceiverOptions {
 }
 
 /** The version in package.json. A test keeps the two equal. */
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
 
 const answer = (status: number, body: object, headers?: HeadersInit) =>
   Response.json(body, { status, headers });

@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/nuxt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks the SEO of each generated page: titles, descriptions, headings, alt texts, links and figures with no source.",
   "keywords": [
     "nuxt",

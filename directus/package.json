@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/directus-extension-seo-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check the title, description, headings, alt texts and figures of an article while you write it.",
   "icon": "search_check",
   "keywords": [

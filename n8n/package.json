@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-birchseek",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "n8n nodes for BirchSeek: start SEO articles, approve them, and start a workflow when one is published",
   "license": "MIT",
   "homepage": "https://github.com/birchseek/integrations/tree/main/n8n#readme",

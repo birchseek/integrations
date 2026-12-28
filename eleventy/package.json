@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/eleventy-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks the SEO of each page at build time and writes llms.txt.",
   "keywords": [
     "eleventy",
