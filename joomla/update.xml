@@ -7,13 +7,13 @@
 		<type>plugin</type>
 		<folder>system</folder>
 		<client>site</client>
-		<version>1.0.0</version>
+		<version>1.0.1</version>
 		<infourl title="BirchSeek for Joomla">https://github.com/birchseek/integrations/tree/main/joomla</infourl>
 		<changelogurl>https://raw.githubusercontent.com/birchseek/integrations/main/joomla/changelog.xml</changelogurl>
 		<downloads>
-			<downloadurl type="full" format="zip">https://github.com/birchseek/integrations/releases/download/joomla-1.0.0/plg_system_birchseek-1.0.0.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/birchseek/integrations/releases/download/joomla-1.0.1/plg_system_birchseek-1.0.1.zip</downloadurl>
 		</downloads>
-		<sha256>10b8c105dd05d625ce9e4d477f5d81c4fd21d8229650cd5d830619e42bd68124</sha256>
+		<sha256>d433d850eb4c0517a5211a1297526cc42a9cfccbc50a1baa1b9ce323a3251b40</sha256>
 		<tags>
 			<tag>stable</tag>
 		</tags>
