@@ -7,7 +7,7 @@ Site: https://extensions.joomla.org. The rules below were read on 2026-12-27.
 | Field | Text |
 | --- | --- |
 | Title | BirchSeek |
-| Version | 1.0.0 |
+| Version | 1.0.1 |
 | Alias | birchseek |
 | Primary category | Authoring & Content > Content Submission |
 | Additional category | Site Management > SEO & Metadata |
@@ -17,7 +17,7 @@ Site: https://extensions.joomla.org. The rules below were read on 2026-12-27.
 | License link | https://github.com/birchseek/integrations/blob/main/joomla/plugin/LICENSE.txt |
 | Extension types | Plugin |
 | Joomla versions | 5, 6 |
-| Download link | https://github.com/birchseek/integrations/releases/download/joomla-1.0.0/plg_system_birchseek-1.0.0.zip |
+| Download link | https://github.com/birchseek/integrations/releases/download/joomla-1.0.1/plg_system_birchseek-1.0.1.zip |
 | Support link | https://github.com/birchseek/integrations/issues |
 | Documentation link | https://github.com/birchseek/integrations/tree/main/joomla |
 | Demo link | Empty |
@@ -91,5 +91,5 @@ the pattern that finds the YouTube embed and lets the filter take out all other 
 
 ## Package
 
-`./build.sh` in `joomla/` makes `dist/plg_system_birchseek-1.0.0.zip`. The released file is at the
+`./build.sh` in `joomla/` makes `dist/plg_system_birchseek-1.0.1.zip`. The released file is at the
 download link above.

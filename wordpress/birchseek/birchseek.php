@@ -25,6 +25,7 @@ const PLUGIN_FILE = __FILE__;
 require_once __DIR__ . '/includes/options.php';
 require_once __DIR__ . '/includes/class-seo-plugin.php';
 require_once __DIR__ . '/includes/class-article-meta.php';
+require_once __DIR__ . '/includes/class-opening-heading.php';
 require_once __DIR__ . '/includes/class-head-tags.php';
 require_once __DIR__ . '/includes/class-yoast-fields.php';
 require_once __DIR__ . '/includes/class-status-route.php';
@@ -34,6 +35,7 @@ require_once __DIR__ . '/includes/class-ai-crawlers.php';
 require_once __DIR__ . '/includes/class-editor-panel.php';
 
 Article_Meta::hook();
+Opening_Heading::hook();
 Head_Tags::hook();
 Yoast_Fields::hook();
 Status_Route::hook();

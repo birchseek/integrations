@@ -45,6 +45,21 @@ final class ArticleTest extends TestCase
         self::assertNull($article->jsonLd);
     }
 
+    public static function headings(): iterable
+    {
+        yield 'the title' => ["Tom & Jerry's", 'html', "<h1>Tom &amp; jerry's</h1>\n<p>Text</p>", '<p>Text</p>'];
+        yield 'another h1' => ['Title', 'html', '<h1>Other</h1><p>Text</p>', '<h1>Other</h1><p>Text</p>'];
+        yield 'a later h1' => ['Title', 'html', '<p>Text</p><h1>Title</h1>', '<p>Text</p><h1>Title</h1>'];
+    }
+
+    #[DataProvider('headings')]
+    public function testTakesOutAnOpeningH1ThatRepeatsTheTitle(string $title, string $field, string $body, string $expected): void
+    {
+        $article = Article::fromPayload(['title' => $title, $field => $body] + self::ARTICLE);
+
+        self::assertSame($expected, $article->$field);
+    }
+
     public static function invalidArticles(): iterable
     {
         yield 'no article' => [null];

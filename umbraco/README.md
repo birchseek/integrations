@@ -33,6 +33,9 @@ dotnet add package BirchSeek.Umbraco
 | Address | `umbracoUrlName`, when the document type has it. Without it, Umbraco makes the URL from the title | Textstring |
 | Structured data | JSON-LD in the head of the page | |
 
+The text from BirchSeek starts with the title as an h1. The package takes this heading out, because the
+page already has the title. It keeps a different h1.
+
 Only the text property is necessary. Images go to the media folder **BirchSeek**.
 
 The package puts the structured data in the page of the document. Your templates need no change. It also

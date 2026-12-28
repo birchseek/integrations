@@ -13,7 +13,7 @@ internal sealed partial class ArticleReceiver(
     TimeProvider clock,
     ILogger<ArticleReceiver> logger) : IDisposable
 {
-    private const string Name = "umbraco/1.0.0";
+    private const string Name = "umbraco/1.0.1";
 
     // One delivery at a time: BirchSeek can send a delivery again while the first request still copies images.
     private readonly SemaphoreSlim _oneDelivery = new(1, 1);

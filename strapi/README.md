@@ -45,7 +45,7 @@ Your Strapi must be on the internet over HTTPS.
 | Article | Entry |
 | --- | --- |
 | title, slug, excerpt, tags, author, date | the fields that you chose. A second entry with the same slug gets `-2` |
-| body | Blocks, Markdown or HTML, as the field needs. Blocks has no tables and no videos, so a table row becomes a paragraph and a video becomes a link |
+| body | Blocks, Markdown or HTML, as the field needs, without the opening h1 that repeats the title. Blocks has no tables and no videos, so a table row becomes a paragraph and a video becomes a link |
 | images | files in the media library, with their alt texts |
 | SEO title, description, image, keyword, structured data | the SEO component, or the fields that you chose |
 | language | the locale of the entry, when the content type is localized |

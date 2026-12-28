@@ -44,10 +44,10 @@ Type the same secret on the dashboard first.
 1. Make an account at https://www.nuget.org and an organization `BirchSeek`. Make an API key with the scope
    "Push new packages and package versions" and the pattern `BirchSeek.*`.
 2. Push the package:
-   `dotnet nuget push dist/BirchSeek.Umbraco.1.0.0.nupkg --api-key KEY --source https://api.nuget.org/v3/index.json`
+   `dotnet nuget push dist/BirchSeek.Umbraco.1.0.1.nupkg --api-key KEY --source https://api.nuget.org/v3/index.json`
 3. Check the listing at https://marketplace.umbraco.com/validate with the package ID.
 4. The package is in the marketplace within 24 hours.
 
 ## Package
 
-`dotnet pack src/BirchSeek.Umbraco -c Release` makes `dist/BirchSeek.Umbraco.1.0.0.nupkg`.
+`dotnet pack src/BirchSeek.Umbraco -c Release` makes `dist/BirchSeek.Umbraco.1.0.1.nupkg`.

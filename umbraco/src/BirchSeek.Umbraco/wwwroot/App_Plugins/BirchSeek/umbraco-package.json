@@ -2,7 +2,7 @@
   "$schema": "../../umbraco-package-schema.json",
   "id": "BirchSeek.Umbraco",
   "name": "BirchSeek",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "allowTelemetry": false,
   "extensions": [
     {

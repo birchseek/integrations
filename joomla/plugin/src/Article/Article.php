@@ -68,7 +68,7 @@ final class Article
             $id,
             trim(self::text($data, 'title')),
             self::text($data, 'slug'),
-            self::text($data, 'html'),
+            OpeningHeading::removeFromHtml(self::text($data, 'html'), self::text($data, 'title')),
             trim(self::text($meta, 'title')),
             trim(self::text($meta, 'description')),
             array_values(array_filter(self::list($data, 'tags'), static fn ($tag) => \is_string($tag) && trim($tag) !== '')),

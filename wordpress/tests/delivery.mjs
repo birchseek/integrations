@@ -63,11 +63,13 @@ for (const base of ["posts", "pages", "guides"]) {
   }
   const created = await rest(`/wp/v2/${base}`, {
     method: "POST",
-    body: { title: "Desks", slug: `desks-${base}`, content: "<p>Text</p>", status: "publish", meta },
+    body: { title: "Desks", slug: `desks-${base}`, content: "<h1>Desks</h1>\n<p>Text</p>", status: "publish", meta },
   });
   assert.equal(created.status, 201, JSON.stringify(created.body));
   const { id, link } = created.body;
   try {
+    const stored = (await rest(`/wp/v2/${base}/${id}?context=edit`)).body.content.raw;
+    assert.equal(stored, "<p>Text</p>", `${base}: the title is not in the text`);
     const head = (await page(link)).split("</head>")[0];
     const jsonLd = [...head.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
       .map((match) => match[1].trim())

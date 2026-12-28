@@ -34,6 +34,9 @@ Joomla shows new versions in **System > Update > Extensions**.
 | Tags | Tags. A tag that does not exist is made |
 | Structured data | JSON-LD in the head of the article page |
 
+The text from BirchSeek starts with the title as an h1. The plugin takes this heading out, because the
+page already has the title. It keeps a different h1.
+
 On the pages of these articles, the plugin also adds Open Graph tags and a canonical link when the
 page has none. Turn off **Social and canonical tags** when an SEO extension makes them.
 

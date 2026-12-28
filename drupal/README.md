@@ -64,6 +64,9 @@ have it, so save it again on each site.
 | SEO title, description, social image | The Metatag field |
 | Structured data | JSON-LD in the head of the page |
 
+The text from BirchSeek starts with the title as an h1. The module takes this heading out, because the
+page already has the title. It keeps a different h1.
+
 Without the Metatag module, the page of the article gets the SEO title, the description and the Open
 Graph tags directly.
 

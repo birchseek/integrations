@@ -60,6 +60,21 @@ final class ArticleTest extends UnitTestCase {
   }
 
   /**
+   * Tests that the opening h1 goes only when it repeats the title.
+   */
+  public function testOpeningHeading(): void {
+    $cases = [
+      ["Tom & Jerry's", "<h1>Tom &amp; jerry's</h1>\n<p>Text</p>", '<p>Text</p>'],
+      ['Title', '<h1>Other</h1><p>Text</p>', '<h1>Other</h1><p>Text</p>'],
+      ['Title', '<p>Text</p><h1>Title</h1>', '<p>Text</p><h1>Title</h1>'],
+    ];
+    foreach ($cases as [$title, $html, $expected]) {
+      $article = Article::fromPayload(['title' => $title, 'html' => $html] + self::ARTICLE);
+      $this->assertSame($expected, $article->html);
+    }
+  }
+
+  /**
    * Tests bodies that are not an article.
    */
   public function testInvalidArticles(): void {

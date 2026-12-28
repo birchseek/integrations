@@ -115,7 +115,7 @@ final class DeliveryTest extends KernelTestBase {
     $this->assertSame(401, $this->send($this->payload(), secret: 'whsec_wrong')[0]);
     $this->assertSame(400, $this->send('text')[0]);
     $this->assertSame(400, $this->send(['event' => 'article.published'])[0]);
-    $this->assertSame([200, ['ok' => TRUE, 'receiver' => 'drupal/1.0.0']], $this->send(['event' => 'ping']));
+    $this->assertSame([200, ['ok' => TRUE, 'receiver' => 'drupal/1.0.1']], $this->send(['event' => 'ping']));
     $this->assertSame([200, ['ok' => TRUE, 'test' => TRUE]], $this->send(['test' => TRUE] + $this->payload()));
 
     $this->container->get('state')->delete('birchseek.secret');

@@ -3,6 +3,14 @@
 	<changelog>
 		<element>birchseek</element>
 		<type>plugin</type>
+		<version>1.0.1</version>
+		<fix>
+			<item>The title showed two times, because the text of an article starts with it.</item>
+		</fix>
+	</changelog>
+	<changelog>
+		<element>birchseek</element>
+		<type>plugin</type>
 		<version>1.0.0</version>
 		<addition>
 			<item>First version.</item>

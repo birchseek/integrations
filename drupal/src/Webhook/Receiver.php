@@ -20,7 +20,7 @@ use Psr\Log\LoggerInterface;
  */
 final class Receiver {
 
-  private const NAME = 'drupal/1.0.0';
+  private const NAME = 'drupal/1.0.1';
 
   /**
    * How long one delivery can hold the lock.

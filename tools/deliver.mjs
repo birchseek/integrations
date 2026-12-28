@@ -59,25 +59,32 @@ const article = () => {
 };
 const ping = { event: "ping", message: "BirchSeek connector test — respond with any 2xx status." };
 
+const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" };
 const text = (html) =>
   html
     .replace(/<[^>]*>/g, "")
+    .replace(/&(?:(amp|lt|gt|quot|apos)|#(\d{1,6}));/g, (_, name, code) => ENTITIES[name] ?? String.fromCodePoint(code))
     .replace(/\s+/g, " ")
     .trim();
 
 /** Rule 12: the page of the entry shows the title as an h1 one time only. */
-async function checkHeading(title, { status, url } = {}, check) {
+async function checkHeading(title, answer, check) {
+  const { status, url } = answer ?? {};
   const name = "the page has the title as an h1 one time";
   const skip = (why) => console.log(`skip ${name}: ${why}`);
   if (status !== "published") return skip("the entry is a draft. Publish at once to run this check");
   if (!url) return skip("the answer has no url");
+  // A receiver gives an https address, also on a local test site that has only http.
+  const address = new URL(url);
+  const endpoint = new URL(args.url);
+  if (address.hostname === endpoint.hostname) [address.protocol, address.host] = [endpoint.protocol, endpoint.host];
   let page;
   try {
-    page = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+    page = await fetch(address, { signal: AbortSignal.timeout(30_000) });
   } catch (error) {
-    return skip(`${url} does not answer (${error.cause?.code ?? error.message})`);
+    return skip(`${address} does not answer (${error.cause?.code ?? error.message})`);
   }
-  if (!page.ok) return skip(`${url} answers ${page.status}`);
+  if (!page.ok) return skip(`${address} answers ${page.status}`);
   const headings = [...(await page.text()).matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map((match) => text(match[1]));
   check(name, headings.filter((heading) => heading === title).length === 1, headings);
 }

@@ -9,7 +9,7 @@
   </PropertyGroup>
   <PropertyGroup>
     <PackageId>BirchSeek.Umbraco</PackageId>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Title>BirchSeek</Title>
     <Description>Receives articles from BirchSeek and saves them as Umbraco documents, with images, tags, SEO fields and structured data. Article delivery needs a paid BirchSeek plan.</Description>
     <Authors>BirchSeek</Authors>

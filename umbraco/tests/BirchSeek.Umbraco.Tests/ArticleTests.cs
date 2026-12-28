@@ -44,6 +44,28 @@ public class ArticleTests
     [InlineData("""{"id":"0197f9c8-1a2b-7d4e-8f3c-5b6a7c8d9e0f","title":"T","slug":"t","html":[],"markdown":"m"}""")]
     public void Refuses_a_bad_article(string article) => Assert.Throws<InvalidPayloadException>(() => Read(article));
 
+    [Theory]
+    [InlineData("Tom & Jerry's", "<h1>tom &amp; Jerry's</h1><p>x</p>", "<p>x</p>")]
+    [InlineData("Title", "<h1>Other</h1><p>x</p>", "<h1>Other</h1><p>x</p>")]
+    [InlineData("Title", "<p>x</p><h1>Title</h1>", "<p>x</p><h1>Title</h1>")]
+    public void Takes_out_an_opening_h1_that_repeats_the_title(string title, string html, string expected) =>
+        Assert.Equal(expected, OpeningHeading.RemoveFromHtml(html, title));
+
+    [Theory]
+    [InlineData("Learn C#", "# learn C# ##\n\nx", "x")]
+    [InlineData("Use <b> & co", "# Use &lt;b> & co\n\nx", "x")]
+    [InlineData("Title", "# Other\n\nx", "# Other\n\nx")]
+    [InlineData("Title", "## Title\n\nx", "## Title\n\nx")]
+    public void Takes_out_an_opening_Markdown_h1_that_repeats_the_title(string title, string markdown, string expected) =>
+        Assert.Equal(expected, OpeningHeading.RemoveFromMarkdown(markdown, title));
+
+    [Fact]
+    public void The_text_of_an_article_has_no_opening_title()
+    {
+        var article = Read($$"""{"id":"{{Id}}","title":"T","slug":"t","html":"<h1>T</h1>\n<p>x</p>","markdown":"# T\n\nx"}""");
+        Assert.Equal(("<p>x</p>", "x"), (article.Html, article.Markdown));
+    }
+
     private static Article Read(string article)
     {
         using var payload = JsonDocument.Parse($$"""{"article":{{article}}}""");

@@ -9,6 +9,7 @@
 use BirchSeek\Ai_Crawlers;
 use BirchSeek\Article_Meta;
 use BirchSeek\Llms_Txt;
+use BirchSeek\Opening_Heading;
 use BirchSeek\Root_Files;
 
 $is = static function ( $expected, $actual, string $name ): void {
@@ -29,6 +30,11 @@ $is( '{"a":"\u003C/script\u003E"}', Article_Meta::sanitize_schema( '{"a":"</scri
 foreach ( array( '', 'null', '"text"', '12', '{', array( 'a' ) ) as $bad ) {
 	$is( '', Article_Meta::sanitize_schema( $bad ), 'not structured data' );
 }
+
+// The opening h1.
+$is( '<p>x</p>', Opening_Heading::remove( "<h1>Tom &amp; jerry's</h1>\n<p>x</p>", 'Tom &amp; Jerry\'s' ), 'the title goes' );
+$is( '<h1>Other</h1><p>x</p>', Opening_Heading::remove( '<h1>Other</h1><p>x</p>', 'Title' ), 'another h1 stays' );
+$is( '<p>x</p><h1>Title</h1>', Opening_Heading::remove( '<p>x</p><h1>Title</h1>', 'Title' ), 'a later h1 stays' );
 
 // AI crawlers.
 $is( array( 'GPTBot', 'CCBot' ), Ai_Crawlers::sanitize( array( 'CCBot', 'GPTBot', "Evil\nAllow: /", 'GPTBot' ) ), 'known crawlers only' );
