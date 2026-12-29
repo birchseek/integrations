@@ -31,45 +31,21 @@ export function checkPost(post: Post, options: PostOptions): Problem[] {
   const { folder } = post;
   const exists = folder === null ? undefined : (href: string) => fileExists(folder, href);
   const findings = check(document, { ...options.check, exists });
-  return [...findings, ...checkImages(document, post, options, exists)].map((finding) => ({
+  return [...findings, ...checkAltTexts(document, post, options)].map((finding) => ({
     ...finding,
     fix: fixFor(finding, document, post),
   }));
 }
 
-/**
- * Two things that `check` leaves out: `![](a.png)`, which it reads as a decorative image, and an
- * image file that does not exist.
- */
-function checkImages(
-  { images }: Document,
-  { source }: Post,
-  { check: { rules } }: PostOptions,
-  exists: CheckOptions["exists"],
-): Finding[] {
-  const findings: Finding[] = [];
-  images.forEach(({ src, alt, at }, index) => {
-    const place = { at, target: { kind: "image" as const, index } };
-    const altRule = rules?.["image-alt"] ?? "warning";
-    if (altRule !== "off" && alt === "" && at && source.startsWith("![", at.start)) {
-      findings.push({
-        rule: "image-alt",
-        severity: altRule,
-        message: `The image "${src}" has no alt text.`,
-        ...place,
-      });
-    }
-    const linkRule = rules?.["link-broken"] ?? "error";
-    if (linkRule !== "off" && src && exists?.(src) === false) {
-      findings.push({
-        rule: "link-broken",
-        severity: linkRule,
-        message: `The image file "${src}" does not exist.`,
-        ...place,
-      });
-    }
-  });
-  return findings;
+/** `check` reads `![](a.png)` as a decorative image. In a post, it is an image with no alt text. */
+function checkAltTexts({ images }: Document, { source }: Post, { check: { rules } }: PostOptions): Finding[] {
+  const severity = rules?.["image-alt"] ?? "warning";
+  if (severity === "off") return [];
+  return images.flatMap(({ src, alt, at }, index) =>
+    alt === "" && at && source.startsWith("![", at.start)
+      ? [{ rule: "image-alt", severity, message: `The image "${src}" has no alt text.`, at, target: { kind: "image", index } }]
+      : [],
+  );
 }
 
 function fixFor(finding: Finding, document: Document, post: Post): Fix | undefined {

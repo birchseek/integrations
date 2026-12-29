@@ -11,7 +11,7 @@ Both stores read every field from the package. The page text is `README.md`.
 - Categories: Linters, Other
 - Tags: seo, markdown, mdx, frontmatter, blog, meta description, title tag, broken links, alt text, linter
 - License: MIT
-- Homepage: https://github.com/birchseek/integrations/tree/main/vscode#readme
+- Homepage: https://birchseek.com
 - Support: https://github.com/birchseek/integrations/issues and contact@birchseek.com
 - Icon: `icon.png`, 256 px. Banner colour: #2c6e49
 - Images: `images/screenshot-1-problems.png` is in the README. `images/screenshot-2-quick-fix.png` is a second one for other listings.
