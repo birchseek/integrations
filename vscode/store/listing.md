@@ -24,7 +24,8 @@ Both stores read every field from the package. The page text is `README.md`.
 3. Wait for the verification mail or the "Verified" state in the list.
 4. The check mark for a verified publisher needs a DNS TXT record on birchseek.com, and the Marketplace gives it only to a publisher that had an extension there for six months.
 
-Global access tokens for `vsce publish` stop on 27 January 2027, so upload the file by hand or use federated identity.
+New versions: raise the version in `package.json` and push. `.github/workflows/publish-vscode.yml` publishes it
+with trusted publishing (policy "SEO Check" of the publisher `birchseek`), so there is no token.
 
 ## Open VSX
 
