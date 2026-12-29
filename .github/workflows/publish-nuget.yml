@@ -1,0 +1,39 @@
+# Publishes the Umbraco package when its version is not on NuGet yet: raise the version (see "Development"
+# in umbraco/README.md) and push. NuGet trusts this workflow file (trusted publishing), so there is no
+# key to renew. When the file gets another name, change the policy on nuget.org too.
+name: Publish the Umbraco package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["umbraco/src/**/*.csproj", ".github/workflows/publish-nuget.yml"]
+
+concurrency: publish-nuget
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: umbraco
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            10.0.x
+            11.0.x
+      - run: dotnet run --project tests/BirchSeek.Umbraco.Tests -f net10.0
+      - run: dotnet pack src/BirchSeek.Umbraco -c Release
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: BirchSeek
+      - run: dotnet nuget push "dist/*.nupkg" --api-key "$NUGET_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
+        env:
+          NUGET_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
