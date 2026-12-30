@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/sanity-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks the SEO of a document next to its form in Sanity Studio, and receives articles from BirchSeek as drafts.",
   "keywords": [
     "sanity",
