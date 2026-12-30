@@ -1,0 +1,57 @@
+{
+  "name": "datocms-plugin-seo-check",
+  "version": "0.1.0",
+  "description": "Lists what to fix for SEO in the record you edit: titles and descriptions that Google cuts, headings, alt texts and figures with no source link.",
+  "keywords": [
+    "datocms",
+    "datocms-plugin",
+    "seo",
+    "content",
+    "meta-title",
+    "meta-description",
+    "alt-text",
+    "structured-text"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/datocms#readme",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "datocms"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "datoCmsPlugin": {
+    "title": "SEO Check",
+    "entryPoint": "dist/index.html",
+    "coverImage": "docs/cover.png",
+    "previewImage": "docs/preview.png",
+    "permissions": []
+  },
+  "scripts": {
+    "build": "vite build && node ../tools/licenses.mjs @birchseek/checks datocms-plugin-sdk react react-dom > dist/licenses.txt",
+    "prepack": "npm run build",
+    "test": "tsc -p . && node --test test/*.test.ts ../shared/report.test.ts"
+  },
+  "devDependencies": {
+    "@birchseek/checks": "^0.1.6",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "datocms-plugin-sdk": "^3.1.0",
+    "datocms-react-ui": "^3.4.0",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
+    "typescript": "^5.9.0",
+    "vite": "^7.3.1"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
