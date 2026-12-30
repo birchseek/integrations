@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { birchseek } from "@birchseek/payload-plugin";
+import { postgresAdapter } from "@payloadcms/db-postgres";
 import { sqliteAdapter } from "@payloadcms/db-sqlite";
 import { BlocksFeature, EXPERIMENTAL_TableFeature, lexicalEditor } from "@payloadcms/richtext-lexical";
 import { buildConfig } from "payload";
@@ -16,7 +17,10 @@ export default buildConfig({
   secret: "a-secret-of-the-test-app",
   admin: { user: "users", importMap: { baseDir: folder }, autoLogin: { email: "admin@example.com", password: "northfield-desk" } },
   telemetry: false,
-  db: sqliteAdapter({ client: { url: `file:${path.resolve(folder, `../${process.env.CASE}.db`)}` }, push: true }),
+  // Each case has its own database.
+  db: process.env.POSTGRES
+    ? postgresAdapter({ pool: { connectionString: `${process.env.POSTGRES}/${process.env.CASE}` }, push: true })
+    : sqliteAdapter({ client: { url: `file:${path.resolve(folder, `../${process.env.CASE}.db`)}` }, push: true }),
   sharp,
   localization: plain ? false : { locales: ["en", "de"], defaultLocale: "en" },
   collections: [

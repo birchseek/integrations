@@ -23,4 +23,4 @@ https://payloadcms.com/docs/plugins/build-your-own. The community directories re
 
 `npm test` runs the unit tests. `test/run.sh` runs the plugin in a real Payload three times (drafts,
 publishing at once, and a collection without drafts), sends the delivery suite, reads the entries and
-checks the edit view in a browser.
+checks the edit view in a browser. With `POSTGRES` it uses Postgres in place of SQLite.

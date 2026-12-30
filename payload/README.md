@@ -35,7 +35,7 @@ export default buildConfig({
 Then run `npx payload generate:importmap`. The plugin adds one hidden text field, `birchseekId`, to the
 collection. With a SQL database, make a migration for it: `npx payload migrate:create`.
 
-Works with Payload 3.62 and newer.
+Works with Payload 3.62 and newer. Tested on Postgres and SQLite.
 
 ## Fields
 

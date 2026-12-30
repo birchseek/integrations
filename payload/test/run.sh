@@ -2,6 +2,8 @@
 # Runs the plugin in one version of Payload on Linux: drafts, publishing at once, and a collection
 # without drafts, at the same time. The folder has the packages of that version in `node_modules`.
 # PLUGIN is the file that `npm pack` made. BROWSER is the path of a Chromium.
+# The database is SQLite. With POSTGRES (postgres://user:password@host:port) it is Postgres, and that
+# server has the empty databases drafts, publish and plain.
 # Usage: PLUGIN=... BROWSER=... run.sh FOLDER PORT [SCREENSHOT_FOLDER]
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
@@ -21,7 +23,7 @@ wait
 pids=
 trap 'kill $pids 2>/dev/null || true' EXIT
 serve() {
-  CASE=$1 PUBLISH=$2 SITE="http://127.0.0.1:$3" NODE_ENV=production node node_modules/next/dist/bin/next start -p "$3" >"$1.log" 2>&1 &
+  CASE=$1 PUBLISH=$2 SITE="http://127.0.0.1:$3" NODE_ENV=production node node_modules/next/dist/bin/next start -H 127.0.0.1 -p "$3" >"$1.log" 2>&1 &
   pids="$pids $!"
 }
 serve drafts 0 "$port"
