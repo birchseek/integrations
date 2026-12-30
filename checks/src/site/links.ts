@@ -11,9 +11,8 @@ export async function linkResolver(
   answers: (path: string) => boolean = () => false,
 ): Promise<LinkResolver> {
   const root = base.replace(/\/$/, "");
-  const redirects = await hostRedirects(folder);
-  const answered = (path: string) =>
-    answers(path) || redirects.some((pattern) => pattern.test(path));
+  const redirected = redirects(await redirectsFile(folder));
+  const answered = (path: string) => answers(path) || redirected(path);
 
   return (href, page) => {
     let path: string;
@@ -41,19 +40,26 @@ export async function linkResolver(
 
 const isFile = (path: string) => existsSync(path) && statSync(path).isFile();
 
-/** The rules of a `_redirects` file, which Netlify and Cloudflare read. */
-async function hostRedirects(folder: string): Promise<RegExp[]> {
+/** The paths in a `_redirects` file, which Netlify and Cloudflare read. */
+async function redirectsFile(folder: string): Promise<string[]> {
   const text = await readFile(join(folder, "_redirects"), "utf8").catch(() => "");
-  return text
-    .split("\n")
-    .map((line) => line.trim().split(/\s+/)[0]!)
-    .filter((from) => from.startsWith("/") && from !== "/*")
-    .map((from) => {
-      const pattern = from
+  return text.split("\n").map((line) => line.trim().split(/\s+/)[0]!);
+}
+
+/**
+ * Tells if a redirect answers a path. `from` has the paths of the redirects as Netlify writes them:
+ * `/old/:id` or `/docs/*`. A rule for each path of the site counts for none.
+ */
+export function redirects(from: readonly string[]): (path: string) => boolean {
+  const patterns = from
+    .filter((path) => path.startsWith("/") && path !== "/*")
+    .map((path) => {
+      const pattern = path
         .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
         .replace(/\/\*$/, "(?:/.*)?")
         .replace(/\*/g, ".*")
         .replace(/\/:\w+/g, "/[^/]+");
       return new RegExp(`^${pattern}$`);
     });
+  return (path) => patterns.some((pattern) => pattern.test(path));
 }

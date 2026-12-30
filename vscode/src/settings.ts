@@ -1,6 +1,5 @@
+import type { PostOptions } from "@birchseek/checks/post";
 import * as vscode from "vscode";
-
-import type { PostOptions } from "./check-post.ts";
 
 export const SECTION = "birchseekSeo";
 

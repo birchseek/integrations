@@ -1,8 +1,8 @@
 import { dirname } from "node:path";
 import type { Severity } from "@birchseek/checks";
+import { checkPost, type Fix, type Problem } from "@birchseek/checks/post";
 import * as vscode from "vscode";
 
-import { checkPost, type Fix, type Problem } from "./check-post.ts";
 import { postOptions } from "./settings.ts";
 
 const RULES = "https://github.com/birchseek/integrations/tree/main/vscode#rules";

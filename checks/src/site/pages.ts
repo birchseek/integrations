@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 
 import { parseHtml } from "../html.ts";
@@ -14,10 +14,37 @@ export interface Page {
 const REDIRECT = /<meta\s[^>]*http-equiv=["']?refresh/i;
 const NOINDEX = /<meta\s(?=[^>]*name=["']?(?:robots|googlebot)\b)[^>]*content=["'][^"']*\b(?:noindex|none)\b/i;
 
+/** A file with none of these is no page, for example the file that proves who owns a site. */
+const PAGE = /<(?:!doctype\s+html|html|head|title|meta|body)\b/i;
+
 /** Pages that a host shows in place of a missing one. */
 const FALLBACK = /^\/(?:200|404|500)(?:\.html|\/)?$/;
 
-/** Reads the HTML of each built page. Redirects and paths with no HTML file are left out. */
+/**
+ * The path of each HTML file in a folder: `/about/` for `about/index.html`, and `/about.html` for
+ * `about.html`. With `cleanUrls`, the site shows `about.html` as `/about`.
+ */
+export async function findPages(folder: string, { cleanUrls = false } = {}): Promise<string[]> {
+  const paths: string[] = [];
+  const read = async (path: string): Promise<void> => {
+    const entries = await readdir(join(folder, path), { withFileTypes: true });
+    const folders = entries.filter(
+      (entry) => entry.isDirectory() && !entry.name.startsWith(".") && entry.name !== "node_modules",
+    );
+    for (const { name } of entries.filter((entry) => entry.isFile() && entry.name.endsWith(".html"))) {
+      if (name === "index.html") paths.push(path);
+      else paths.push(path + (cleanUrls ? name.slice(0, -".html".length) : name));
+    }
+    await Promise.all(folders.map(({ name }) => read(`${path}${name}/`)));
+  };
+  await read("/");
+  return paths.sort();
+}
+
+/**
+ * Reads the HTML of each built page. Redirects, HTML files that are no pages and paths with no HTML
+ * file are left out.
+ */
 export async function readPages(folder: string, paths: string[]): Promise<Page[]> {
   const pages: Page[] = [];
   const queue = paths.values();
@@ -28,7 +55,7 @@ export async function readPages(folder: string, paths: string[]): Promise<Page[]
           ? [join(folder, path)]
           : [join(folder, path, "index.html"), join(folder, `${path.replace(/\/$/, "")}.html`)],
       );
-      if (html === null || REDIRECT.test(html.slice(0, 2000))) continue;
+      if (html === null || !PAGE.test(html) || REDIRECT.test(html.slice(0, 2000))) continue;
       const hidden = NOINDEX.test(html) || FALLBACK.test(path);
       pages.push({ path, document: parseHtml(html), hidden });
     }

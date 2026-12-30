@@ -10,7 +10,8 @@
     "noEmit": true,
     "paths": {
       "@birchseek/checks": ["../checks/src/index.ts"],
-      "@birchseek/checks/markdown": ["../checks/src/markdown.ts"]
+      "@birchseek/checks/markdown": ["../checks/src/markdown.ts"],
+      "@birchseek/checks/post": ["../checks/src/post/index.ts"]
     }
   },
   "include": ["src", "test/unit"]

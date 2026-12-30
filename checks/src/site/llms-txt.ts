@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-import { matches } from "./glob.ts";
+import { matches } from "../glob.ts";
 import type { Site } from "./index.ts";
 import type { Page } from "./pages.ts";
 
