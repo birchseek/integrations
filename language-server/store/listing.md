@@ -41,4 +41,5 @@ bin:
 
 - `npm test -w language-server` talks to the server as an editor does.
 - `sh language-server/test/neovim/run.sh VERSION` runs the configuration of `README.md` in Neovim on
-  Linux.
+  Linux (0.11.0 and 0.13.0 pass).
+- Helix 25.07.1 was tested by hand with the configuration of `README.md`.

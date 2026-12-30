@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/vite-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks the SEO of each prerendered page after vite build and writes llms.txt, for VitePress, SvelteKit and other static sites.",
   "keywords": [
     "vite-plugin",

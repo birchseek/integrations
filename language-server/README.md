@@ -12,6 +12,10 @@ npm install --global @birchseek/language-server
 
 An editor starts it with `birchseek-language-server --stdio`.
 
+## Zed
+
+The [Zed extension](https://github.com/birchseek/zed-seo-check) installs and starts the server.
+
 ## Neovim
 
 Neovim 0.11 or later, in `init.lua`:
@@ -71,7 +75,7 @@ other Markdown file.
 | `h1-multiple` | error | more than one main heading. Quick fix: make it an h2 |
 | `heading-empty` | warning | a heading with no text. Quick fix: remove it |
 | `heading-order` | warning | a level that is left out. Quick fix: use the next level |
-| `image-alt` | warning, or error for an HTML tag with no `alt` | an image with no alt text. Write `<img alt="">` for decoration |
+| `image-alt` | error | an image with no alt text. Write `<img alt="">` for decoration |
 | `link-broken` | error | a relative link or image to a file that does not exist, or a `#heading` that is not in the post. Quick fix: the one file or heading that differs only in letter case or in `.md` and `.mdx` |
 | `figure-source` | warning | a sentence with a figure, in a paragraph with no link to another site and no footnote |
 

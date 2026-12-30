@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/language-server",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Language server that checks Markdown and MDX posts for SEO problems while you write, with quick fixes, in Zed, Neovim, Helix and other editors.",
   "keywords": [
     "language-server",

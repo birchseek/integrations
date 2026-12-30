@@ -1,7 +1,7 @@
 {
   "name": "@birchseek/netlify-plugin-seo-check",
-  "version": "0.1.0",
-  "description": "Netlify build plugin that checks the SEO of each page after the build and shows what to fix in the deploy summary.",
+  "version": "0.1.1",
+  "description": "Netlify build plugin that checks the SEO of each page after the build and prints what to fix in the deploy log.",
   "keywords": [
     "netlify",
     "netlify-plugin",

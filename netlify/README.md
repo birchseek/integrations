@@ -1,8 +1,8 @@
 # @birchseek/netlify-plugin-seo-check
 
 A [Netlify](https://www.netlify.com) build plugin that checks the SEO of each page in the publish
-folder after the build. The deploy summary shows what to fix. It works with each tool that writes
-HTML files, needs no account and sends nothing anywhere.
+folder after the build, and prints what to fix in the deploy log. It works with each tool that writes
+HTML files, needs no BirchSeek account and sends nothing to BirchSeek.
 
 ```sh
 npm install --save-dev @birchseek/netlify-plugin-seo-check
@@ -14,7 +14,12 @@ npm install --save-dev @birchseek/netlify-plugin-seo-check
   package = "@birchseek/netlify-plugin-seo-check"
 ```
 
+`netlify build` runs it on your computer.
+
 ## Checks
+
+The deploy log has the report. The deploy summary of the classic Netlify interface has it too. The new
+interface shows no summary.
 
 ```text
 Checked 4 pages: 3 errors, 2 warnings, 0 notices.
