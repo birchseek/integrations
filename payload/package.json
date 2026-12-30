@@ -1,0 +1,73 @@
+{
+  "name": "@birchseek/payload-plugin",
+  "version": "0.1.0",
+  "description": "Checks the SEO of an entry while you write it in Payload, and receives articles from BirchSeek as drafts.",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "payload-cms",
+    "payload-plugin",
+    "seo",
+    "content",
+    "lexical",
+    "webhook",
+    "birchseek"
+  ],
+  "homepage": "https://github.com/birchseek/integrations/tree/main/payload#readme",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "payload"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "default": "./dist/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepack": "npm run build",
+    "test": "tsc -p . && node --test test/*.test.ts ../shared/*.test.ts"
+  },
+  "dependencies": {
+    "@birchseek/checks": "^0.1.6",
+    "@birchseek/receiver": "^0.1.2",
+    "htmlparser2": "^12.0.0"
+  },
+  "peerDependencies": {
+    "@payloadcms/ui": "^3.62.0",
+    "payload": "^3.62.0",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@payloadcms/ui": "^3.97.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "domhandler": "^6.0.1",
+    "payload": "^3.97.0",
+    "react": "^19.2.9",
+    "react-dom": "^19.2.9",
+    "tsdown": "^0.23.13",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
