@@ -1,0 +1,52 @@
+{
+  "name": "@birchseek/language-server",
+  "version": "0.1.0",
+  "description": "Language server that checks Markdown and MDX posts for SEO problems while you write, with quick fixes, in Zed, Neovim, Helix and other editors.",
+  "keywords": [
+    "language-server",
+    "lsp",
+    "seo",
+    "markdown",
+    "mdx",
+    "neovim",
+    "zed",
+    "helix",
+    "linter",
+    "meta-description",
+    "broken-links",
+    "alt-text"
+  ],
+  "homepage": "https://birchseek.com",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "language-server"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "bin": {
+    "birchseek-language-server": "dist/main.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit && node --test --test-timeout=30000 test/*.test.ts",
+    "test:neovim": "sh test/neovim/run.sh"
+  },
+  "dependencies": {
+    "@birchseek/checks": "^0.1.7",
+    "vscode-languageserver": "^11.0.2",
+    "vscode-languageserver-textdocument": "^1.0.16"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

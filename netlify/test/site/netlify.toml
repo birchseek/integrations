@@ -1,0 +1,14 @@
+[build]
+  command = "rm -rf dist && cp -r pages dist"
+  publish = "dist"
+
+[[redirects]]
+  from = "/old/*"
+  to = "/blog/first/"
+
+[[plugins]]
+  package = "@birchseek/netlify-plugin-seo-check"
+
+  [plugins.inputs]
+    articles = ["/blog/*"]
+    llmsTxt = true

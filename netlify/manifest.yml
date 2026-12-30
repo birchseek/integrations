@@ -1,0 +1,20 @@
+name: "@birchseek/netlify-plugin-seo-check"
+inputs:
+  - name: failOn
+    description: "`error`, `warning` or `notice` fails the build at that severity. Without it, a finding never fails the build."
+  - name: rules
+    description: "A severity for a rule, or `off`: `description-short = \"off\"`."
+    default: {}
+  - name: exclude
+    description: "Pages to leave out, as paths: `[\"/tags/**\"]`."
+    default: []
+  - name: articles
+    description: "The pages where each figure needs a source: `[\"/blog/*\"]`. The default is each page that says it is an article."
+  - name: ignoreLinks
+    description: "Internal links that are correct although the publish folder has no page for them."
+    default: []
+  - name: site
+    description: "The address of the site. The default is the main address of the project on Netlify."
+  - name: llmsTxt
+    description: "`true` writes llms.txt, a list of the pages for language models, when the site has none."
+    default: false
