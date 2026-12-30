@@ -1,7 +1,7 @@
-import { check, type CheckOptions, type Document, type Finding, type Span } from "@birchseek/checks";
-import { parseMarkdown, type MarkdownOptions } from "@birchseek/checks/markdown";
-
-import { closestFile, fileExists } from "./links.ts";
+import { check, type CheckOptions, type Finding } from "../check.ts";
+import type { Document, Span } from "../document.ts";
+import { parseMarkdown, type MarkdownOptions } from "../markdown.ts";
+import { closestFile, fileExists } from "./files.ts";
 
 export interface Post {
   source: string;

@@ -1,5 +1,5 @@
 import { check, RULES, type Finding, type RuleId, type Severity } from "../check.ts";
-import { matches } from "./glob.ts";
+import { matches } from "../glob.ts";
 import type { Site } from "./index.ts";
 
 export interface CheckSiteOptions {
@@ -28,24 +28,46 @@ const ORDER: Severity[] = ["error", "warning", "notice"];
 const SHARED = 3;
 const PATHS_SHOWN = 3;
 
+export interface SiteReport {
+  /** `Checked 4 pages: 3 errors, 2 warnings, 0 notices.` */
+  summary: string;
+  /** What to fix on each page, a finding on each line. Empty when there is nothing to fix. */
+  details: string;
+  /** Why the build fails, when `failOn` says so. */
+  failure?: string;
+}
+
 /** Checks each page of a site and logs what to fix. Throws when `failOn` says so. */
 export function checkSite(
   site: Pick<Site, "pages" | "url" | "exists">,
   options: CheckSiteOptions,
   log: (text: string) => void,
 ): void {
+  const { summary, details, failure } = reportSite(site, options);
+  log(details ? `${summary}\n${details}\n` : summary);
+  if (failure) throw new Error(failure);
+}
+
+/** Checks each page of a site. Throws when an option has a wrong word. */
+export function reportSite(
+  site: Pick<Site, "pages" | "url" | "exists">,
+  options: CheckSiteOptions,
+): SiteReport {
   validate(options);
   const results = checkPages(site, options);
-  if (results.length === 0) return log("There are no pages to check.");
+  if (results.length === 0) return { summary: "There are no pages to check.", details: "" };
+  const checked = `Checked ${plural(results.length, "page")}`;
   const { lines, counts } = summarize(results);
-  const total = ORDER.map((severity) => plural(counts[severity], severity)).join(", ");
-  if (lines.length === 0) log(`Checked ${plural(results.length, "page")}. Nothing to fix.`);
-  else log(`Checked ${plural(results.length, "page")}: ${total}.\n${lines.join("\n")}\n`);
+  if (lines.length === 0) return { summary: `${checked}. Nothing to fix.`, details: "" };
 
+  const total = ORDER.map((severity) => plural(counts[severity], severity)).join(", ");
   const { failOn } = options;
-  if (failOn && ORDER.slice(0, ORDER.indexOf(failOn) + 1).some((severity) => counts[severity])) {
-    throw new Error(`The SEO checks found ${total}. \`failOn\` is "${failOn}".`);
-  }
+  const fails = failOn && ORDER.slice(0, ORDER.indexOf(failOn) + 1).some((severity) => counts[severity]);
+  return {
+    summary: `${checked}: ${total}.`,
+    details: lines.join("\n"),
+    failure: fails ? `The SEO checks found ${total}. \`failOn\` is "${failOn}".` : undefined,
+  };
 }
 
 /** Most configuration files are JavaScript, and a wrong word there would turn a check off. */

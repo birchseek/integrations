@@ -1,14 +1,14 @@
 import assert from "node:assert/strict";
 import { mkdtemp, mkdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { test } from "node:test";
 
 import { parseHtml } from "../src/html.ts";
-import { matches } from "../src/site/glob.ts";
+import { matches } from "../src/glob.ts";
 import { linkResolver } from "../src/site/links.ts";
 import { renderLlmsTxt } from "../src/site/llms-txt.ts";
-import { readPages } from "../src/site/pages.ts";
+import { findPages, readPages } from "../src/site/pages.ts";
 import { checkPages, checkSite } from "../src/site/report.ts";
 
 const page = (path: string, html = "", hidden = false) => ({ path, hidden, document: parseHtml(html) });
@@ -22,6 +22,9 @@ test("globs", () => {
   assert.equal(matches("/a.b", ["/a?b"]), false);
   assert.equal(matches("/en/blog/x", ["/**/blog/*"]), true);
   assert.equal(matches("/a", undefined), false);
+  assert.equal(matches("/myblog/x", ["/**/blog/*"]), false);
+  assert.equal(matches("/en/news/x.md", ["/**/{blog,news}/*.{md,mdx}"]), true);
+  assert.equal(matches("/en/new/x.md", ["/**/{blog,news}/*.{md,mdx}"]), false);
 });
 
 test("links", async (t) => {
@@ -54,15 +57,27 @@ test("redirects and hidden pages", async (t) => {
     writeFile(join(folder, "index.html"), "<title>Home</title>"),
     writeFile(join(folder, "r.html"), '<meta http-equiv="refresh" content="0;url=/">'),
     writeFile(join(folder, "n.html"), '<meta content="noindex, follow" name="robots">'),
-    writeFile(join(folder, "404.html"), ""),
+    writeFile(join(folder, "404.html"), "<title>Not found</title>"),
+    writeFile(join(folder, "google1.html"), "google-site-verification: google1.html"),
   ]);
-  const pages = await readPages(folder, ["/", "/r/", "/n/", "/404/", "/gone/", "/index.html"]);
+  const pages = await readPages(folder, ["/", "/r/", "/n/", "/404/", "/gone/", "/google1.html", "/index.html"]);
   assert.deepEqual(pages.map(({ path, hidden }) => [path, hidden]), [
     ["/", false],
     ["/404/", true],
     ["/index.html", false],
     ["/n/", true],
   ]);
+});
+
+test("pages of a folder", async (t) => {
+  const folder = await mkdtemp(join(tmpdir(), "find-"));
+  t.after(() => rm(folder, { recursive: true }));
+  for (const file of ["index.html", "a.html", "b/index.html", "b/c.html", "d.txt", "node_modules/e.html", ".git/f.html"]) {
+    await mkdir(dirname(join(folder, file)), { recursive: true });
+    await writeFile(join(folder, file), "");
+  }
+  assert.deepEqual(await findPages(folder), ["/", "/a.html", "/b/", "/b/c.html"]);
+  assert.deepEqual(await findPages(folder, { cleanUrls: true }), ["/", "/a", "/b/", "/b/c"]);
 });
 
 test("figures count on articles only", () => {

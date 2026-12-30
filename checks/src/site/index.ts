@@ -1,9 +1,11 @@
 import { linkResolver, type LinkResolver } from "./links.ts";
 import { readPages, type Page } from "./pages.ts";
 
-export { matches } from "./glob.ts";
+export { matches } from "../glob.ts";
 export { writeLlmsTxt, type LlmsTxtOptions } from "./llms-txt.ts";
-export { checkSite, type CheckSiteOptions } from "./report.ts";
+export { redirects } from "./links.ts";
+export { findPages } from "./pages.ts";
+export { checkSite, reportSite, type CheckSiteOptions, type SiteReport } from "./report.ts";
 
 /** Where a site generator put a site. */
 export interface Build {

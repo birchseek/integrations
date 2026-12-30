@@ -67,6 +67,22 @@ the index of the part of the document).
 `findKeyword(document, "standing desk", "standing-desk-guide")` tells if the title, the description, the
 address, the first paragraph and a heading have the keyword.
 
+## A post in an editor
+
+`@birchseek/checks/post` checks a Markdown or MDX file and gives a fix where only one is possible. It
+needs Node, because it looks for the files that the post links to.
+
+```js
+import { checkPost, isPost } from "@birchseek/checks/post";
+
+for (const { message, at, fix } of checkPost({ source, mdx: false, folder: "content/blog" }, { read: {}, check: {} })) {
+  console.log(message, fix?.title); // fix.text replaces the text at fix.at
+}
+```
+
+`isPost(path)` tells if a file is in a folder named `content`, `blog`, `posts`, `_posts`, `_drafts`,
+`articles` or `news`. `include` and `exclude` take other globs.
+
 ## A built site
 
 `@birchseek/checks/site` checks the HTML that a site generator wrote. It needs Node.
@@ -79,7 +95,8 @@ await writeLlmsTxt(site, {}, console.log);
 checkSite(site, { failOn: "error" }, console.log);
 ```
 
-`checkSite` prints what to fix on each page and also finds internal links with no target. `rules` is as
+`checkSite` prints what to fix on each page and also finds internal links with no target. `reportSite`
+returns the same report as text. `findPages("dist")` gives the path of each HTML file. `rules` is as
 above. `exclude`, `articles` and `ignoreLinks` are lists of paths such as `/tags/**`. `figure-source`
 runs only on pages in `articles`, or by default on pages that say they are an article.
 

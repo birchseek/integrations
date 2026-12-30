@@ -1,13 +1,12 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, test } from "node:test";
-import { RULES } from "@birchseek/checks";
-import { DESCRIPTION_FIELDS, TITLE_FIELDS } from "@birchseek/checks/markdown";
 
-import { checkPost, type PostOptions, type Problem } from "../../src/check-post.ts";
-import { closestFile, fileExists } from "../../src/links.ts";
+import { checkPost, type PostOptions, type Problem } from "../src/post/check-post.ts";
+import { closestFile, fileExists } from "../src/post/files.ts";
+import { isPost } from "../src/post/posts.ts";
 
 const folder = mkdtempSync(join(tmpdir(), "posts-"));
 for (const file of ["other.mdx", "Photo One.png", "two.md", "two.mdx"]) writeFileSync(join(folder, file), "");
@@ -76,9 +75,13 @@ test("MDX", () => {
   assert.deepEqual(run('import A from "./a.png";\n\n<Image src={A} alt="A desk" />\n\n{/* 40% of all of them */}\n', {}, true), []);
 });
 
-test("the settings name the rules and fields of the checks", () => {
-  const { properties } = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).contributes.configuration;
-  assert.deepEqual(Object.keys(properties["birchseekSeo.rules"].properties), Object.keys(RULES));
-  assert.deepEqual(properties["birchseekSeo.titleFields"].default, TITLE_FIELDS);
-  assert.deepEqual(properties["birchseekSeo.descriptionFields"].default, DESCRIPTION_FIELDS);
+test("which files are posts", () => {
+  for (const path of ["/home/a/content/x.md", "/blog/2025/x.mdx", "C:\\site\\posts\\x.md"]) {
+    assert.equal(isPost(path), true, path);
+  }
+  for (const path of ["/home/a/docs/x.md", "/home/myblog/x.md", "/content/README.md", "/blog/node_modules/a/x.md"]) {
+    assert.equal(isPost(path), false, path);
+  }
+  assert.equal(isPost("/site/docs/x.md", { include: ["**/docs/*.md"] }), true);
+  assert.equal(isPost("/site/content/x.md", { exclude: ["**/content/**"] }), false);
 });
