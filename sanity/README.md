@@ -101,8 +101,8 @@ export const POST = createSanityReceiver({
    secret once. Save it as `BIRCHSEEK_SECRET`.
 3. Click **Send a test** in BirchSeek.
 
-The function takes a web `Request` and returns a `Response`, so it also runs in Hono, SvelteKit, Astro,
-Cloudflare Workers and Deno. For Express, use `toNodeHandler` from `@birchseek/receiver/node`.
+The function takes a web `Request` and returns a `Response`. It uses only web standards and is tested on
+Node and Cloudflare Workers. For Express, use `toNodeHandler` from `@birchseek/receiver/node`.
 
 | Option | |
 | --- | --- |
