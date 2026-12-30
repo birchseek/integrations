@@ -8,7 +8,7 @@ import { buildConfig } from "payload";
 import sharp from "sharp";
 
 const folder = path.dirname(fileURLToPath(import.meta.url));
-const secret = "whsec_payload_test";
+const secret = process.env.BIRCHSEEK_SECRET ?? "whsec_payload_test";
 /** `plain` is a collection without drafts, tables or images, with a Markdown body. */
 const plain = process.env.CASE === "plain";
 

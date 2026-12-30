@@ -1,6 +1,6 @@
 {
   "name": "@birchseek/payload-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Checks the SEO of an entry while you write it in Payload, and receives articles from BirchSeek as drafts.",
   "keywords": [
     "payload",

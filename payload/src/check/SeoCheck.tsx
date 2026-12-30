@@ -4,7 +4,7 @@ import { useDeferredValue, useEffect, useMemo, useState, type CSSProperties } fr
 
 import { reportOn } from "../../../shared/report.ts";
 import type { SeoCheckProps } from "../fields.ts";
-import { toEntry, uploadsIn } from "./entry.ts";
+import { toEntry, uploadsIn, type MediaFile } from "./entry.ts";
 
 const LABELS: Record<Severity, string> = { error: "Error", warning: "Warning", notice: "Notice" };
 const COLORS: Record<Severity, string> = {
@@ -19,11 +19,11 @@ const row: CSSProperties = { display: "flex", justifyContent: "space-between", g
 export function SeoCheck({ paths, altField, titleSuffix, titleIsHeading }: SeoCheckProps) {
   const [current] = useAllFormFields();
   const fields = useDeferredValue(current);
-  const alts = useAltTexts(fields[paths.body]?.value, altField);
+  const files = useFiles(fields[paths.body]?.value, altField);
   const { findings, facts } = useMemo(() => {
-    const entry = toEntry((path) => fields[path]?.value, paths, ({ relationTo, id }) => alts[`${relationTo}/${id}`]);
+    const entry = toEntry((path) => fields[path]?.value, paths, ({ relationTo, id }) => files[`${relationTo}/${id}`]);
     return reportOn(entry, { titleSuffix, titleIsHeading });
-  }, [fields, paths, alts, titleSuffix, titleIsHeading]);
+  }, [fields, paths, files, titleSuffix, titleIsHeading]);
 
   return (
     <section aria-label="SEO check" className="field-type birchseek-check" style={{ display: "grid", gap: "0.75rem" }}>
@@ -53,10 +53,10 @@ export function SeoCheck({ paths, altField, titleSuffix, titleIsHeading }: SeoCh
   );
 }
 
-/** The alt texts are in the upload collection, and the form has only the ids of the files. */
-function useAltTexts(body: unknown, altField: string): Record<string, string | null> {
+/** The names and the alt texts are in the upload collection, and the form has only the ids of the files. */
+function useFiles(body: unknown, altField: string): Record<string, MediaFile> {
   const { config } = useConfig();
-  const [alts, setAlts] = useState<Record<string, string | null>>({});
+  const [files, setFiles] = useState<Record<string, MediaFile>>({});
   const wanted = uploadsIn(body)
     .map(({ relationTo, id }) => `${relationTo}/${id}`)
     .sort()
@@ -69,14 +69,14 @@ function useAltTexts(body: unknown, altField: string): Record<string, string | n
       if (!answer.ok) return [];
       const file = (await answer.json()) as Record<string, unknown>;
       // A collection without the field says nothing about alt texts.
-      return altField in file ? [[key, String(file[altField] ?? "")] as const] : [];
+      return altField in file ? [[key, { name: String(file.filename), alt: String(file[altField] ?? "") }] as const] : [];
     };
     const keys = [...new Set(wanted.split(" "))].filter(Boolean);
     Promise.all(keys.map(load)).then(
-      (found) => setAlts(Object.fromEntries(found.flat())),
+      (found) => setFiles(Object.fromEntries(found.flat())),
       () => undefined,
     );
     return () => abort.abort();
   }, [wanted, api, altField]);
-  return alts;
+  return files;
 }

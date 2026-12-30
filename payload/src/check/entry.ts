@@ -2,11 +2,16 @@ import { emptyBody, readText, type Body, type Entry } from "../../../shared/repo
 import type { LexicalNode, LexicalState } from "../article/lexical.ts";
 import type { FieldPaths } from "../options.ts";
 
-/** `undefined` is an image whose alt text is not known yet. */
-export type AltOf = (upload: { relationTo: string; id: string }) => string | null | undefined;
+export interface MediaFile {
+  name: string;
+  alt: string | null;
+}
+
+/** `undefined` is a file that is not loaded yet. */
+export type FileOf = (upload: { relationTo: string; id: string }) => MediaFile | undefined;
 
 /** Reads the values of the form for the checks. */
-export function toEntry(valueOf: (path: string) => unknown, paths: FieldPaths, altOf: AltOf): Entry {
+export function toEntry(valueOf: (path: string) => unknown, paths: FieldPaths, fileOf: FileOf): Entry {
   // A page without its own meta title shows the title of the entry.
   const first = (...candidates: (string | undefined)[]) => {
     const known = candidates.filter((path) => path !== undefined);
@@ -19,7 +24,7 @@ export function toEntry(valueOf: (path: string) => unknown, paths: FieldPaths, a
     description: first(paths.metaDescription, paths.excerpt),
     slug: first(paths.slug),
     keyword: first(paths.keyword),
-    body: typeof body === "string" ? readText(body) : isState(body) ? readState(body, altOf) : null,
+    body: typeof body === "string" ? readText(body) : isState(body) ? readState(body, fileOf) : null,
   };
 }
 
@@ -43,7 +48,7 @@ const uploadOf = ({ relationTo, value }: LexicalNode) => ({
 
 const CODE = 16;
 
-export function readState({ root }: LexicalState, altOf: AltOf): Body {
+export function readState({ root }: LexicalState, fileOf: FileOf): Body {
   const body = emptyBody();
   const textOf = (node: LexicalNode, withCode: boolean): string => {
     if (node.type === "linebreak") return " ";
@@ -61,10 +66,8 @@ export function readState({ root }: LexicalState, altOf: AltOf): Body {
     if (node.type === "heading") {
       body.headings.push({ level: Number(String(node.tag).slice(1)), text: textOf(node, true) });
     } else if (node.type === "upload") {
-      const upload = uploadOf(node);
-      const alt = altOf(upload);
-      // The editor of an image without a text sees `null`, not a decorative image.
-      if (alt !== undefined) body.images.push({ src: `${upload.relationTo}/${upload.id}`, alt: alt || null });
+      const file = fileOf(uploadOf(node));
+      if (file) body.images.push({ src: file.name, alt: file.alt || null });
     } else if (["paragraph", "quote", "listitem"].includes(node.type) && !children.some(({ type }) => type === "list")) {
       const links = linksIn(node);
       body.links.push(...links);

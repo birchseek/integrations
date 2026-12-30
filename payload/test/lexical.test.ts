@@ -42,9 +42,9 @@ test("puts an inner list in an item of its own", () => {
 test("reads a stored text for the checks", () => {
   const html = '<h1>Desk</h1><p>About 38% of desks go back. <code>99%</code></p><p><a href="https://example.org">12% of rooms</a> are small.</p><p><img src="a"></p>';
   const state = toLexical(html, { features: ALL, uploadOf });
-  const body = readState(state, () => "");
+  const body = readState(state, () => ({ name: "desk.webp", alt: "" }));
   assert.deepEqual(body.headings, [{ level: 1, text: "Desk" }]);
-  assert.deepEqual(body.images, [{ src: "media/7", alt: null }]);
+  assert.deepEqual(body.images, [{ src: "desk.webp", alt: null }]);
   assert.deepEqual(body.blocks.map(({ text, links }) => [text.trim(), links]), [
     ["About 38% of desks go back.", []],
     ["12% of rooms are small.", ["https://example.org"]],
