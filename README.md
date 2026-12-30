@@ -11,6 +11,7 @@ writes SEO articles and checks each claim against its source.
 | `strapi/` | Strapi plugin | MIT |
 | `umbraco/` | Umbraco package | MIT |
 | `payload/` | Payload plugin | MIT |
+| `sanity/` | SEO check in Sanity Studio, and a receiver for articles | MIT |
 | `directus/` | SEO check in the Directus item form | MIT |
 | `checks/` | SEO checks for Markdown, MDX and HTML, used by the packages below | MIT |
 | `astro/` | Astro integration | MIT |
