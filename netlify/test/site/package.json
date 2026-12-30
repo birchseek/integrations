@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "devDependencies": {
+    "@birchseek/netlify-plugin-seo-check": "^0.1.0"
+  }
+}
