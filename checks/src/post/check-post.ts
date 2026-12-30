@@ -30,22 +30,10 @@ export function checkPost(post: Post, options: PostOptions): Problem[] {
   const document = parseMarkdown(post.source, { ...options.read, mdx: post.mdx });
   const { folder } = post;
   const exists = folder === null ? undefined : (href: string) => fileExists(folder, href);
-  const findings = check(document, { ...options.check, exists });
-  return [...findings, ...checkAltTexts(document, post, options)].map((finding) => ({
+  return check(document, { ...options.check, exists }).map((finding) => ({
     ...finding,
     fix: fixFor(finding, document, post),
   }));
-}
-
-/** `check` reads `![](a.png)` as a decorative image. In a post, it is an image with no alt text. */
-function checkAltTexts({ images }: Document, { source }: Post, { check: { rules } }: PostOptions): Finding[] {
-  const severity = rules?.["image-alt"] ?? "warning";
-  if (severity === "off") return [];
-  return images.flatMap(({ src, alt, at }, index) =>
-    alt === "" && at && source.startsWith("![", at.start)
-      ? [{ rule: "image-alt", severity, message: `The image "${src}" has no alt text.`, at, target: { kind: "image", index } }]
-      : [],
-  );
 }
 
 function fixFor(finding: Finding, document: Document, post: Post): Fix | undefined {
