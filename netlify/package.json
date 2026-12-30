@@ -1,0 +1,47 @@
+{
+  "name": "@birchseek/netlify-plugin-seo-check",
+  "version": "0.1.0",
+  "description": "Netlify build plugin that checks the SEO of each page after the build and shows what to fix in the deploy summary.",
+  "keywords": [
+    "netlify",
+    "netlify-plugin",
+    "seo",
+    "llms-txt",
+    "meta-tags",
+    "meta-description",
+    "broken-links",
+    "alt-text"
+  ],
+  "homepage": "https://birchseek.com",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "netlify"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "manifest.yml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit",
+    "test:netlify": "sh test/run.sh"
+  },
+  "dependencies": {
+    "@birchseek/checks": "^0.1.7"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

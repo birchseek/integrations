@@ -17,6 +17,8 @@ writes SEO articles and checks each claim against its source.
 | `docusaurus/` | Docusaurus plugin | MIT |
 | `eleventy/` | Eleventy plugin | MIT |
 | `nuxt/` | Nuxt module | MIT |
+| `vite/` | Vite plugin, also for VitePress and SvelteKit | MIT |
+| `netlify/` | Netlify build plugin | MIT |
 | `receiver/` | JavaScript library that receives BirchSeek webhooks | MIT |
 | `n8n/` | n8n community nodes | MIT |
 | `activepieces/` | Activepieces piece | MIT |
@@ -26,6 +28,7 @@ writes SEO articles and checks each claim against its source.
 | `dify/` | Dify tool plugin | MIT |
 | `browser-extension/` | SEO check for the page you are on | MIT |
 | `vscode/` | SEO check for Markdown and MDX | MIT |
+| `language-server/` | The same check for Zed, Neovim, Helix and other editors | MIT |
 
 `CONTRACT.md` is the contract that each receiver follows. `tools/deliver.mjs` sends a signed test
 event to one.

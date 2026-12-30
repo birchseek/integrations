@@ -1,0 +1,75 @@
+{
+  "name": "@birchseek/vite-plugin",
+  "version": "0.1.0",
+  "description": "Checks the SEO of each prerendered page after vite build and writes llms.txt, for VitePress, SvelteKit and other static sites.",
+  "keywords": [
+    "vite-plugin",
+    "vite",
+    "vitepress",
+    "sveltekit",
+    "llms-txt",
+    "seo",
+    "meta-tags",
+    "meta-description",
+    "broken-links",
+    "alt-text"
+  ],
+  "homepage": "https://birchseek.com",
+  "bugs": "https://github.com/birchseek/integrations/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/birchseek/integrations.git",
+    "directory": "vite"
+  },
+  "license": "MIT",
+  "author": "BirchSeek <contact@birchseek.com> (https://birchseek.com)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "prepack": "npm run build",
+    "test": "tsc -p . --noEmit",
+    "test:tools": "sh test/run.sh"
+  },
+  "dependencies": {
+    "@birchseek/checks": "^0.1.7"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0"
+  },
+  "peerDependencies": {
+    "vite": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    }
+  },
+  "compatiblePackages": {
+    "schemaVersion": 1,
+    "vite": {
+      "type": "compatible",
+      "versions": "^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0"
+    },
+    "rollup": {
+      "type": "incompatible",
+      "reason": "It uses hooks and settings of Vite."
+    },
+    "rolldown": {
+      "type": "incompatible",
+      "reason": "It uses hooks and settings of Vite."
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

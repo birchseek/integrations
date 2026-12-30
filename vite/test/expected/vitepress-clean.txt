@@ -1,0 +1,14 @@
+[@birchseek/vite-plugin] Wrote llms.txt.
+[@birchseek/vite-plugin] Checked 4 pages: 3 errors, 2 warnings, 0 notices.
+
+  On many pages
+    error   The link to "/base/gone" goes to a page that does not exist.  (link-broken)
+            /, /about, /blog/first and 1 more
+
+  /about
+    error   The image "/base/gone.png" has no alt text.  (image-alt)
+    error   The image "/base/gone.png" does not exist.  (link-broken)
+    warning "Deep" is an h4 after an h1. Use an h2.  (heading-order)
+
+  /blog/first
+    warning No source link for "The market grew 40% in 2025."  (figure-source)
