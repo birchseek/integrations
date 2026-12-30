@@ -18,14 +18,17 @@ const LABELS: Record<Part, string> = {
   keyword: "Keyword",
 };
 
+const byLabel = <T extends { label: string }>(options: T[]) => options.sort((a, b) => a.label.localeCompare(b.label));
+
 export default function ConfigScreen({ ctx }: { ctx: RenderConfigScreenCtx }) {
   const [settings, setSettings] = useState(() => readSettings(ctx.plugin.attributes.parameters));
   const [modelId, setModelId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const models = Object.values(ctx.itemTypes)
-    .filter((model) => model !== undefined && !model.attributes.modular_block)
-    .map((model) => ({ label: model!.attributes.name, value: model!.id }))
-    .sort((a, b) => a.label.localeCompare(b.label));
+  const models = byLabel(
+    Object.values(ctx.itemTypes)
+      .filter((model) => model !== undefined && !model.attributes.modular_block)
+      .map((model) => ({ label: model!.attributes.name, value: model!.id })),
+  );
 
   const change = (part: Partial<typeof settings>) => setSettings((present) => ({ ...present, ...part }));
   const save = async () => {
@@ -100,7 +103,9 @@ function ModelForm({ ctx, modelId, model, onChange }: ModelFormProps) {
           <FieldWrapper key={part} label={LABELS[part]}>
             <SelectInput
               clearable
-              options={candidates(fields, part).map(({ attributes }) => ({ label: attributes.label, value: attributes.api_key }))}
+              options={byLabel(
+                candidates(fields, part).map(({ attributes }) => ({ label: attributes.label, value: attributes.api_key })),
+              )}
               placeholder={found[part] ? `Automatic: ${found[part].attributes.label}` : "None"}
               value={model[part] ?? null}
               onChange={(field) => onChange({ ...model, [part]: field ?? undefined })}

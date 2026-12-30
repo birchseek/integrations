@@ -1,6 +1,6 @@
 {
   "name": "datocms-plugin-seo-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Lists what to fix for SEO in the record you edit: titles and descriptions that Google cuts, headings, alt texts and figures with no source link.",
   "keywords": [
     "datocms",
