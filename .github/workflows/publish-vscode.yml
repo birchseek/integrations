@@ -10,7 +10,10 @@ on:
     branches: [main]
     paths: ["vscode/package.json", ".github/workflows/publish-vscode.yml"]
 
-concurrency: publish-vscode
+concurrency:
+  # Each run waits for its turn. A newer push cancels no run on main.
+  group: publish-vscode
+  queue: max
 
 permissions:
   contents: read
