@@ -119,14 +119,6 @@
         ]
     },
     {
-        "name": "exchange_links",
-        "type": "array",
-        "label": "Exchange links",
-        "spec": {
-            "type": "collection"
-        }
-    },
-    {
         "name": "indexing",
         "type": "collection",
         "label": "Indexing"
