@@ -48,7 +48,7 @@
     "test": "tsc -p . && node --test test/*.test.ts ../shared/*.test.ts"
   },
   "dependencies": {
-    "@birchseek/checks": "^0.1.6",
+    "@birchseek/checks": "^0.1.7",
     "@birchseek/receiver": "^0.1.2",
     "@sanity/icons": "^5.4.1",
     "@sanity/ui": "^4.4.18",
@@ -63,17 +63,29 @@
   },
   "devDependencies": {
     "@sanity/client": "^8.18.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "domhandler": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sanity": "^7.1.0",
     "styled-components": "^6.7.0",
     "tsdown": "^0.23.13",
-    "typescript": "^5.9.0"
+    "typescript": "^7.1.2"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "overrides": {
+    "@vercel/frameworks": {
+      "js-yaml": "^3.15.3",
+      "smol-toml": "^1.9.1"
+    },
+    "@module-federation/dts-plugin": {
+      "ws": "^8.23.4"
+    },
+    "@oclif/core": {
+      "minimatch": "^11.0.31"
+    }
   }
 }

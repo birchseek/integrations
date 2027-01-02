@@ -26,10 +26,10 @@ jobs:
       matrix:
         package: [checks, receiver, astro, docusaurus, eleventy, nuxt, vite, netlify, language-server, strapi, payload, sanity, datocms, directus, activepieces, n8n]
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 26
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - id: version

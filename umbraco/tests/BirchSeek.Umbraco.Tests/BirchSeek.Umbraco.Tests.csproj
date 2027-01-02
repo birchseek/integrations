@@ -7,7 +7,7 @@
     <NoWarn>$(NoWarn);CA1707</NoWarn>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="xunit.v3" Version="3.*" />
+    <PackageReference Include="xunit.v3" Version="4.*" />
     <ProjectReference Include="../../src/BirchSeek.Umbraco/BirchSeek.Umbraco.csproj" />
   </ItemGroup>
 </Project>

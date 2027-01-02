@@ -36,7 +36,7 @@
     "test:docusaurus": "sh test/run.sh 3.0.0 18 5.88.2 && sh test/run.sh 3 19"
   },
   "dependencies": {
-    "@birchseek/checks": "^0.1.5"
+    "@birchseek/checks": "^0.1.7"
   },
   "peerDependencies": {
     "@docusaurus/core": "^3.0.0"

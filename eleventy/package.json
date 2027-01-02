@@ -40,7 +40,7 @@
     "test:eleventy": "sh test/run.sh 3.0.0 && sh test/run.sh 3"
   },
   "dependencies": {
-    "@birchseek/checks": "^0.1.5"
+    "@birchseek/checks": "^0.1.7"
   },
   "peerDependencies": {
     "@11ty/eleventy": ">=3.0.0"

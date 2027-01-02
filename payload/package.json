@@ -47,7 +47,7 @@
     "test": "tsc -p . && node --test test/*.test.ts ../shared/*.test.ts"
   },
   "dependencies": {
-    "@birchseek/checks": "^0.1.6",
+    "@birchseek/checks": "^0.1.7",
     "@birchseek/receiver": "^0.1.2",
     "htmlparser2": "^12.0.0"
   },
@@ -58,16 +58,19 @@
   },
   "devDependencies": {
     "@payloadcms/ui": "^3.97.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.2.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "domhandler": "^6.0.1",
     "payload": "^3.97.0",
-    "react": "^19.2.9",
-    "react-dom": "^19.2.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsdown": "^0.23.13",
-    "typescript": "^5.9.0"
+    "typescript": "^7.1.2"
   },
   "publishConfig": {
     "access": "public"
+  },
+  "overrides": {
+    "dompurify": "^3.5.2"
   }
 }

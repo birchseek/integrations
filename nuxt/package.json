@@ -38,7 +38,7 @@
     "test:nuxt": "sh test/run.sh 3 && sh test/run.sh 4"
   },
   "dependencies": {
-    "@birchseek/checks": "^0.1.5",
+    "@birchseek/checks": "^0.1.7",
     "@nuxt/kit": "^3.21.0 || ^4.0.0"
   },
   "devDependencies": {

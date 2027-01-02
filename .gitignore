@@ -2,6 +2,7 @@ node_modules/
 /*/dist/
 /*/build/
 vendor/
+.phpunit.result.cache
 *.zip
 *.vsix
 .DS_Store

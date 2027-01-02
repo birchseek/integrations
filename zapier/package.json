@@ -17,7 +17,24 @@
     "zapier-platform-core": "19.4.0"
   },
   "devDependencies": {
-    "nock": "^14.0.0",
+    "nock": "^15.0.7",
     "zapier-platform-cli": "19.4.0"
+  },
+  "overrides": {
+    "glob": "^15.0.20",
+    "semver@7.7.2": "^7.8.6",
+    "tmp": "^0.2.7",
+    "@oclif/core": {
+      "minimatch": "^11.0.31"
+    },
+    "@yeoman/conflicter": {
+      "minimatch": "^11.0.31"
+    },
+    "@yeoman/transform": {
+      "minimatch": "^11.0.31"
+    },
+    "mem-fs-editor": {
+      "minimatch": "^11.0.31"
+    }
   }
 }

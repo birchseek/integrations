@@ -4,8 +4,8 @@
   "license": "GPL-2.0-or-later",
   "require-dev": {
     "joomla/filter": "^3.0 || ^4.0",
-    "phpunit/phpunit": "^10.5",
-    "squizlabs/php_codesniffer": "^3.10"
+    "phpunit/phpunit": "^10.5 || ^13.5",
+    "squizlabs/php_codesniffer": "^4.0"
   },
   "autoload-dev": {
     "psr-4": {
